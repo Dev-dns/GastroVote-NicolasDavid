@@ -11,16 +11,27 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
+
+private val DarkColorScheme = darkColorScheme( // Para el modo oscuro utilizaremos los mismos colores pero de manera invertida para mantener el estilo pero haciiendo un cambio coherente
+    primary = BotonPrincipal,
+    onPrimary = TextoBotonPrincipal,
+    secondary = BotonSecundario,
+    onSecondary = TextoBotonSecundario,
+    background = TextoPrincipal,
+    surface = TextoSecundario,
+    onBackground = Fondo,
+    onSurface = Fondo
+) // Utilizamos las varaibles por defecto y ademas las que nos indican mas abajo en el comentario que podemos utilizar
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    primary = BotonPrincipal,
+    onPrimary = TextoBotonPrincipal,
+    secondary = BotonSecundario,
+    onSecondary = TextoBotonSecundario,
+    background = Fondo,
+    surface = Superficie,
+    onBackground = TextoPrincipal,
+    onSurface = TextoPrincipal
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
@@ -37,7 +48,7 @@ private val LightColorScheme = lightColorScheme(
 fun GastroVoteDavidNSTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
+    dynamicColor: Boolean = false, //Hay que cambiar esta variable a false para que el sistema sepa que tiene que utilizar mis nuevos colores establecidos
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
