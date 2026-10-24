@@ -4,4 +4,18 @@
     <string name="ruta_de_la_tapa">Ruta de la tapa</string>
     <string name="elige_el_bar">Elige el bar</string>
     <string name="banner_actividad_rese_a">Banner Actividad Reseña</string>
+    <string name="bar">"Bar "</string>
+    <string name="de_8">" de 8"</string>
+    <string name="menor_que"><![CDATA[<]]></string>
+    <string name="mayor_que"><![CDATA[>]]></string>
+    <string-array name="lista_bares">
+        <item>La Marinera Sabrosona</item>
+        <item>El Rincón del Michirón</item>
+        <item>Taberna El Zarangollo</item>
+        <item>La Croqueta Mecánica</item>
+        <item>Tasca El Pimentón</item>
+        <item>Los Caballitos de Oro</item>
+        <item>Bodega La Huerta</item>
+        <item>El Quinto Pino</item>
+    </string-array>
 </resources>
