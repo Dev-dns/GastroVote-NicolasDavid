@@ -8,6 +8,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -38,10 +40,12 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun pantallaReseña(modifier: Modifier){
-    Column(modifier = modifier) {
+    val scrollState = rememberScrollState()
+
+    Column(modifier = modifier.verticalScroll(scrollState)) {
         Image(
             painter = painterResource(R.drawable.banner_gastrovote_resenia),
-            contentDescription = "Banner Actividad Reseña"
+            contentDescription = stringResource(R.string.banner_actividad_rese_a)
         )
         Text(text= stringResource(R.string.gastrovote),style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
         Text(text= stringResource(R.string.ruta_de_la_tapa), color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.titleMedium)
