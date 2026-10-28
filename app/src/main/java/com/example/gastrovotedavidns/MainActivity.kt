@@ -4,8 +4,11 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,9 +16,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -27,6 +35,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
@@ -65,10 +74,19 @@ fun previewReseña(){
 fun pantallaReseña(modifier: Modifier){
     val scrollState = rememberScrollState()
     val listaBares: Array<String> = stringArrayResource(R.array.lista_bares)
+    val listaTapas: Array<String> = stringArrayResource(R.array.lista_tapas)
+    val descripcionesTapas: Array<String> = stringArrayResource(R.array.descripciones_tapas)
+    val preciosTapas: Array<String> = stringArrayResource(R.array.precios_tapas)
+
+    val estrellasTapas: IntArray = intArrayOf(3, 4, 5, 3, 4,2,1,5)
+    val gustaTapas: BooleanArray = booleanArrayOf(false,true,false,false,true,true,false,true)
+
     var posicionBar by remember { mutableIntStateOf(0) }
     var numeroTotalBares = listaBares.size
 
-    Column(modifier = modifier.verticalScroll(scrollState).background(MaterialTheme.colorScheme.background)) {
+    Column(modifier = modifier
+        .verticalScroll(scrollState)
+        .background(MaterialTheme.colorScheme.background)) {
         //Imagen del banner de Gastrovote
         Image(
             painter = painterResource(R.drawable.banner_gastrovote_resenia),
@@ -109,6 +127,55 @@ fun pantallaReseña(modifier: Modifier){
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.secondary)
             ) {
                 Text(stringResource(R.string.mayor_que))
+            }
+        }
+
+        //Seccion Ficha del bar elegido
+        Card(
+            modifier = Modifier
+                .padding(12.dp).fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
+            border = BorderStroke(2.dp, MaterialTheme.colorScheme.secondary)
+
+        ) {
+            Column(modifier = Modifier.padding(12.dp)) {
+                Row(
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(listaTapas[posicionBar], style = MaterialTheme.typography.titleMedium)
+
+                    Icon(
+                        painter = if (gustaTapas[posicionBar]) painterResource(id = R.drawable.heart) else painterResource(id = R.drawable.heart_outline),
+                        contentDescription = stringResource(R.string.corazon_de_me_gusta),
+                        modifier = Modifier.clickable {
+                            gustaTapas[posicionBar] = !gustaTapas[posicionBar] // Cambia el estado al hacer clic
+                        },
+                        tint = MaterialTheme.colorScheme.secondary
+                    )
+
+                }
+                Text(descripcionesTapas[posicionBar], style = MaterialTheme.typography.bodySmall)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(preciosTapas[posicionBar], style = MaterialTheme.typography.bodyMedium)
+                    Row(modifier = Modifier.padding(start = 20.dp)) {
+                        for(i in 1..estrellasTapas[posicionBar]){
+                            Icon(
+                                painter = painterResource(id = R.drawable.star),
+                                contentDescription = stringResource(R.string.estrella_completa),
+                                tint = MaterialTheme.colorScheme.secondary
+                            )
+                        }
+                        for(i in estrellasTapas[posicionBar]..4){
+                            Icon(
+                                painter = painterResource(id = R.drawable.star_outline),
+                                contentDescription = stringResource(R.string.estrella_solo_bordes),
+                                tint = MaterialTheme.colorScheme.secondary
+                            )
+                        }
+                    }
+                }
             }
         }
 

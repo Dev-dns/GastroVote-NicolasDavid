@@ -8,6 +8,9 @@
     <string name="de_8">" de 8"</string>
     <string name="menor_que"><![CDATA[<]]></string>
     <string name="mayor_que"><![CDATA[>]]></string>
+    <string name="corazon_de_me_gusta">Corazon de Me gusta</string>
+    <string name="estrella_completa">Estrella Completa</string>
+    <string name="estrella_solo_bordes">Estrella Solo Bordes</string>
     <string-array name="lista_bares">
         <item>La Marinera Sabrosona</item>
         <item>El Rincón del Michirón</item>
@@ -17,5 +20,35 @@
         <item>Los Caballitos de Oro</item>
         <item>Bodega La Huerta</item>
         <item>El Quinto Pino</item>
+    </string-array>
+    <string-array name="lista_tapas">
+        <item>Marinera</item>
+        <item>Cazuela de michirones picantes</item>
+        <item>Tosta de zarangollo y gamba</item>
+        <item>Croqueta de rabo de toro</item>
+        <item>Pulpo al horno murciano</item>
+        <item>Caballito con alioli de ajo negro</item>
+        <item>Pisto con huevo de codorniz</item>
+        <item>Mini pastel de carne</item>
+    </string-array>
+    <string-array name="descripciones_tapas">
+        <item>Rosquilla crujiente con ensaladilla rusa y anchoa.</item>
+        <item>Habas guisadas con chorizo, jamón y un toque picante.</item>
+        <item>Revuelto tradicional de calabacín, cebolla y huevo.</item>
+        <item>Rabo de toro tierno con un rebozado crujiente.</item>
+        <item>Pulpo al horno al estilo tradicional murciano.</item>
+        <item>Langostino crujiente con alioli de ajo negro.</item>
+        <item>Pisto de verduras acompañado de huevo de codorniz.</item>
+        <item>Hojaldre crujiente relleno de carne, huevo y chorizo.</item>
+    </string-array>
+    <string-array name="precios_tapas">
+        <item>2,50 €</item>
+        <item>3,00 €</item>
+        <item>2,50 €</item>
+        <item>3,50 €</item>
+        <item>3,50 €</item>
+        <item>2,80 €</item>
+        <item>2,50 €</item>
+        <item>3,00 €</item>
     </string-array>
 </resources>
