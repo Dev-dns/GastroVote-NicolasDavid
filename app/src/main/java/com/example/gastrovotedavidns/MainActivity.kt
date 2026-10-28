@@ -25,6 +25,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -81,6 +82,8 @@ fun pantallaReseña(modifier: Modifier){
     val estrellasTapas: IntArray = intArrayOf(3, 4, 5, 3, 4,2,1,5)
     val gustaTapas: BooleanArray = booleanArrayOf(false,true,false,false,true,true,false,true)
 
+    var tamanioSelected by remember { mutableStateOf("media") }
+
     var posicionBar by remember { mutableIntStateOf(0) }
     var numeroTotalBares = listaBares.size
 
@@ -133,7 +136,8 @@ fun pantallaReseña(modifier: Modifier){
         //Seccion Ficha del bar elegido
         Card(
             modifier = Modifier
-                .padding(12.dp).fillMaxWidth(),
+                .padding(12.dp)
+                .fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
             border = BorderStroke(2.dp, MaterialTheme.colorScheme.secondary)
@@ -175,6 +179,36 @@ fun pantallaReseña(modifier: Modifier){
                             )
                         }
                     }
+                }
+            }
+        }
+
+
+        //Seccion Tu Reseña
+        Column(modifier = Modifier.padding(12.dp)) {
+            Text(stringResource(R.string.tu_rese_a),color = MaterialTheme.colorScheme.tertiary,style = MaterialTheme.typography.titleSmall,modifier = Modifier.padding(start = 12.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.tama_o))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    RadioButton(
+                        selected = tamanioSelected == "tapa",
+                        onClick = { tamanioSelected = "tapa" }
+                    )
+                    Text(stringResource(R.string.tapa))
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    RadioButton(
+                        selected = tamanioSelected == "media",
+                        onClick = { tamanioSelected = "media" }
+                    )
+                    Text(stringResource(R.string.media))
+                }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    RadioButton(
+                        selected = tamanioSelected == "racion",
+                        onClick = { tamanioSelected = "racion" }
+                    )
+                    Text(stringResource(R.string.raci_n))
                 }
             }
         }
