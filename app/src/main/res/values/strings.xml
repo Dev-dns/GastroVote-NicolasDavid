@@ -18,6 +18,12 @@
     <string name="raci_n">Ración</string>
     <string name="puntuacion">Puntuacion</string>
     <string name="estrella_de_rese_a">Estrella de Reseña</string>
+    <string name="sin_puntuar">Sin puntuar</string>
+    <string name="mejorable">Mejorable</string>
+    <string name="correcta">Correcta</string>
+    <string name="muy_buena">¡Muy buena!</string>
+    <string name="espectacular">¡Espectacular!</string>
+    <string name="calidad_precio">Calidad-Precio</string>
     <string-array name="lista_bares">
         <item>La Marinera Sabrosona</item>
         <item>El Rincón del Michirón</item>

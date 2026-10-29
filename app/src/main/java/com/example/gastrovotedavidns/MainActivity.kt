@@ -25,9 +25,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
+import kotlin.math.roundToInt
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -70,6 +73,7 @@ fun PreviewResenia(){
 
 @Composable
 fun PantallaResenia(modifier: Modifier){
+
     val scrollState = rememberScrollState()
     val listaBares: Array<String> = stringArrayResource(R.array.lista_bares)
     val listaTapas: Array<String> = stringArrayResource(R.array.lista_tapas)
@@ -84,9 +88,10 @@ fun PantallaResenia(modifier: Modifier){
     var posicionBar by remember { mutableIntStateOf(0) }
     var numeroTotalBares = listaBares.size
 
-    //var estrellasTuResenia = remember { mutableStateListOf(false,false,false,false,false) }
-
+    var textoEstrellas by remember { mutableStateOf("") }
     var estrellaTuResenia by remember { mutableIntStateOf(0) }
+
+    var calidadPrecio by remember { mutableFloatStateOf(5f) }
 
     Column(modifier = modifier
         .verticalScroll(scrollState)
@@ -229,8 +234,38 @@ fun PantallaResenia(modifier: Modifier){
                         tint = MaterialTheme.colorScheme.secondary
                     )
                 }
+                when (estrellaTuResenia) {
+                    0 -> textoEstrellas = stringResource(R.string.sin_puntuar)
+                    1 -> textoEstrellas = stringResource(R.string.mejorable)
+                    2 -> textoEstrellas = stringResource(R.string.mejorable)
+                    3 -> textoEstrellas = stringResource(R.string.correcta)
+                    4 -> textoEstrellas = stringResource(R.string.muy_buena)
+                    5 -> textoEstrellas = stringResource(R.string.espectacular)
 
+
+                }
+                Text(textoEstrellas, modifier = Modifier.padding(start = 10.dp))
             }
+
+        }
+
+        //Seccion Calidad-Precio
+        Row(modifier = Modifier
+            .fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.calidad_precio),modifier = Modifier.padding(12.dp))
+            Slider(
+                value = calidadPrecio,
+                onValueChange = { newValue ->
+                    calidadPrecio = newValue
+                },
+                valueRange = 1f..10f,
+                steps = 8,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                text = "${calidadPrecio.roundToInt()}/10",
+                modifier = Modifier.padding(12.dp)
+            )
         }
 
 
