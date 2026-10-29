@@ -24,6 +24,9 @@
     <string name="muy_buena">¡Muy buena!</string>
     <string name="espectacular">¡Espectacular!</string>
     <string name="calidad_precio">Calidad-Precio</string>
+    <string name="vegetariana">Vegetariana</string>
+    <string name="sin_gluten">Sin gluten</string>
+    <string name="picante">Picante</string>
     <string-array name="lista_bares">
         <item>La Marinera Sabrosona</item>
         <item>El Rincón del Michirón</item>

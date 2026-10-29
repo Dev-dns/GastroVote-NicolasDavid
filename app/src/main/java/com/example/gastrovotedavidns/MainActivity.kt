@@ -21,6 +21,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -92,6 +93,11 @@ fun PantallaResenia(modifier: Modifier){
     var estrellaTuResenia by remember { mutableIntStateOf(0) }
 
     var calidadPrecio by remember { mutableFloatStateOf(5f) }
+
+    var vegetariana by remember { mutableStateOf(false) }
+    var sinGluten by remember { mutableStateOf(false) }
+    var picante by remember { mutableStateOf(false) }
+
 
     Column(modifier = modifier
         .verticalScroll(scrollState)
@@ -266,6 +272,25 @@ fun PantallaResenia(modifier: Modifier){
                 text = "${calidadPrecio.roundToInt()}/10",
                 modifier = Modifier.padding(12.dp)
             )
+        }
+
+        //Seccion Tipos / Vegetariana / Sin gluten / picante
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(12.dp)) {
+            Checkbox( //CheckBox Picante
+                checked = vegetariana,
+                onCheckedChange = { vegetariana = !vegetariana }
+            )
+            Text(stringResource(R.string.vegetariana))
+            Checkbox( // Checkbox SinGluten
+                checked = sinGluten,
+                onCheckedChange = { sinGluten = !sinGluten }
+            )
+            Text(stringResource(R.string.sin_gluten))
+            Checkbox( // Checkbox Picante
+                checked = picante,
+                onCheckedChange = { picante = !picante }
+            )
+            Text(stringResource(R.string.picante))
         }
 
 
