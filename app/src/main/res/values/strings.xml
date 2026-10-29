@@ -16,6 +16,8 @@
     <string name="tapa">Tapa</string>
     <string name="media">Media</string>
     <string name="raci_n">Ración</string>
+    <string name="puntuacion">Puntuacion</string>
+    <string name="estrella_de_rese_a">Estrella de Reseña</string>
     <string-array name="lista_bares">
         <item>La Marinera Sabrosona</item>
         <item>El Rincón del Michirón</item>

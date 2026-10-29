@@ -7,7 +7,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -23,7 +22,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
@@ -31,13 +29,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -52,7 +49,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             GastroVoteDavidNSTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    pantallaReseña(
+                    PantallaResenia(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -63,29 +60,33 @@ class MainActivity : ComponentActivity() {
 
 @Preview(showBackground = true)
 @Composable
-fun previewReseña(){
+fun PreviewResenia(){
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-        pantallaReseña(
+        PantallaResenia(
             modifier = Modifier.padding(innerPadding)
         )
     }
 }
 
 @Composable
-fun pantallaReseña(modifier: Modifier){
+fun PantallaResenia(modifier: Modifier){
     val scrollState = rememberScrollState()
     val listaBares: Array<String> = stringArrayResource(R.array.lista_bares)
     val listaTapas: Array<String> = stringArrayResource(R.array.lista_tapas)
     val descripcionesTapas: Array<String> = stringArrayResource(R.array.descripciones_tapas)
     val preciosTapas: Array<String> = stringArrayResource(R.array.precios_tapas)
 
-    val estrellasTapas: IntArray = intArrayOf(3, 4, 5, 3, 4,2,1,5)
-    val gustaTapas: BooleanArray = booleanArrayOf(false,true,false,false,true,true,false,true)
+    var estrellasTapas : IntArray = intArrayOf(3, 4, 5, 3, 4, 2, 1, 5)
+    var gustaTapas = remember { mutableStateListOf(false,true,false,false,true,true,false,true) }
 
     var tamanioSelected by remember { mutableStateOf("media") }
 
     var posicionBar by remember { mutableIntStateOf(0) }
     var numeroTotalBares = listaBares.size
+
+    //var estrellasTuResenia = remember { mutableStateListOf(false,false,false,false,false) }
+
+    var estrellaTuResenia by remember { mutableIntStateOf(0) }
 
     Column(modifier = modifier
         .verticalScroll(scrollState)
@@ -102,7 +103,7 @@ fun pantallaReseña(modifier: Modifier){
 
         //Seccion elige el bar
         Text(text= stringResource(R.string.elige_el_bar), color = MaterialTheme.colorScheme.tertiary,style = MaterialTheme.typography.titleSmall,modifier = Modifier.padding(start = 12.dp))
-        Row(modifier = modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Button(
                 onClick = {
                     if(posicionBar-1 >= 0){
@@ -120,14 +121,14 @@ fun pantallaReseña(modifier: Modifier){
                 Text(stringResource(R.string.bar) + (posicionBar+1) + stringResource(R.string.de_8))
             }
             Button(
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.secondary),
                 onClick = {
                     if(posicionBar+1 < numeroTotalBares){
                         posicionBar++;
                     }else{
                         posicionBar = 0;
                     }
-                },
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.secondary)
+                }
             ) {
                 Text(stringResource(R.string.mayor_que))
             }
@@ -210,6 +211,25 @@ fun pantallaReseña(modifier: Modifier){
                     )
                     Text(stringResource(R.string.raci_n))
                 }
+            }
+        }
+
+
+        //Seccion de puntuacion
+        Column(modifier = Modifier.padding(12.dp)) {
+            Text(stringResource(R.string.puntuacion))
+            Row() {
+                repeat(5) {index ->
+                    Icon(
+                        painter = if ((index+1) > estrellaTuResenia) painterResource(id = R.drawable.star_outline) else painterResource(id = R.drawable.star),
+                        contentDescription = stringResource(R.string.estrella_de_rese_a),
+                        modifier = Modifier.clickable {
+                            estrellaTuResenia = index+1
+                        },
+                        tint = MaterialTheme.colorScheme.secondary
+                    )
+                }
+
             }
         }
 
