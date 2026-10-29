@@ -27,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -97,6 +98,8 @@ fun PantallaResenia(modifier: Modifier){
     var vegetariana by remember { mutableStateOf(false) }
     var sinGluten by remember { mutableStateOf(false) }
     var picante by remember { mutableStateOf(false) }
+
+    var meGusta by remember { mutableStateOf(false) }
 
 
     Column(modifier = modifier
@@ -291,6 +294,20 @@ fun PantallaResenia(modifier: Modifier){
                 onCheckedChange = { picante = !picante }
             )
             Text(stringResource(R.string.picante))
+        }
+
+        //Seccion Me gusta
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.me_gusta),modifier = Modifier.padding(12.dp))
+            Switch(
+                checked = meGusta,
+                onCheckedChange = { meGusta = !meGusta },modifier = Modifier.padding(12.dp)
+            )
+            if(meGusta){
+                Text(stringResource(R.string.te_gusta_esta_tapa))
+            }else{
+                Text(stringResource(R.string.te_ha_gustado))
+            }
         }
 
 

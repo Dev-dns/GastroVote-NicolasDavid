@@ -27,6 +27,9 @@
     <string name="vegetariana">Vegetariana</string>
     <string name="sin_gluten">Sin gluten</string>
     <string name="picante">Picante</string>
+    <string name="me_gusta">Me gusta</string>
+    <string name="te_gusta_esta_tapa">¡Te gusta esta tapa!</string>
+    <string name="te_ha_gustado">¿Te ha gustado?</string>
     <string-array name="lista_bares">
         <item>La Marinera Sabrosona</item>
         <item>El Rincón del Michirón</item>
