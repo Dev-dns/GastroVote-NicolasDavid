@@ -101,6 +101,8 @@ fun PantallaResenia(modifier: Modifier){
 
     var meGusta by remember { mutableStateOf(false) }
 
+    var descuentoEstudiante by remember { mutableStateOf(false) }
+
 
     Column(modifier = modifier
         .verticalScroll(scrollState)
@@ -310,6 +312,16 @@ fun PantallaResenia(modifier: Modifier){
             }
         }
 
+
+        //Seccion Descuento Estudiante
+        Row(verticalAlignment = Alignment.CenterVertically ) {
+            Checkbox( // Checkbox Estudiante
+                checked = descuentoEstudiante,
+                onCheckedChange = { descuentoEstudiante = !descuentoEstudiante },
+                modifier = Modifier.padding(12.dp)
+            )
+            Text(stringResource(R.string.descuento_estudiante_10))
+        }
 
 
     }
