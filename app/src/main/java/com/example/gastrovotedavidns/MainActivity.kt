@@ -11,12 +11,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -108,6 +110,8 @@ fun PantallaResenia(modifier: Modifier){
     var comentarioResenia by remember {mutableStateOf("")}
     var maxCaracteres = 200
 
+    var mostrarDialogoLimpiar by remember { mutableStateOf(false) }
+
 
     Column(modifier = modifier
         .verticalScroll(scrollState)
@@ -180,6 +184,7 @@ fun PantallaResenia(modifier: Modifier){
                         },
                         tint = MaterialTheme.colorScheme.secondary
                     )
+                    
 
                 }
                 Text(descripcionesTapas[posicionBar], style = MaterialTheme.typography.bodySmall)
@@ -329,7 +334,9 @@ fun PantallaResenia(modifier: Modifier){
         }
 
         //Seccion Comentario (Opcional)
-        Column(modifier = Modifier.fillMaxWidth().padding(start = 12.dp,end = 12.dp)) {
+        Column(modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 12.dp, end = 12.dp)) {
             OutlinedTextField(
                 value = comentarioResenia,
                 onValueChange = { nuevoTexto ->
@@ -349,6 +356,71 @@ fun PantallaResenia(modifier: Modifier){
 
         }
 
+        //Seccion de los botones
+        Row(modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = 12.dp, end = 12.dp)) {
+            Button( // Boton de limpiar
+                onClick = {
+                    mostrarDialogoLimpiar = true
+                },
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(stringResource(R.string.limpiar))
+            }
+            //Codigo para el dialogo de confirmacion de limpieza de los datos
+            if (mostrarDialogoLimpiar) {
+                AlertDialog(
+                    onDismissRequest = {
+                        //Si el usuario clicka fuera del dialogo salimos
+                        mostrarDialogoLimpiar = false
+                    },
+                    //Titulo de la ventana
+                    title = { Text(text = stringResource(R.string.limpiar_la_rese_a)) },
+                    text = { Text(text = stringResource(R.string.est_s_seguro_de_que_quieres_borrar_todos_los_datos_de_la_rese_a_esta_acci_n_no_se_puede_deshacer)) },
+                    confirmButton = {
+                        Button(
+                            onClick = {
+                                //Proceso de limpiar todas las variables
+                                tamanioSelected = "media"
+                                textoEstrellas = ""
+                                estrellaTuResenia = 0
+                                calidadPrecio = 5f
+                                vegetariana = false
+                                sinGluten = false
+                                picante = false
+                                meGusta = false
+                                descuentoEstudiante = false
+                                comentarioResenia = ""
+                                mostrarDialogoLimpiar = false
+                            }
+                        ) {
+                            Text(stringResource(R.string.s_limpiar))
+                        }
+                    },
+                    dismissButton = {
+                        Button(
+                            onClick = {
+                                mostrarDialogoLimpiar = false
+                            }
+                        ) {
+                            Text(stringResource(R.string.cancelar))
+                        }
+                    }
+                )
+            }
+
+
+            Spacer(modifier = Modifier.weight(0.1f))
+            Button( // Boton de publicar reseña
+                onClick = {  },
+                modifier = Modifier.weight(1f),
+                colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary)
+            ) {
+                Text(stringResource(R.string.publicar_rese_a))
+            }
+        }
+        
 
     }
 }

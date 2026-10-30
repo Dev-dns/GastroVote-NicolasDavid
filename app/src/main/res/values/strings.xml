@@ -33,6 +33,12 @@
     <string name="descuento_estudiante_10">Descuento Estudiante (10%)</string>
     <string name="este_tapa_me_parece">Esta tapa me ha parecido...</string>
     <string name="comentario_opcional">Comentario (Opcional)</string>
+    <string name="limpiar">Limpiar</string>
+    <string name="publicar_rese_a">Publicar Reseña</string>
+    <string name="s_limpiar">Sí, limpiar</string>
+    <string name="limpiar_la_rese_a">Limpiar la reseña</string>
+    <string name="est_s_seguro_de_que_quieres_borrar_todos_los_datos_de_la_rese_a_esta_acci_n_no_se_puede_deshacer">¿Estás seguro de que quieres borrar todos los datos de la reseña? Esta acción no se puede deshacer.</string>
+    <string name="cancelar">Cancelar</string>
     <string-array name="lista_bares">
         <item>La Marinera Sabrosona</item>
         <item>El Rincón del Michirón</item>
