@@ -24,6 +24,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
@@ -42,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
@@ -102,6 +104,9 @@ fun PantallaResenia(modifier: Modifier){
     var meGusta by remember { mutableStateOf(false) }
 
     var descuentoEstudiante by remember { mutableStateOf(false) }
+
+    var comentarioResenia by remember {mutableStateOf("")}
+    var maxCaracteres = 200
 
 
     Column(modifier = modifier
@@ -321,6 +326,27 @@ fun PantallaResenia(modifier: Modifier){
                 modifier = Modifier.padding(12.dp)
             )
             Text(stringResource(R.string.descuento_estudiante_10))
+        }
+
+        //Seccion Comentario (Opcional)
+        Column(modifier = Modifier.fillMaxWidth().padding(start = 12.dp,end = 12.dp)) {
+            OutlinedTextField(
+                value = comentarioResenia,
+                onValueChange = { nuevoTexto ->
+                    if(nuevoTexto.length <= maxCaracteres){
+                        comentarioResenia = nuevoTexto
+                    }
+                },
+                label = {Text(stringResource(R.string.comentario_opcional))},
+                placeholder = {Text(stringResource(R.string.este_tapa_me_parece))},
+                modifier = Modifier.fillMaxWidth()
+
+            )
+
+            Row(horizontalArrangement = Arrangement.End,modifier = Modifier.fillMaxWidth()) {
+                Text("${comentarioResenia.length}/${maxCaracteres}",textAlign = TextAlign.End)
+            }
+
         }
 
 
