@@ -1,0 +1,106 @@
+<resources>
+    <string name="app_name">GastroVote DavidNS</string>
+    <string name="gastrovote" translatable="false">Gastrovote</string>
+    <string name="ruta_de_la_tapa">Tapas Route</string>
+    <string name="elige_el_bar">Choose the bar</string>
+    <string name="banner_actividad_rese_a">Review Activity Banner</string>
+    <string name="bar">"Bar "</string>
+    <string name="de_8">" of 8"</string>
+    <string name="menor_que" translatable="false"><![CDATA[<]]></string>
+    <string name="mayor_que" translatable="false"><![CDATA[>]]></string>
+    <string name="corazon_de_me_gusta">Favorite heart</string>
+    <string name="estrella_completa">Full star</string>
+    <string name="estrella_solo_bordes">Outline star</string>
+    <string name="tu_rese_a">Your Review</string>
+    <string name="tama_o">Size</string>
+    <string name="tapa" translatable="false">Tapa</string>
+    <string name="media">Half portion</string>
+    <string name="raci_n">Full portion</string>
+    <string name="puntuacion">Rating</string>
+    <string name="estrella_de_rese_a">Review star</string>
+    <string name="sin_puntuar">Unrated</string>
+    <string name="mejorable">Fair</string>
+    <string name="correcta">Good</string>
+    <string name="muy_buena">Very good!</string>
+    <string name="espectacular">Spectacular!</string>
+    <string name="calidad_precio">Value for money</string>
+    <string name="vegetariana">Vegetarian</string>
+    <string name="sin_gluten">Gluten-free</string>
+    <string name="picante">Spicy</string>
+    <string name="me_gusta">Like</string>
+    <string name="te_gusta_esta_tapa">You like this tapa!</string>
+    <string name="te_ha_gustado">Did you like it?</string>
+    <string name="descuento_estudiante_10">Student Discount (10%)</string>
+    <string name="este_tapa_me_parece">This tapa seemed like...</string>
+    <string name="comentario_opcional">Comment (Optional)</string>
+    <string name="limpiar">Clear</string>
+    <string name="publicar_rese_a">Publish Review</string>
+    <string name="s_limpiar">Yes, clear</string>
+    <string name="limpiar_la_rese_a">Clear review?</string>
+    <string name="est_s_seguro_de_que_quieres_borrar_todos_los_datos_de_la_rese_a_esta_acci_n_no_se_puede_deshacer">Are you sure you want to clear all review data? This action cannot be undone.</string>
+    <string name="cancelar">Cancel</string>
+    <string name="a_adido_a_favoritos">Added to favorites</string>
+    <string name="quitado_de_favoritos">Removed from favorites</string>
+    <string name="punt_a_la_tapa_antes_de_publicar">Rate the tapa before publishing</string>
+    <string name="formulario_limpio">Form cleared</string>
+    <string name="ruta_de_bares">Route: %1$d of %2$d bars</string>
+    <string name="descuento_estudiante">Student discount: %1$.2f €\n</string>
+    <string name="resumen_linea_tapa_bar">%1$s - %2$s\n</string>
+    <string name="resumen_linea_tamanio">%1$s - %2$d/5 (%3$s)\n</string>
+    <string name="resumen_linea_calidad_gusta">Value for money: %1$.0f/10 - Like: %2$s\n</string>
+    <string name="resumen_linea_precio">Price: %1$.2f x %2$.0f = %3$.2f\n</string>
+    <string name="descuento_no_aplica">Student discount: N/A\n</string>
+    <string name="precio_final">Final price: %.2f €</string>
+    <string name="media_raci_n">Half Portion</string>
+    <string name="tapa_mayus">Tapa</string>
+    <string name="raci_n_mayus">Full Portion</string>
+    <string name="si">Yes</string>
+    <string name="no">No</string>
+    <string name="cr_tico_gastron_mico">Gastronomic Critic!</string>
+    <string name="has_realizado_una_rese_a_de_3_bares_distintos_y_has_obtenido_el_t_tulo_de_cr_tico_gastron_mico_tu_paladar_es_digno_de_una_estrella_michelin">You have reviewed 3 different bars and earned the Gastronomic Critic title. Your palate is worthy of a Michelin star!</string>
+    <string name="viva_murcia">Long live Murcia!</string>
+
+    <string-array name="lista_bares">
+        <item>La Marinera Sabrosona</item>
+        <item>El Rincón del Michirón</item>
+        <item>Taberna El Zarangollo</item>
+        <item>La Croqueta Mecánica</item>
+        <item>Tasca El Pimentón</item>
+        <item>Los Caballitos de Oro</item>
+        <item>Bodega La Huerta</item>
+        <item>El Quinto Pino</item>
+    </string-array>
+
+    <string-array name="lista_tapas">
+        <item>Marinera (Russian salad on a crunchy bagel)</item>
+        <item>Spicy michirones stew</item>
+        <item>Zarangollo and prawn toast</item>
+        <item>Oxtail croquette</item>
+        <item>Murcian baked octopus</item>
+        <item>Caballito with black garlic aioli</item>
+        <item>Pisto with quail egg</item>
+        <item>Mini meat pie</item>
+    </string-array>
+
+    <string-array name="descripciones_tapas">
+        <item>Crunchy bagel with Russian salad and anchovy.</item>
+        <item>Stewed broad beans with chorizo, ham, and a spicy touch.</item>
+        <item>Traditional scrambled zucchini, onion, and egg.</item>
+        <item>Tender oxtail with a crispy coating.</item>
+        <item>Baked octopus in traditional Murcian style.</item>
+        <item>Crispy prawn with black garlic aioli.</item>
+        <item>Vegetable pisto accompanied by a quail egg.</item>
+        <item>Crispy puff pastry filled with meat, egg, and chorizo.</item>
+    </string-array>
+
+    <string-array name="precios_tapas">
+        <item>2.50</item>
+        <item>3.00</item>
+        <item>2.50</item>
+        <item>3.50</item>
+        <item>3.50</item>
+        <item>2.80</item>
+        <item>2.50</item>
+        <item>3.00</item>
+    </string-array>
+</resources>

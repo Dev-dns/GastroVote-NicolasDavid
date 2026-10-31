@@ -1,19 +1,19 @@
 <resources>
     <string name="app_name">GastroVote DavidNS</string>
-    <string name="gastrovote">Gastrovote</string>
+    <string name="gastrovote" translatable="false">Gastrovote</string>
     <string name="ruta_de_la_tapa">Ruta de la tapa</string>
     <string name="elige_el_bar">Elige el bar</string>
     <string name="banner_actividad_rese_a">Banner Actividad Reseña</string>
     <string name="bar">"Bar "</string>
     <string name="de_8">" de 8"</string>
-    <string name="menor_que"><![CDATA[<]]></string>
-    <string name="mayor_que"><![CDATA[>]]></string>
+    <string name="menor_que" translatable="false"><![CDATA[<]]></string>
+    <string name="mayor_que" translatable="false"><![CDATA[>]]></string>
     <string name="corazon_de_me_gusta">Corazon de Me gusta</string>
     <string name="estrella_completa">Estrella Completa</string>
     <string name="estrella_solo_bordes">Estrella Solo Bordes</string>
     <string name="tu_rese_a">Tu Reseña</string>
     <string name="tama_o">Tamaño</string>
-    <string name="tapa">Tapa</string>
+    <string name="tapa" translatable="false">Tapa</string>
     <string name="media">Media</string>
     <string name="raci_n">Ración</string>
     <string name="puntuacion">Puntuacion</string>
@@ -44,6 +44,21 @@
     <string name="punt_a_la_tapa_antes_de_publicar">Puntúa la tapa antes de publicar</string>
     <string name="formulario_limpio">Formulario limpio</string>
     <string name="ruta_de_bares">Ruta: %1$d de %2$d bares</string>
+    <string name="descuento_estudiante">Descuento estudiante: %1$.2f €\n</string>
+    <string name="resumen_linea_tapa_bar">%1$s - %2$s\n</string>
+    <string name="resumen_linea_tamanio">%1$s - %2$d/5 (%3$s)\n</string>
+    <string name="resumen_linea_calidad_gusta">Calidad-Precio: %1$.0f/10 - Me gusta: %2$s\n</string>
+    <string name="resumen_linea_precio">Precio: %1$.2f x %2$.0f = %3$.2f\n</string>
+    <string name="descuento_no_aplica">Descuento estudiante: No aplica\n</string>
+    <string name="precio_final">Precio final: %.2f €</string>
+    <string name="media_raci_n">Media Ración</string>
+    <string name="tapa_mayus">Tapa</string>
+    <string name="raci_n_mayus">Ración</string>
+    <string name="si">Si</string>
+    <string name="no">No</string>
+    <string name="cr_tico_gastron_mico">¡Crítico Gastronómico!</string>
+    <string name="has_realizado_una_rese_a_de_3_bares_distintos_y_has_obtenido_el_t_tulo_de_cr_tico_gastron_mico_tu_paladar_es_digno_de_una_estrella_michelin">Has realizado una reseña de 3 bares distintos y has obtenido el título de Crítico Gastronómico. ¡Tu paladar es digno de una estrella Michelin!</string>
+    <string name="viva_murcia">¡Viva Murcia!</string>
     <string-array name="lista_bares">
         <item>La Marinera Sabrosona</item>
         <item>El Rincón del Michirón</item>
@@ -75,13 +90,13 @@
         <item>Hojaldre crujiente relleno de carne, huevo y chorizo.</item>
     </string-array>
     <string-array name="precios_tapas">
-        <item>2,50 €</item>
-        <item>3,00 €</item>
-        <item>2,50 €</item>
-        <item>3,50 €</item>
-        <item>3,50 €</item>
-        <item>2,80 €</item>
-        <item>2,50 €</item>
-        <item>3,00 €</item>
+        <item>2.50</item>
+        <item>3.00</item>
+        <item>2.50</item>
+        <item>3.50</item>
+        <item>3.50</item>
+        <item>2.80</item>
+        <item>2.50</item>
+        <item>3.00</item>
     </string-array>
 </resources>

@@ -1,5 +1,6 @@
 package com.example.gastrovotedavidns
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
 import android.widget.Toast
@@ -81,6 +82,7 @@ fun PreviewResenia(){
     }
 }
 
+@SuppressLint("LocalContextGetResourceValueCall") // He tenido que poner esta linea porque sino me daba un error al utilizar context para coger recursos de strings
 @Composable
 fun PantallaResenia(modifier: Modifier){
 
@@ -93,7 +95,7 @@ fun PantallaResenia(modifier: Modifier){
     val estrellasTapas : IntArray = intArrayOf(3, 4, 5, 3, 4, 2, 1, 5)
     val gustaTapas = remember { mutableStateListOf(false,true,false,false,true,true,false,true) }
 
-    var tamanioSelected by remember { mutableStateOf("media") }
+    var tamanioSelected by remember { mutableStateOf("tapa") }
 
     var posicionBar by remember { mutableIntStateOf(0) }
     val numeroTotalBares = listaBares.size
@@ -124,6 +126,8 @@ fun PantallaResenia(modifier: Modifier){
 
     val barReseniado = remember { mutableStateListOf(false,false,false,false,false,false,false,false) }
 
+    var mostrarLogroGastronomico by remember { mutableStateOf(false) }
+    var logroMostrado by remember { mutableStateOf(false) }
 
 
     Column(modifier = modifier
@@ -213,19 +217,12 @@ fun PantallaResenia(modifier: Modifier){
                 }
                 Text(descripcionesTapas[posicionBar], style = MaterialTheme.typography.bodySmall)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(preciosTapas[posicionBar], style = MaterialTheme.typography.bodyMedium)
+                    Text("${preciosTapas[posicionBar]}€", style = MaterialTheme.typography.bodyMedium)
                     Row(modifier = Modifier.padding(start = 20.dp)) {
-                        for(i in 1..estrellasTapas[posicionBar]){
+                        repeat(5) {index ->
                             Icon(
-                                painter = painterResource(id = R.drawable.star),
-                                contentDescription = stringResource(R.string.estrella_completa),
-                                tint = MaterialTheme.colorScheme.secondary
-                            )
-                        }
-                        for(i in estrellasTapas[posicionBar]..4){
-                            Icon(
-                                painter = painterResource(id = R.drawable.star_outline),
-                                contentDescription = stringResource(R.string.estrella_solo_bordes),
+                                painter = if (index >= estrellasTapas[posicionBar]) painterResource(id = R.drawable.star_outline) else painterResource(id = R.drawable.star),
+                                contentDescription = stringResource(R.string.estrella_de_rese_a),
                                 tint = MaterialTheme.colorScheme.secondary
                             )
                         }
@@ -268,7 +265,7 @@ fun PantallaResenia(modifier: Modifier){
         //Seccion de puntuacion
         Column(modifier = Modifier.padding(12.dp)) {
             Text(stringResource(R.string.puntuacion))
-            Row() {
+            Row {
                 repeat(5) {index ->
                     Icon(
                         painter = if ((index+1) > estrellaTuResenia) painterResource(id = R.drawable.star_outline) else painterResource(id = R.drawable.star),
@@ -406,7 +403,7 @@ fun PantallaResenia(modifier: Modifier){
                         Button(
                             onClick = {
                                 //Proceso de limpiar todas las variables
-                                tamanioSelected = "media"
+                                tamanioSelected = "tapa"
                                 textoEstrellas = ""
                                 estrellaTuResenia = 0
                                 calidadPrecio = 5f
@@ -446,37 +443,44 @@ fun PantallaResenia(modifier: Modifier){
                     }else{
                         barReseniado[posicionBar] = true
                         var textoTamanio = ""
+                        resumen = ""
                         var cantidad = 0.0
                         when(tamanioSelected){
                             "media" -> {
-                                textoTamanio = "Media Ración"
+                                textoTamanio = context.getString(R.string.media_raci_n)
                                 cantidad = 2.0
                             }
                             "tapa" -> {
-                                textoTamanio = "Tapa"
+                                textoTamanio = context.getString(R.string.tapa_mayus)
                                 cantidad = 1.0
                             }
                             "racion" -> {
-                                textoTamanio = "Ración"
+                                textoTamanio = context.getString(R.string.raci_n_mayus)
                                 cantidad = 3.0
                             }
                         }
-                        var gusta: String
-                        if(meGusta){
-                            gusta = "Si"
+                        val gusta: String = if(meGusta){
+                            context.getString(R.string.si)
                         }else{
-                            gusta = "No"
+                            context.getString(R.string.no)
                         }
 
                         val precio = preciosTapas[posicionBar].toDoubleOrNull() ?: 0.0
 
+                        //He pasado todos los strings al strings.xml para poder traducirlos sin problema y que se vea bien en todos los idiomas
+                        resumen += context.getString(R.string.resumen_linea_tapa_bar, listaTapas[posicionBar], listaBares[posicionBar])
+                        resumen += context.getString(R.string.resumen_linea_tamanio, textoTamanio, estrellaTuResenia, textoEstrellas)
+                        resumen += context.getString(R.string.resumen_linea_calidad_gusta, calidadPrecio, gusta)
+                        resumen += context.getString(R.string.resumen_linea_precio, precio, cantidad, (cantidad * precio))
 
-                        resumen += "${listaTapas[posicionBar]} - ${listaBares[posicionBar]}\n"
-                        resumen += "${textoTamanio} - ${estrellaTuResenia}/5 (${textoEstrellas})\n"
-                        resumen += "Calidad-Precio: ${calidadPrecio}/10 - Me gusta: ${gusta}\n"
-                        resumen += "Precio: ${precio} x ${cantidad} = ${cantidad * precio}\n"
-                        resumen += "Descuento estudiante: ${(cantidad*precio) * 0.10}\n"
-                        resumen += "Precio final: ${precio - ((cantidad*precio) * 0.10)}"
+                        if (descuentoEstudiante) {
+                            resumen += context.getString(R.string.descuento_estudiante, (cantidad * precio) * 0.10)
+                            resumen += context.getString(R.string.precio_final, (cantidad * precio) - ((cantidad * precio) * 0.10))
+                        } else {
+                            resumen += context.getString(R.string.descuento_no_aplica)
+                            resumen += context.getString(R.string.precio_final, (cantidad * precio))
+                        }
+
                     }
                 },
                 modifier = Modifier.weight(1f),
@@ -497,7 +501,7 @@ fun PantallaResenia(modifier: Modifier){
         }
 
         //LinearProgressIndicator para indicar cuantos bares llevamos reseñados
-        var reseniados = barReseniado.count({ it })
+        val reseniados = barReseniado.count{ it }
 
 
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -507,6 +511,34 @@ fun PantallaResenia(modifier: Modifier){
                 modifier = Modifier.fillMaxWidth(),
                 color = MaterialTheme.colorScheme.primary,
                 trackColor = MaterialTheme.colorScheme.surfaceVariant
+            )
+        }
+
+        //Logro Crítico Gastronomico
+        if(reseniados >= 3 && !logroMostrado){
+            mostrarLogroGastronomico = true
+        }
+
+        if (mostrarLogroGastronomico) {
+            AlertDialog(
+                onDismissRequest = {
+                    //Si el usuario clicka fuera del dialogo salimos
+                    mostrarLogroGastronomico = false
+                    logroMostrado = true
+                },
+                //Titulo de la ventana
+                title = { Text(stringResource(R.string.cr_tico_gastron_mico)) },
+                text = { Text(stringResource(R.string.has_realizado_una_rese_a_de_3_bares_distintos_y_has_obtenido_el_t_tulo_de_cr_tico_gastron_mico_tu_paladar_es_digno_de_una_estrella_michelin)) },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            mostrarLogroGastronomico = false
+                            logroMostrado = true
+                        }
+                    ) {
+                        Text(stringResource(R.string.viva_murcia))
+                    }
+                },
             )
         }
 
