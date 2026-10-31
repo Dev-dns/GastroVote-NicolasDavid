@@ -1,6 +1,8 @@
 package com.example.gastrovotedavidns
 
+import android.content.Context
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -25,6 +27,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -42,6 +45,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
@@ -86,13 +90,13 @@ fun PantallaResenia(modifier: Modifier){
     val descripcionesTapas: Array<String> = stringArrayResource(R.array.descripciones_tapas)
     val preciosTapas: Array<String> = stringArrayResource(R.array.precios_tapas)
 
-    var estrellasTapas : IntArray = intArrayOf(3, 4, 5, 3, 4, 2, 1, 5)
-    var gustaTapas = remember { mutableStateListOf(false,true,false,false,true,true,false,true) }
+    val estrellasTapas : IntArray = intArrayOf(3, 4, 5, 3, 4, 2, 1, 5)
+    val gustaTapas = remember { mutableStateListOf(false,true,false,false,true,true,false,true) }
 
     var tamanioSelected by remember { mutableStateOf("media") }
 
     var posicionBar by remember { mutableIntStateOf(0) }
-    var numeroTotalBares = listaBares.size
+    val numeroTotalBares = listaBares.size
 
     var textoEstrellas by remember { mutableStateOf("") }
     var estrellaTuResenia by remember { mutableIntStateOf(0) }
@@ -108,9 +112,18 @@ fun PantallaResenia(modifier: Modifier){
     var descuentoEstudiante by remember { mutableStateOf(false) }
 
     var comentarioResenia by remember {mutableStateOf("")}
-    var maxCaracteres = 200
+    val maxCaracteres = 200
 
     var mostrarDialogoLimpiar by remember { mutableStateOf(false) }
+
+    var resumen by remember { mutableStateOf("") }
+
+
+    //Sacamos el contexto de la app para usarlo en cosas como los Toast
+    val context: Context = LocalContext.current
+
+    val barReseniado = remember { mutableStateListOf(false,false,false,false,false,false,false,false) }
+
 
 
     Column(modifier = modifier
@@ -132,9 +145,9 @@ fun PantallaResenia(modifier: Modifier){
             Button(
                 onClick = {
                     if(posicionBar-1 >= 0){
-                        posicionBar--;
+                        posicionBar--
                     }else{
-                        posicionBar = numeroTotalBares-1;
+                        posicionBar = numeroTotalBares-1
                     }
                 },
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.secondary)
@@ -149,9 +162,9 @@ fun PantallaResenia(modifier: Modifier){
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.secondary),
                 onClick = {
                     if(posicionBar+1 < numeroTotalBares){
-                        posicionBar++;
+                        posicionBar++
                     }else{
-                        posicionBar = 0;
+                        posicionBar = 0
                     }
                 }
             ) {
@@ -176,15 +189,26 @@ fun PantallaResenia(modifier: Modifier){
                 ) {
                     Text(listaTapas[posicionBar], style = MaterialTheme.typography.titleMedium)
 
+
+
                     Icon(
                         painter = if (gustaTapas[posicionBar]) painterResource(id = R.drawable.heart) else painterResource(id = R.drawable.heart_outline),
                         contentDescription = stringResource(R.string.corazon_de_me_gusta),
                         modifier = Modifier.clickable {
                             gustaTapas[posicionBar] = !gustaTapas[posicionBar] // Cambia el estado al hacer clic
+                            //Sacamos un toast al pulsar el corazon de me gusta para indicar que se ha marcado o desmarcado
+                            if(gustaTapas[posicionBar]){
+                                Toast.makeText(context,
+                                    R.string.a_adido_a_favoritos,Toast.LENGTH_SHORT).show()
+                            }else{
+                                Toast.makeText(context,
+                                    R.string.quitado_de_favoritos,Toast.LENGTH_SHORT).show()
+                            }
                         },
                         tint = MaterialTheme.colorScheme.secondary
                     )
-                    
+
+
 
                 }
                 Text(descripcionesTapas[posicionBar], style = MaterialTheme.typography.bodySmall)
@@ -392,7 +416,10 @@ fun PantallaResenia(modifier: Modifier){
                                 meGusta = false
                                 descuentoEstudiante = false
                                 comentarioResenia = ""
+                                resumen = ""
                                 mostrarDialogoLimpiar = false
+                                Toast.makeText(context,
+                                    R.string.formulario_limpio,Toast.LENGTH_SHORT).show()
                             }
                         ) {
                             Text(stringResource(R.string.s_limpiar))
@@ -410,17 +437,79 @@ fun PantallaResenia(modifier: Modifier){
                 )
             }
 
-
             Spacer(modifier = Modifier.weight(0.1f))
             Button( // Boton de publicar reseña
-                onClick = {  },
+                onClick = {
+                    if(estrellaTuResenia == 0){
+                        Toast.makeText(context,
+                            R.string.punt_a_la_tapa_antes_de_publicar,Toast.LENGTH_SHORT).show()
+                    }else{
+                        barReseniado[posicionBar] = true
+                        var textoTamanio = ""
+                        var cantidad = 0.0
+                        when(tamanioSelected){
+                            "media" -> {
+                                textoTamanio = "Media Ración"
+                                cantidad = 2.0
+                            }
+                            "tapa" -> {
+                                textoTamanio = "Tapa"
+                                cantidad = 1.0
+                            }
+                            "racion" -> {
+                                textoTamanio = "Ración"
+                                cantidad = 3.0
+                            }
+                        }
+                        var gusta: String
+                        if(meGusta){
+                            gusta = "Si"
+                        }else{
+                            gusta = "No"
+                        }
+
+                        val precio = preciosTapas[posicionBar].toDoubleOrNull() ?: 0.0
+
+
+                        resumen += "${listaTapas[posicionBar]} - ${listaBares[posicionBar]}\n"
+                        resumen += "${textoTamanio} - ${estrellaTuResenia}/5 (${textoEstrellas})\n"
+                        resumen += "Calidad-Precio: ${calidadPrecio}/10 - Me gusta: ${gusta}\n"
+                        resumen += "Precio: ${precio} x ${cantidad} = ${cantidad * precio}\n"
+                        resumen += "Descuento estudiante: ${(cantidad*precio) * 0.10}\n"
+                        resumen += "Precio final: ${precio - ((cantidad*precio) * 0.10)}"
+                    }
+                },
                 modifier = Modifier.weight(1f),
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary)
             ) {
                 Text(stringResource(R.string.publicar_rese_a))
             }
+
+
         }
-        
+
+        //Seccion Resumen
+        Row(horizontalArrangement = Arrangement.Center) {
+            Text(resumen, modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp)
+                .background(MaterialTheme.colorScheme.secondary))
+        }
+
+        //LinearProgressIndicator para indicar cuantos bares llevamos reseñados
+        var reseniados = barReseniado.count({ it })
+
+
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(stringResource(R.string.ruta_de_bares, reseniados, numeroTotalBares), modifier = Modifier.padding(10.dp))
+            LinearProgressIndicator(
+                progress = {reseniados.toFloat() / numeroTotalBares.toFloat()},
+                modifier = Modifier.fillMaxWidth(),
+                color = MaterialTheme.colorScheme.primary,
+                trackColor = MaterialTheme.colorScheme.surfaceVariant
+            )
+        }
+
 
     }
 }
