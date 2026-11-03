@@ -34,6 +34,12 @@ Para asegurar la robustez y accesibilidad de la aplicación, se ha comprobado el
 
 ---
 
+## Funcionalidades Extra
+En mi caso he añadido 2 cosas como extras:
+- El contador de la ruta que indica los bares que se han ido marcando y reseñando
+- El Logro de Critico Gastronomico que al reseñar 3 bares distintos te aparece un dialogo indicandolo
+
+
 ## Análisis con Layout Inspector
 
 Durante el desarrollo, se utilizó el **Layout Inspector** de Android Studio para analizar el árbol de componentes de Jetpack Compose y optimizar la interfaz.

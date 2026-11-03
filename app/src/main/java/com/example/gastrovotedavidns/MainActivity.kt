@@ -86,6 +86,36 @@ fun PreviewResenia(){
     }
 }
 
+//Estilos reutilizables para usar en la aplicacion y no repetir codigo
+@Composable
+fun TituloSeccion(texto: String, modifier: Modifier = Modifier) {
+    Text(texto, color = MaterialTheme.colorScheme.tertiary,
+        style = MaterialTheme.typography.titleSmall,
+        modifier = modifier.padding(start = 12.dp))
+}
+
+@Composable
+fun EtiquetaCampo(texto: String, modifier: Modifier = Modifier) {
+    Text(texto, style = MaterialTheme.typography.bodyLarge, modifier = modifier.padding(12.dp))
+}
+
+@Composable
+fun BotonPrincipal(texto: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Button(onClick = onClick, modifier = modifier,
+        colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary)) {
+        Text(texto, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+fun BotonSecundario(texto: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Button(onClick = onClick, modifier = modifier,
+        colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary)) {
+        Text(texto, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.secondary)
+    }
+}
+
+
 @SuppressLint("LocalContextGetResourceValueCall") // He tenido que poner esta linea porque sino me daba un error al utilizar context para coger recursos de strings
 @Composable
 fun PantallaResenia(modifier: Modifier){
@@ -97,7 +127,7 @@ fun PantallaResenia(modifier: Modifier){
     val preciosTapas: Array<String> = stringArrayResource(R.array.precios_tapas)
 
     val estrellasTapas : IntArray = intArrayOf(3, 4, 5, 3, 4, 2, 1, 5)
-    val gustaTapas = remember { mutableStateListOf(false,true,false,false,true,true,false,true) }
+    val gustaTapas = remember { mutableStateListOf(false,false,false,false,false,false,false,false) }
 
     var tamanioSelected by remember { mutableStateOf("tapa") }
 
@@ -153,36 +183,27 @@ fun PantallaResenia(modifier: Modifier){
         Text(text= stringResource(R.string.ruta_de_la_tapa), color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.titleMedium,modifier = Modifier.padding(12.dp))
 
         //Seccion elige el bar
-        Text(text= stringResource(R.string.elige_el_bar), color = MaterialTheme.colorScheme.tertiary,style = MaterialTheme.typography.titleSmall,modifier = Modifier.padding(start = 12.dp))
+        TituloSeccion(stringResource(R.string.elige_el_bar))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Button(
-                onClick = {
-                    if(posicionBar-1 >= 0){
-                        posicionBar--
-                    }else{
-                        posicionBar = numeroTotalBares-1
-                    }
-                },
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.secondary)
-            ) {
-                Text(stringResource(R.string.menor_que))
-            }
+            BotonSecundario(stringResource(R.string.menor_que),onClick = {
+                if(posicionBar-1 >= 0){
+                    posicionBar--
+                }else{
+                    posicionBar = numeroTotalBares-1
+                }
+            })
+
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(listaBares[posicionBar],style = MaterialTheme.typography.titleSmall)
                 Text(stringResource(R.string.bar) + (posicionBar+1) + stringResource(R.string.de_8))
             }
-            Button(
-                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.secondary),
-                onClick = {
-                    if(posicionBar+1 < numeroTotalBares){
-                        posicionBar++
-                    }else{
-                        posicionBar = 0
-                    }
+            BotonSecundario(stringResource(R.string.mayor_que),onClick = {
+                if(posicionBar+1 < numeroTotalBares){
+                    posicionBar++
+                }else{
+                    posicionBar = 0
                 }
-            ) {
-                Text(stringResource(R.string.mayor_que))
-            }
+            })
         }
 
         //Seccion Ficha del bar elegido
@@ -243,7 +264,7 @@ fun PantallaResenia(modifier: Modifier){
 
         //Seccion Tu Reseña
         Column (modifier = Modifier.padding(12.dp)) {
-            Text(stringResource(R.string.tu_rese_a),color = MaterialTheme.colorScheme.tertiary,style = MaterialTheme.typography.titleSmall,modifier = Modifier.padding(start = 12.dp))
+            TituloSeccion(stringResource(R.string.tu_rese_a))
             FlowRow{
                     Text(stringResource(R.string.tama_o),modifier = Modifier
                         .align(Alignment.CenterVertically)
@@ -289,13 +310,10 @@ fun PantallaResenia(modifier: Modifier){
                 }
                 when (estrellaTuResenia) {
                     0 -> textoEstrellas = stringResource(R.string.sin_puntuar)
-                    1 -> textoEstrellas = stringResource(R.string.mejorable)
-                    2 -> textoEstrellas = stringResource(R.string.mejorable)
+                    1,2 -> textoEstrellas = stringResource(R.string.mejorable)
                     3 -> textoEstrellas = stringResource(R.string.correcta)
                     4 -> textoEstrellas = stringResource(R.string.muy_buena)
                     5 -> textoEstrellas = stringResource(R.string.espectacular)
-
-
                 }
                 Text(textoEstrellas, modifier = Modifier.padding(start = 10.dp))
             }
@@ -305,7 +323,7 @@ fun PantallaResenia(modifier: Modifier){
         //Seccion Calidad-Precio
         Row(modifier = Modifier
             .fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.calidad_precio),modifier = Modifier.padding(12.dp))
+            EtiquetaCampo(stringResource(R.string.calidad_precio))
             Slider(
                 value = calidadPrecio,
                 onValueChange = { newValue ->
@@ -349,7 +367,7 @@ fun PantallaResenia(modifier: Modifier){
 
         //Seccion Me gusta
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.me_gusta),modifier = Modifier.padding(12.dp))
+            EtiquetaCampo(stringResource(R.string.me_gusta))
             Switch(
                 checked = meGusta,
                 onCheckedChange = { meGusta = !meGusta },modifier = Modifier.padding(12.dp)
@@ -456,78 +474,69 @@ fun PantallaResenia(modifier: Modifier){
                 )
             }
 
-
-
-            Button( // Boton de publicar reseña
-                onClick = {
-                    if(estrellaTuResenia == 0){
-                        Toast.makeText(context,
-                            R.string.punt_a_la_tapa_antes_de_publicar,Toast.LENGTH_SHORT).show()
-                    }else{
-                        barReseniado[posicionBar] = true
-                        var textoTamanio = ""
-                        resumen = ""
-                        var cantidad = 0.0
-                        when(tamanioSelected){
-                            "media" -> {
-                                textoTamanio = context.getString(R.string.media_raci_n)
-                                cantidad = 2.0
-                            }
-                            "tapa" -> {
-                                textoTamanio = context.getString(R.string.tapa_mayus)
-                                cantidad = 1.0
-                            }
-                            "racion" -> {
-                                textoTamanio = context.getString(R.string.raci_n_mayus)
-                                cantidad = 3.0
-                            }
-                        }
-                        val gusta: String = if(meGusta){
-                            context.getString(R.string.si)
-                        }else{
-                            context.getString(R.string.no)
-                        }
-                        //Cogemos las etiquetas como Picante etc, asi como el comentario
-                        val etiquetas = listOfNotNull(
-                            if (vegetariana) context.getString(R.string.vegetariana) else null,
-                            if (sinGluten) context.getString(R.string.sin_gluten) else null,
-                            if (picante) context.getString(R.string.picante) else null
-                        ).joinToString(", ").ifEmpty { context.getString(R.string.ninguna) }
-
-                        val precio = preciosTapas[posicionBar].toDoubleOrNull() ?: 0.0
-
-                        //He pasado todos los strings al strings.xml para poder traducirlos sin problema y que se vea bien en todos los idiomas
-                        resumen += context.getString(R.string.resumen_linea_tapa_bar, listaTapas[posicionBar], listaBares[posicionBar])
-                        resumen += context.getString(R.string.resumen_linea_tamanio, textoTamanio, estrellaTuResenia, textoEstrellas)
-                        resumen += context.getString(R.string.resumen_linea_calidad_gusta, calidadPrecio, gusta)
-                        resumen += context.getString(R.string.resumen_linea_etiquetas, etiquetas)
-                        resumen += context.getString(R.string.resumen_linea_comentario, comentarioResenia.ifBlank { "-" })
-                        resumen += context.getString(R.string.resumen_linea_precio, precio, cantidad, (cantidad * precio))
-
-                        if (descuentoEstudiante) {
-                            resumen += context.getString(R.string.descuento_estudiante, (cantidad * precio) * 0.10)
-                            resumen += context.getString(R.string.precio_final, (cantidad * precio) - ((cantidad * precio) * 0.10))
-                        } else {
-                            resumen += context.getString(R.string.descuento_no_aplica)
-                            resumen += context.getString(R.string.precio_final, (cantidad * precio))
-                        }
-
-
-
-
-                        Toast.makeText(context,
-                            context.getString(R.string.rese_a_publicada),Toast.LENGTH_SHORT).show()
-
-
+            //Boton Publicar Reseña
+            BotonPrincipal(stringResource(R.string.publicar_rese_a), onClick = {if(estrellaTuResenia == 0){
+                Toast.makeText(context,
+                    R.string.punt_a_la_tapa_antes_de_publicar,Toast.LENGTH_SHORT).show()
+            }else{
+                barReseniado[posicionBar] = true
+                var textoTamanio = ""
+                resumen = ""
+                var cantidad = 0.0
+                when(tamanioSelected){
+                    "media" -> {
+                        textoTamanio = context.getString(R.string.media_raci_n)
+                        cantidad = 2.0
                     }
-                },
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
-                colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary)
-            ) {
-                Text(stringResource(R.string.publicar_rese_a),textAlign = TextAlign.Center)
-            }
+                    "tapa" -> {
+                        textoTamanio = context.getString(R.string.tapa_mayus)
+                        cantidad = 1.0
+                    }
+                    "racion" -> {
+                        textoTamanio = context.getString(R.string.raci_n_mayus)
+                        cantidad = 3.0
+                    }
+                }
+                val gusta: String = if(meGusta){
+                    context.getString(R.string.si)
+                }else{
+                    context.getString(R.string.no)
+                }
+                //Cogemos las etiquetas como Picante etc, asi como el comentario
+                val etiquetas = listOfNotNull(
+                    if (vegetariana) context.getString(R.string.vegetariana) else null,
+                    if (sinGluten) context.getString(R.string.sin_gluten) else null,
+                    if (picante) context.getString(R.string.picante) else null
+                ).joinToString(", ").ifEmpty { context.getString(R.string.ninguna) }
+
+                val precio = preciosTapas[posicionBar].toDoubleOrNull() ?: 0.0
+
+                //He pasado todos los strings al strings.xml para poder traducirlos sin problema y que se vea bien en todos los idiomas
+                resumen += context.getString(R.string.resumen_linea_tapa_bar, listaTapas[posicionBar], listaBares[posicionBar])
+                resumen += context.getString(R.string.resumen_linea_tamanio, textoTamanio, estrellaTuResenia, textoEstrellas)
+                resumen += context.getString(R.string.resumen_linea_calidad_gusta, calidadPrecio, gusta)
+                resumen += context.getString(R.string.resumen_linea_etiquetas, etiquetas)
+                resumen += context.getString(R.string.resumen_linea_comentario, comentarioResenia.ifBlank { "-" })
+                resumen += context.getString(R.string.resumen_linea_precio, precio, cantidad, (cantidad * precio))
+
+                if (descuentoEstudiante) {
+                    resumen += context.getString(R.string.descuento_estudiante, (cantidad * precio) * 0.10)
+                    resumen += context.getString(R.string.precio_final, (cantidad * precio) - ((cantidad * precio) * 0.10))
+                } else {
+                    resumen += context.getString(R.string.descuento_no_aplica)
+                    resumen += context.getString(R.string.precio_final, (cantidad * precio))
+                }
+
+
+
+
+                Toast.makeText(context,
+                    context.getString(R.string.rese_a_publicada),Toast.LENGTH_SHORT).show()
+
+
+            }},modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight() )
 
 
         }
