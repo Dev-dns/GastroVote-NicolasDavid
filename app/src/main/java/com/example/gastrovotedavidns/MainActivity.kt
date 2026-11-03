@@ -13,10 +13,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -46,6 +49,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
@@ -129,6 +133,9 @@ fun PantallaResenia(modifier: Modifier){
     var mostrarLogroGastronomico by remember { mutableStateOf(false) }
     var logroMostrado by remember { mutableStateOf(false) }
 
+    //LinearProgressIndicator para indicar cuantos bares llevamos reseñados
+    val reseniados = barReseniado.count{ it }
+
 
     Column(modifier = modifier
         .verticalScroll(scrollState)
@@ -136,7 +143,9 @@ fun PantallaResenia(modifier: Modifier){
         //Imagen del banner de Gastrovote
         Image(
             painter = painterResource(R.drawable.banner_gastrovote_resenia),
-            contentDescription = stringResource(R.string.banner_actividad_rese_a)
+            contentDescription = stringResource(R.string.banner_actividad_rese_a),
+            modifier = Modifier.fillMaxWidth(),
+            contentScale = ContentScale.FillWidth
         )
         //Titulo principal
         Text(text= stringResource(R.string.gastrovote),style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 14.dp, top = 10.dp))
@@ -233,31 +242,33 @@ fun PantallaResenia(modifier: Modifier){
 
 
         //Seccion Tu Reseña
-        Column(modifier = Modifier.padding(12.dp)) {
+        Column (modifier = Modifier.padding(12.dp)) {
             Text(stringResource(R.string.tu_rese_a),color = MaterialTheme.colorScheme.tertiary,style = MaterialTheme.typography.titleSmall,modifier = Modifier.padding(start = 12.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.tama_o))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(
-                        selected = tamanioSelected == "tapa",
-                        onClick = { tamanioSelected = "tapa" }
-                    )
-                    Text(stringResource(R.string.tapa))
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(
-                        selected = tamanioSelected == "media",
-                        onClick = { tamanioSelected = "media" }
-                    )
-                    Text(stringResource(R.string.media))
-                }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    RadioButton(
-                        selected = tamanioSelected == "racion",
-                        onClick = { tamanioSelected = "racion" }
-                    )
-                    Text(stringResource(R.string.raci_n))
-                }
+            FlowRow{
+                    Text(stringResource(R.string.tama_o),modifier = Modifier
+                        .align(Alignment.CenterVertically)
+                        .padding(end = 8.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(
+                            selected = tamanioSelected == "tapa",
+                            onClick = { tamanioSelected = "tapa" }
+                        )
+                        Text(stringResource(R.string.tapa))
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(
+                            selected = tamanioSelected == "media",
+                            onClick = { tamanioSelected = "media" }
+                        )
+                        Text(stringResource(R.string.media))
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        RadioButton(
+                            selected = tamanioSelected == "racion",
+                            onClick = { tamanioSelected = "racion" }
+                        )
+                        Text(stringResource(R.string.raci_n))
+                    }
             }
         }
 
@@ -300,8 +311,8 @@ fun PantallaResenia(modifier: Modifier){
                 onValueChange = { newValue ->
                     calidadPrecio = newValue
                 },
-                valueRange = 1f..10f,
-                steps = 8,
+                valueRange = 0f..10f,
+                steps = 9,
                 modifier = Modifier.weight(1f)
             )
             Text(
@@ -311,22 +322,29 @@ fun PantallaResenia(modifier: Modifier){
         }
 
         //Seccion Tipos / Vegetariana / Sin gluten / picante
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(12.dp)) {
-            Checkbox( //CheckBox Picante
-                checked = vegetariana,
-                onCheckedChange = { vegetariana = !vegetariana }
-            )
-            Text(stringResource(R.string.vegetariana))
-            Checkbox( // Checkbox SinGluten
-                checked = sinGluten,
-                onCheckedChange = { sinGluten = !sinGluten }
-            )
-            Text(stringResource(R.string.sin_gluten))
-            Checkbox( // Checkbox Picante
-                checked = picante,
-                onCheckedChange = { picante = !picante }
-            )
-            Text(stringResource(R.string.picante))
+        //Cambio el Row por un FlowRow para que se adapte de manera correcta y se baje abajo cuando sea necesario
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Checkbox( //CheckBox Vegetariana
+                    checked = vegetariana,
+                    onCheckedChange = { vegetariana = !vegetariana }
+                )
+                Text(stringResource(R.string.vegetariana))
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Checkbox( // Checkbox SinGluten
+                    checked = sinGluten,
+                    onCheckedChange = { sinGluten = !sinGluten }
+                )
+                Text(stringResource(R.string.sin_gluten))
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Checkbox( // Checkbox Picante
+                    checked = picante,
+                    onCheckedChange = { picante = !picante }
+                )
+                Text(stringResource(R.string.picante))
+            }
         }
 
         //Seccion Me gusta
@@ -378,14 +396,17 @@ fun PantallaResenia(modifier: Modifier){
         }
 
         //Seccion de los botones
-        Row(modifier = Modifier
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp),modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 12.dp, end = 12.dp)) {
+            .padding(start = 12.dp, end = 12.dp)
+            .height(IntrinsicSize.Min)) { // Utilizamos el size para que coja la del hijo mas grande
             Button( // Boton de limpiar
                 onClick = {
                     mostrarDialogoLimpiar = true
                 },
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight() // Le permitimos que coja el height hasta coger al IntrinsicSize
             ) {
                 Text(stringResource(R.string.limpiar))
             }
@@ -417,7 +438,8 @@ fun PantallaResenia(modifier: Modifier){
                                 mostrarDialogoLimpiar = false
                                 Toast.makeText(context,
                                     R.string.formulario_limpio,Toast.LENGTH_SHORT).show()
-                            }
+                            },
+                            modifier = Modifier.weight(1f)
                         ) {
                             Text(stringResource(R.string.s_limpiar))
                         }
@@ -434,7 +456,8 @@ fun PantallaResenia(modifier: Modifier){
                 )
             }
 
-            Spacer(modifier = Modifier.weight(0.1f))
+
+
             Button( // Boton de publicar reseña
                 onClick = {
                     if(estrellaTuResenia == 0){
@@ -464,6 +487,12 @@ fun PantallaResenia(modifier: Modifier){
                         }else{
                             context.getString(R.string.no)
                         }
+                        //Cogemos las etiquetas como Picante etc, asi como el comentario
+                        val etiquetas = listOfNotNull(
+                            if (vegetariana) context.getString(R.string.vegetariana) else null,
+                            if (sinGluten) context.getString(R.string.sin_gluten) else null,
+                            if (picante) context.getString(R.string.picante) else null
+                        ).joinToString(", ").ifEmpty { context.getString(R.string.ninguna) }
 
                         val precio = preciosTapas[posicionBar].toDoubleOrNull() ?: 0.0
 
@@ -471,6 +500,8 @@ fun PantallaResenia(modifier: Modifier){
                         resumen += context.getString(R.string.resumen_linea_tapa_bar, listaTapas[posicionBar], listaBares[posicionBar])
                         resumen += context.getString(R.string.resumen_linea_tamanio, textoTamanio, estrellaTuResenia, textoEstrellas)
                         resumen += context.getString(R.string.resumen_linea_calidad_gusta, calidadPrecio, gusta)
+                        resumen += context.getString(R.string.resumen_linea_etiquetas, etiquetas)
+                        resumen += context.getString(R.string.resumen_linea_comentario, comentarioResenia.ifBlank { "-" })
                         resumen += context.getString(R.string.resumen_linea_precio, precio, cantidad, (cantidad * precio))
 
                         if (descuentoEstudiante) {
@@ -481,12 +512,21 @@ fun PantallaResenia(modifier: Modifier){
                             resumen += context.getString(R.string.precio_final, (cantidad * precio))
                         }
 
+
+
+
+                        Toast.makeText(context,
+                            context.getString(R.string.rese_a_publicada),Toast.LENGTH_SHORT).show()
+
+
                     }
                 },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary)
             ) {
-                Text(stringResource(R.string.publicar_rese_a))
+                Text(stringResource(R.string.publicar_rese_a),textAlign = TextAlign.Center)
             }
 
 
@@ -500,8 +540,6 @@ fun PantallaResenia(modifier: Modifier){
                 .background(MaterialTheme.colorScheme.secondary))
         }
 
-        //LinearProgressIndicator para indicar cuantos bares llevamos reseñados
-        val reseniados = barReseniado.count{ it }
 
 
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -541,6 +579,7 @@ fun PantallaResenia(modifier: Modifier){
                 },
             )
         }
+
 
 
     }

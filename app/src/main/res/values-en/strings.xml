@@ -1,4 +1,9 @@
 <resources>
+    <string name="rese_a_publicada">Review Published!</string>
+    <string name="resumen_linea_etiquetas">Tags: %1$s\n</string>
+    <string name="resumen_linea_comentario">Comment: %1$s\n</string>
+    <string name="ninguna">None</string>
+    <string name="sin_comentario">No comment</string>
     <string name="app_name">GastroVote DavidNS</string>
     <string name="gastrovote" translatable="false">Gastrovote</string>
     <string name="ruta_de_la_tapa">Tapas Route</string>
@@ -72,7 +77,7 @@
     </string-array>
 
     <string-array name="lista_tapas">
-        <item>Marinera (Russian salad on a crunchy bagel)</item>
+        <item>Marinera</item>
         <item>Spicy michirones stew</item>
         <item>Zarangollo and prawn toast</item>
         <item>Oxtail croquette</item>

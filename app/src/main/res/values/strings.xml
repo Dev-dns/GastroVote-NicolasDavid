@@ -1,4 +1,7 @@
 <resources>
+    <string name="resumen_linea_etiquetas">Etiquetas: %1$s\n</string>
+    <string name="resumen_linea_comentario">Comentario: %1$s\n</string>
+    <string name="sin_comentario">Sin comentario</string>
     <string name="app_name">GastroVote DavidNS</string>
     <string name="gastrovote" translatable="false">Gastrovote</string>
     <string name="ruta_de_la_tapa">Ruta de la tapa</string>
@@ -59,6 +62,8 @@
     <string name="cr_tico_gastron_mico">¡Crítico Gastronómico!</string>
     <string name="has_realizado_una_rese_a_de_3_bares_distintos_y_has_obtenido_el_t_tulo_de_cr_tico_gastron_mico_tu_paladar_es_digno_de_una_estrella_michelin">Has realizado una reseña de 3 bares distintos y has obtenido el título de Crítico Gastronómico. ¡Tu paladar es digno de una estrella Michelin!</string>
     <string name="viva_murcia">¡Viva Murcia!</string>
+    <string name="ninguna">Ninguna</string>
+    <string name="rese_a_publicada">¡Reseña Publicada!</string>
     <string-array name="lista_bares">
         <item>La Marinera Sabrosona</item>
         <item>El Rincón del Michirón</item>
