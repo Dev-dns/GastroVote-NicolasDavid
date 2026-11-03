@@ -509,7 +509,7 @@ fun PantallaResenia(modifier: Modifier){
             LinearProgressIndicator(
                 progress = {reseniados.toFloat() / numeroTotalBares.toFloat()},
                 modifier = Modifier.fillMaxWidth(),
-                color = MaterialTheme.colorScheme.primary,
+                color = MaterialTheme.colorScheme.secondary,
                 trackColor = MaterialTheme.colorScheme.surfaceVariant
             )
         }
