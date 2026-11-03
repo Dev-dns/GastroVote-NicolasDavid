@@ -1,62 +1,105 @@
 # GastroVote - David Nicolás Sánchez
 
-## Entrega 1 - UT2 - Kotlin con Compose
-Tal y como se especifica en los requisitos de entrega, a continuación se muestran las capturas de la aplicación ejecutándose en **modo vertical, en tema oscuro y con el idioma configurado en inglés**:
+**Opción elegida:** Kotlin con Jetpack Compose
 
-|                          Pantalla Principal (Dark/EN)                          |                            Formulario y Resumen (Dark/EN)                             |
-|:------------------------------------------------------------------------------:|:-------------------------------------------------------------------------------------:|
-| ![Pantalla Principal Dark English](docs/capturas/pantalla_principal_dark_en.png) | ![Pantalla Formulario con Resumen Dark English](docs/capturas/form_resumen_dark_en.png) |
+## Descripción de la app
+
+GastroVote es una app Android para seguir las rutas de la tapa de la Región de Murcia. El usuario elige un bar de la ruta, consulta la ficha de su tapa (descripción, precio y puntuación media) y escribe una reseña con puntuación, tamaño de la ración, etiquetas, comentario y descuento de estudiante. Al publicarla, la app calcula el precio final y muestra el progreso de la ruta.
+
+He personalizado la app a mi gusto añadiendo nuevos recursos como el icono de la app, banner, y los estilos, que siguen la paleta de colores de las imagenes
+
+---
+
+## Entrega 1 - UT2
+
+### Lo implementado
+
+- **Cabecera:** banner, título «GastroVote» y subtítulo «Ruta de la tapa».
+- **Selector de bar:** botones ◀ ▶ que recorren los 8 bares de forma circular, con el nombre y la posición («Bar 1 de 8»).
+- **Ficha del bar:** tarjeta con tapa, descripción, precio base, puntuación media con estrellas y corazón de favorito (cada bar recuerda su estado mientras la app está abierta).
+- **Formulario de reseña:** tamaño (Tapa / Media ración / Ración), puntuación con estrellas y texto de opinión, calidad-precio (barra de 0 a 10), etiquetas (Vegetariana, Sin gluten, Picante), «Me gusta», descuento de estudiante y comentario de hasta 200 caracteres.
+- **Botón «Publicar reseña»:** valida que haya puntuación, calcula el precio según el tamaño y el descuento, y escribe un resumen completo con un Toast de confirmación.
+- **Botón «Limpiar»:** diálogo de confirmación y restauración del formulario sin tocar el bar elegido ni el progreso.
+- **Progreso de la ruta:** barra y texto «Ruta: N de 8 bares», sin contar dos veces el mismo bar.
+- **Recursos:** textos en español e inglés, catálogo en `string-array`, modo oscuro y estilos reutilizables (`TituloSeccion`, `EtiquetaCampo`, `BotonPrincipal`, `BotonSecundario`).
+
+### Ampliaciones opcionales
+
+- **Contador de caracteres del comentario** («120/200»), que se actualiza mientras se escribe.
+- **Logro «Crítico gastronómico»:** al reseñar el tercer bar distinto aparece un diálogo que anuncia el logro.
+
+### Capturas
+
+Capturas de la aplicación ejecutándose en **modo vertical, tema oscuro e idioma inglés**:
+
+|                           Pantalla principal (Dark/EN)                           |                  Formulario y resumen (Dark/EN)                  |
+|:--------------------------------------------------------------------------------:|:----------------------------------------------------------------:|
+| ![Pantalla Principal Dark English](docs/capturas/pantalla_principal_dark_en.png) | ![Formulario y Resumen](docs/capturas/form_resumen_claro_en.png) |
+
 
 ---
 
 ## Pruebas (RA2.g)
 
-Para asegurar la robustez y accesibilidad de la aplicación, se ha comprobado el correcto funcionamiento bajo las siguientes condiciones especificadas en la rúbrica:
+Se ha comprobado el funcionamiento de la app en las siguientes condiciones.
 
-### 1. Pruebas de Interfaz y Accesibilidad
+### 1. Pruebas de interfaz y accesibilidad
 
-| Condición              | Descripción de la prueba                                                                                                                           | Estado |                                                                     Captura de evidencia                                                                      |
-|:-----------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------|:------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------:|
-| **Tamaño de Pantalla** | Ejecución en *Small Phone* y *Medium Tablet*. El `verticalScroll` funciona correctamente en pantallas pequeñas, permitiendo ver todo el contenido. | ✅ OK  |                  ![APP en Small Phone](docs/capturas/pantalla_small_phone.png) ![APP en Medium Tablet](docs/capturas/pantalla_medium_tablet.png)                  |
-| **Temas**              | Visualización correcta y contraste adecuado tanto en **Tema Claro** como en **Tema Oscuro**.                                                       | ✅ OK  |       ![Pantalla en Modo Oscuro](docs/capturas/pantalla_principal_dark_en.png) ![Pantalla en Modo Claro](docs/capturas/pantalla_princiapal_modo_claro.png)        |
-| **Idiomas**            | Cambio dinámico del sistema entre **Español** e **Inglés**. Los `strings.xml` se aplican correctamente sin desbordamientos de texto.               | ✅ OK  | ![Pantalla en Ingles - Claro](docs/capturas/pantalla_princiapal_modo_claro.png)  ![Pantalla Español - Claro](docs/capturas/pantalla_princiapal_espania_claro.png) |
-| **Accesibilidad**      | Tamaño de fuente del sistema al **máximo**. La interfaz se adapta usando `sp` y el scroll permite navegar sin que se corten los textos.            | ✅ OK  |                                             ![Pantalla con fuente al maximo](docs/capturas/prueba_texto_grande.png)                                             |
+| Prueba                                               | Resultado esperado                                                          | Resultado obtenido | Corrección aplicada                                                                                                         | Captura                                                                                                                                     |
+|:-----------------------------------------------------|:----------------------------------------------------------------------------|:-------------------|:----------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------------------------------|
+| **Tamaño de pantalla** (Small Phone y Medium Tablet) | Se ve todo el contenido y el `verticalScroll` permite llegar hasta el final | ✅ OK              | No fue necesaria                                                                                                            | ![Small Phone](docs/capturas/pantalla_small_phone.png) ![Medium Tablet](docs/capturas/pantalla_medium_tablet.png)                           |
+| **Temas** (claro y oscuro)                           | Los textos se leen bien con buen contraste en ambos temas                   | ✅ OK              | He diseñado una nueva paleta de colores y los he ido combinando para que se pueda leer bien todo tanto en oscuro como claro | ![Modo oscuro](docs/capturas/pantalla_principal_dark_en.png) ![Modo claro](docs/capturas/pantalla_princiapal_modo_claro.png)                |
+| **Idiomas** (español e inglés)                       | Todos los textos se traducen y no hay desbordamientos                       | ✅ OK              | Utilizado los string resources y los archivos de strings.xml tanto español como ingles para asegurar la correcta traduccion | ![Inglés - claro](docs/capturas/pantalla_princiapal_modo_claro.png) ![Español - claro](docs/capturas/pantalla_princiapal_espania_claro.png) |
+| **Fuente del sistema al máximo**                     | Los textos no se cortan y el scroll permite ver todo                        | ✅ OK              | Las filas de los `RadioButton` y de las etiquetas se desbordaban; se sustituyeron por `FlowRow`                             | ![Fuente al máximo](docs/capturas/prueba_texto_grande.png)                                                                                  |
 
-### 2. Casos Límite (Lógica de Negocio)
+### 2. Casos límite
 
-| Caso Límite Evaluado       | Comportamiento esperado y obtenido                                                                                                     | Estado |                                                              Captura                                                              |
-|:---------------------------|:---------------------------------------------------------------------------------------------------------------------------------------|:------:|:---------------------------------------------------------------------------------------------------------------------------------:|
-| **Navegación Circular**    | Al pulsar `<` en el primer bar se pasa al último (8). Al pulsar `>` en el último, se vuelve al primero (1). Funciona correctamente.    | ✅ OK  | ![Prueba Bar posicion 1](docs/capturas/prueba_mayor_que_bar_1.png) ![Prueba Bar posicion 8](docs/capturas/prueba_menor_que_bar_8.png) |
-| **Publicar sin estrellas** | Si `estrellaTuResenia == 0`, se bloquea la acción y se muestra el Toast *"Puntúa la tapa antes de publicar"*.                          | ✅ OK  |                            ![Prueba valorar sin puntuar](docs/capturas/prueba_valorar_sin_estrella.png)                             |
-| **Cálculos de precio**     | Probado el tamaño (Tapa x1, Media x2, Ración x3) combinado con el switch de Descuento (10%). La matemática del precio final es exacta. | ✅ OK  |                         ![Prueba calcular precio](docs/capturas/prueba_calculo_estudiante_media_racion.png)                         |
-| **Reseñar bar repetido**   | Al reseñar un bar que ya tenía reseña, la barra de progreso de la ruta NO avanza. Solo cuenta bares distintos.                         | ✅ OK  |                          ![Prueba reseñar varias veces](docs/capturas/prueba_valorar_bar_varias_veces.png)                          | 
-| **Cancelar Limpieza**      | Al pulsar el botón "Limpiar" y luego elegir "Cancelar" en el `AlertDialog`, los datos introducidos se mantienen intactos.              | ✅ OK  |                                 ![Prueba dialogo limpiar](docs/capturas/prueba_dialogo_limpiar.png)                                 |
+| Prueba                             | Resultado esperado                                                  | Resultado obtenido | Corrección aplicada                                                                                         | Captura                                                                                               |
+|:-----------------------------------|:--------------------------------------------------------------------|:-------------------|:------------------------------------------------------------------------------------------------------------|:------------------------------------------------------------------------------------------------------|
+| **Navegación circular**            | ◀ en el bar 1 pasa al bar 8, y ▶ en el bar 8 pasa al bar 1          | ✅ OK              | Me aseguro si el indice es menor o mayor que el numero total para volver al primero o al ultimo de la lista | ![Bar 1](docs/capturas/prueba_mayor_que_bar_1.png) ![Bar 8](docs/capturas/prueba_menor_que_bar_8.png) |
+| **Publicar sin estrellas**         | No se publica y aparece el Toast «Puntúa la tapa antes de publicar» | ✅ OK              | Se comprueba que hay estrellas seleccionadas para poder publicar la reseña                                  | ![Sin puntuar](docs/capturas/prueba_valorar_sin_estrella.png)                                         |
+| **Reseñar dos veces el mismo bar** | La barra de progreso no avanza la segunda vez                       | ✅ OK              | Utilizo un array para verificar si los bares han sido reseñados, en ese caso no se suma su reseña           | ![Varias veces](docs/capturas/prueba_valorar_bar_varias_veces.png)                                    |
+| **Cancelar el diálogo de Limpiar** | Los datos del formulario se mantienen intactos                      | ✅ OK              | Aparece el dialogo, si se pulsa cancelar se quita el dialogo y no se ejecuta nada                           | ![Diálogo limpiar](docs/capturas/prueba_dialogo_limpiar.png)                                          |
+
+### 3. Cálculo del precio
+
+Bar de prueba: **Taberna La Marinera** (Marinera, precio base 2,50 €).
+
+| Tamaño            | Descuento de estudiante | Resultado esperado | Resultado obtenido | Corrección aplicada | Captura                                                                          |
+|:------------------|:-----------------------:|:------------------:|:------------------:|:--------------------|:---------------------------------------------------------------------------------|
+| Tapa (×1)         |           No            |       2,50 €       |       ✅ OK        | Ninguna             | ![Tapa sin descuento](docs/capturas/precio_tapa_sin_descuento.png)               |
+| Tapa (×1)         |           Sí            |       2,25 €       |       ✅ OK        | Ninguna             | ![Tapa con descuento](docs/capturas/precio_tapa_con_descuento.png)               |
+| Media ración (×2) |           No            |       5,00 €       |       ✅ OK        | Ninguna             | ![Media sin descuento](docs/capturas/precio_media_sin_descuento.png)             |
+| Media ración (×2) |           Sí            |       4,50 €       |       ✅ OK        | Ninguna             | ![Media con descuento](docs/capturas/prueba_calculo_estudiante_media_racion.png) |
+| Ración (×3)       |           No            |       7,50 €       |       ✅ OK        | Ninguna             | ![Ración sin descuento](docs/capturas/precio_racion_sin_descuento.png)           |
+| Ración (×3)       |           Sí            |       6,75 €       |       ✅ OK        | Ninguna             | ![Ración con descuento](docs/capturas/precio_racion_con_descuento.png)           |
 
 ---
-
-## Funcionalidades Extra
-En mi caso he añadido 2 cosas como extras:
-- El contador de la ruta que indica los bares que se han ido marcando y reseñando
-- El Logro de Critico Gastronomico que al reseñar 3 bares distintos te aparece un dialogo indicandolo
-
 
 ## Análisis con Layout Inspector
 
-Durante el desarrollo, se utilizó el **Layout Inspector** de Android Studio para analizar el árbol de componentes de Jetpack Compose y optimizar la interfaz.
+Se utilizó el **Layout Inspector** de Android Studio para analizar el árbol de componentes de Jetpack Compose.
 
 **Problema de diseño localizado y solucionado:**
-> *Me he dado cuenta que al subirle el tamaño a la fuente, se desborda y no se ajusta bien por la pantalla, me toca solucionarlo con los row afectados como los de los radio button, solucionado con FlowRow*
+Al subir el tamaño de la fuente del sistema, las filas con varios elementos (como la de los `RadioButton` de tamaño) se desbordaban y se salían de la pantalla. Se solucionó sustituyendo esas filas por `FlowRow`, que baja los elementos a la línea siguiente cuando no caben.
 
-![Layout inspector](docs/capturas/prueba_layout_inspector.png)
 
-## Limitaciones Conocidas
-Al cambiar por ejemplo de idioma, tema o fuente como no se guardan los datos por no poder guardar el estado ya que se usa remember y no rememberSaveable
-
-## Ayudas externas utilizadas
-Gemini AI - Claude
-Busqueda de documentacion y recursos de Androdid ,Kotlin y Compose por internet
-Las imagenes utilizadas son generadas por ChatGPT
-
+![Layout Inspector](docs/capturas/prueba_layout_inspector.png)
 
 ---
-*Desarrollado por David Nicolás Sánchez - dnsdev
+
+## Limitaciones conocidas
+
+- El estado de la pantalla (reseña, favoritos y progreso) no se conserva al cambiar el idioma, el tema o el tamaño de fuente, porque la actividad se recrea y se usa `remember` en lugar de `rememberSaveable`.
+- Los favoritos y las reseñas solo se guardan mientras la app está abierta (todavía no hay base de datos).
+
+---
+
+## Ayudas externas utilizadas
+
+- **Asistentes de IA:** Gemini y Claude 
+- **Documentación y recursos** de Android, Kotlin y Compose encontrados en Internet. (Android Developers)
+- **Imágenes** (banner e iconos): generadas con ChatGPT. Los iconos de corazones o estrellas son de internet, licencia libre
+
+---
+*Desarrollado por David Nicolás Sánchez - dnsdev*
