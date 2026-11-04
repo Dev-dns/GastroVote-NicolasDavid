@@ -57,6 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.logic.calcularPrecio
+import com.example.gastrovotedavidns.model.TamanioTapa
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.BotonSecundario
 import com.example.gastrovotedavidns.ui.components.EtiquetaCampo
@@ -105,7 +106,7 @@ fun PantallaResenia(modifier: Modifier){
     val estrellasTapas : IntArray = intArrayOf(3, 4, 5, 3, 4, 2, 1, 5)
     val gustaTapas = remember { mutableStateListOf(false,false,false,false,false,false,false,false) }
 
-    var tamanioSelected by remember { mutableStateOf("tapa") }
+    var tamanioSelected by remember { mutableStateOf(TamanioTapa.TAPA) }
 
     var posicionBar by remember { mutableIntStateOf(0) }
     val numeroTotalBares = listaBares.size
@@ -247,24 +248,24 @@ fun PantallaResenia(modifier: Modifier){
                         .padding(end = 8.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(
-                            selected = tamanioSelected == "tapa",
-                            onClick = { tamanioSelected = "tapa" }
+                            selected = tamanioSelected == TamanioTapa.TAPA,
+                            onClick = { tamanioSelected = TamanioTapa.TAPA }
                         )
-                        Text(stringResource(R.string.tapa))
+                        Text(stringResource(TamanioTapa.TAPA.nombreRes))
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(
-                            selected = tamanioSelected == "media",
-                            onClick = { tamanioSelected = "media" }
+                            selected = tamanioSelected == TamanioTapa.MEDIA,
+                            onClick = { tamanioSelected =  TamanioTapa.MEDIA }
                         )
-                        Text(stringResource(R.string.media))
+                        Text(stringResource(TamanioTapa.MEDIA.nombreRes))
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         RadioButton(
-                            selected = tamanioSelected == "racion",
-                            onClick = { tamanioSelected = "racion" }
+                            selected = tamanioSelected == TamanioTapa.RACION,
+                            onClick = { tamanioSelected =  TamanioTapa.RACION }
                         )
-                        Text(stringResource(R.string.raci_n))
+                        Text(stringResource(TamanioTapa.RACION.nombreRes))
                     }
             }
         }
@@ -418,7 +419,7 @@ fun PantallaResenia(modifier: Modifier){
                         Button(
                             onClick = {
                                 //Proceso de limpiar todas las variables
-                                tamanioSelected = "tapa"
+                                tamanioSelected =  TamanioTapa.TAPA
                                 textoEstrellas = ""
                                 estrellaTuResenia = 0
                                 calidadPrecio = 5f
@@ -457,26 +458,14 @@ fun PantallaResenia(modifier: Modifier){
             }else{
                 barReseniado[posicionBar] = true
 
-                var textoTamanio = ""
+                val textoTamanio = ""
                 resumen = "" // Limpiamos el estado anterior del resumen
 
                 //Obtenemos los datos respectivos al precio para poder calcular
-                var cantidad = 0
+                val cantidad = tamanioSelected.multiplicador
                 val precio = preciosTapas[posicionBar].toDoubleOrNull() ?: 0.0
-                when(tamanioSelected){
-                    "media" -> {
-                        textoTamanio = context.getString(R.string.media_raci_n)
-                        cantidad = 2
-                    }
-                    "tapa" -> {
-                        textoTamanio = context.getString(R.string.tapa_mayus)
-                        cantidad = 1
-                    }
-                    "racion" -> {
-                        textoTamanio = context.getString(R.string.raci_n_mayus)
-                        cantidad = 3
-                    }
-                }
+
+
                 val subtotal = precio * cantidad
                 val precioFinal = calcularPrecio(precio,cantidad, descuentoEstudiante)
 

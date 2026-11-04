@@ -18,9 +18,6 @@
     <string name="estrella_solo_bordes">Outline star</string>
     <string name="tu_rese_a">Your Review</string>
     <string name="tama_o">Size</string>
-    <string name="tapa" translatable="false">Tapa</string>
-    <string name="media">Half portion</string>
-    <string name="raci_n">Full portion</string>
     <string name="puntuacion">Rating</string>
     <string name="estrella_de_rese_a">Review star</string>
     <string name="sin_puntuar">Unrated</string>
