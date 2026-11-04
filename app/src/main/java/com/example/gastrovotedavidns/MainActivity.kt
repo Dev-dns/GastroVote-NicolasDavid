@@ -42,10 +42,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -58,6 +58,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.logic.calcularPrecio
 import com.example.gastrovotedavidns.model.TamanioTapa
+import com.example.gastrovotedavidns.model.crearListaBares
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.BotonSecundario
 import com.example.gastrovotedavidns.ui.components.EtiquetaCampo
@@ -97,19 +98,29 @@ fun PreviewResenia(){
 @Composable
 fun PantallaResenia(modifier: Modifier){
 
-    val scrollState = rememberScrollState()
-    val listaBares: Array<String> = stringArrayResource(R.array.lista_bares)
-    val listaTapas: Array<String> = stringArrayResource(R.array.lista_tapas)
-    val descripcionesTapas: Array<String> = stringArrayResource(R.array.descripciones_tapas)
-    val preciosTapas: Array<String> = stringArrayResource(R.array.precios_tapas)
 
-    val estrellasTapas : IntArray = intArrayOf(3, 4, 5, 3, 4, 2, 1, 5)
-    val gustaTapas = remember { mutableStateListOf(false,false,false,false,false,false,false,false) }
+
+    val scrollState = rememberScrollState()
+    val arrayBares: Array<String> = stringArrayResource(R.array.lista_bares)
+    val arrayTapas: Array<String> = stringArrayResource(R.array.lista_tapas)
+    val arrayDescripciones: Array<String> = stringArrayResource(R.array.descripciones_tapas)
+    val arrayPrecios: Array<String> = stringArrayResource(R.array.precios_tapas)
+    val arrayEstrellas: Array<String> = stringArrayResource(R.array.puntuaciones_tapas)
+
+    val bares = remember {crearListaBares(arrayBares,arrayTapas,arrayDescripciones,arrayPrecios,arrayEstrellas)}
+    val numeroTotalBares = bares.size
+    var posicionBar by remember { mutableIntStateOf(0) }
+    val barActual = bares[posicionBar]
+
+    //Cambio la inicializacion de las listas para que lo haga con el tamaño de los bares y lo pase a una lista mutable
+    val gustaTapas = remember { List(bares.size) { false }.toMutableStateList() }
+    val barReseniado = remember { List(bares.size) { false }.toMutableStateList() }
+
 
     var tamanioSelected by remember { mutableStateOf(TamanioTapa.TAPA) }
 
-    var posicionBar by remember { mutableIntStateOf(0) }
-    val numeroTotalBares = listaBares.size
+
+
 
     var textoEstrellas by remember { mutableStateOf("") }
     var estrellaTuResenia by remember { mutableIntStateOf(0) }
@@ -135,7 +146,6 @@ fun PantallaResenia(modifier: Modifier){
     //Sacamos el contexto de la app para usarlo en cosas como los Toast
     val context: Context = LocalContext.current
 
-    val barReseniado = remember { mutableStateListOf(false,false,false,false,false,false,false,false) }
 
     var mostrarLogroGastronomico by remember { mutableStateOf(false) }
     var logroMostrado by remember { mutableStateOf(false) }
@@ -171,7 +181,7 @@ fun PantallaResenia(modifier: Modifier){
             })
 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(listaBares[posicionBar],style = MaterialTheme.typography.titleSmall)
+                Text(barActual.nombre,style = MaterialTheme.typography.titleSmall)
                 Text(stringResource(R.string.bar) + (posicionBar+1) + stringResource(R.string.de_8))
             }
             BotonSecundario(stringResource(R.string.mayor_que),onClick = {
@@ -198,7 +208,7 @@ fun PantallaResenia(modifier: Modifier){
                     horizontalArrangement = Arrangement.SpaceBetween,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text(listaTapas[posicionBar], style = MaterialTheme.typography.titleMedium)
+                    Text(barActual.tapa, style = MaterialTheme.typography.titleMedium)
 
 
 
@@ -222,13 +232,13 @@ fun PantallaResenia(modifier: Modifier){
 
 
                 }
-                Text(descripcionesTapas[posicionBar], style = MaterialTheme.typography.bodySmall)
+                Text(barActual.descripcionTapa, style = MaterialTheme.typography.bodySmall)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("${preciosTapas[posicionBar]}€", style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.precio_tapa, barActual.precioTapa), style = MaterialTheme.typography.bodyMedium)
                     Row(modifier = Modifier.padding(start = 20.dp)) {
                         repeat(5) {index ->
                             Icon(
-                                painter = if (index >= estrellasTapas[posicionBar]) painterResource(id = R.drawable.star_outline) else painterResource(id = R.drawable.star),
+                                painter = if (index >= barActual.estrellasTapa) painterResource(id = R.drawable.star_outline) else painterResource(id = R.drawable.star),
                                 contentDescription = stringResource(R.string.estrella_de_rese_a),
                                 tint = MaterialTheme.colorScheme.secondary
                             )
@@ -458,12 +468,12 @@ fun PantallaResenia(modifier: Modifier){
             }else{
                 barReseniado[posicionBar] = true
 
-                val textoTamanio = ""
+                val textoTamanio = context.getString(tamanioSelected.nombreRes)
                 resumen = "" // Limpiamos el estado anterior del resumen
 
                 //Obtenemos los datos respectivos al precio para poder calcular
                 val cantidad = tamanioSelected.multiplicador
-                val precio = preciosTapas[posicionBar].toDoubleOrNull() ?: 0.0
+                val precio = barActual.precioTapa
 
 
                 val subtotal = precio * cantidad
@@ -486,7 +496,7 @@ fun PantallaResenia(modifier: Modifier){
 
 
                 //He pasado todos los strings al strings.xml para poder traducirlos sin problema y que se vea bien en todos los idiomas
-                resumen += context.getString(R.string.resumen_linea_tapa_bar, listaTapas[posicionBar], listaBares[posicionBar])
+                resumen += context.getString(R.string.resumen_linea_tapa_bar, barActual.tapa, barActual.nombre)
                 resumen += context.getString(R.string.resumen_linea_tamanio, textoTamanio, estrellaTuResenia, textoEstrellas)
                 resumen += context.getString(R.string.resumen_linea_calidad_gusta, calidadPrecio, gusta)
                 resumen += context.getString(R.string.resumen_linea_etiquetas, etiquetas)

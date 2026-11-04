@@ -61,6 +61,7 @@
     <string name="viva_murcia">¡Viva Murcia!</string>
     <string name="ninguna">Ninguna</string>
     <string name="rese_a_publicada">¡Reseña Publicada!</string>
+    <string name="precio_tapa" translatable="false">%1$.2f €</string>
     <string-array name="lista_bares" translatable="false">
         <item>La Marinera Sabrosona</item>
         <item>El Rincón del Michirón</item>
@@ -100,5 +101,15 @@
         <item>2.80</item>
         <item>2.50</item>
         <item>3.00</item>
+    </string-array>
+    <string-array name="puntuaciones_tapas" translatable="false">
+        <item>3</item>
+        <item>2</item>
+        <item>5</item>
+        <item>4</item>
+        <item>4</item>
+        <item>5</item>
+        <item>3</item>
+        <item>1</item>
     </string-array>
 </resources>
