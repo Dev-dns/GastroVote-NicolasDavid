@@ -57,6 +57,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.gastrovotedavidns.ui.components.BotonPrincipal
+import com.example.gastrovotedavidns.ui.components.BotonSecundario
+import com.example.gastrovotedavidns.ui.components.EtiquetaCampo
+import com.example.gastrovotedavidns.ui.components.TituloSeccion
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
 import kotlin.math.roundToInt
 
@@ -86,34 +90,7 @@ fun PreviewResenia(){
     }
 }
 
-//Estilos reutilizables para usar en la aplicacion y no repetir codigo
-@Composable
-fun TituloSeccion(texto: String, modifier: Modifier = Modifier) {
-    Text(texto, color = MaterialTheme.colorScheme.tertiary,
-        style = MaterialTheme.typography.titleSmall,
-        modifier = modifier.padding(start = 12.dp))
-}
 
-@Composable
-fun EtiquetaCampo(texto: String, modifier: Modifier = Modifier) {
-    Text(texto, style = MaterialTheme.typography.bodyLarge, modifier = modifier.padding(12.dp))
-}
-
-@Composable
-fun BotonPrincipal(texto: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Button(onClick = onClick, modifier = modifier,
-        colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.secondary)) {
-        Text(texto, textAlign = TextAlign.Center)
-    }
-}
-
-@Composable
-fun BotonSecundario(texto: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    Button(onClick = onClick, modifier = modifier,
-        colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary)) {
-        Text(texto, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.secondary)
-    }
-}
 
 
 @SuppressLint("LocalContextGetResourceValueCall") // He tenido que poner esta linea porque sino me daba un error al utilizar context para coger recursos de strings
