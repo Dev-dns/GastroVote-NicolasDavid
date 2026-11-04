@@ -56,6 +56,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.gastrovotedavidns.logic.calcularPrecio
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.BotonSecundario
 import com.example.gastrovotedavidns.ui.components.EtiquetaCampo
@@ -89,11 +90,7 @@ fun PreviewResenia(){
     }
 }
 
-const val DESCUENTO_ESTUDIANTE = 0.10
-fun calcularPrecio(precio: Double, cantidad: Int, descuento: Boolean): Double {
-    val subtotal = precio * cantidad
-    return if (descuento) subtotal * (1 - DESCUENTO_ESTUDIANTE) else subtotal
-}
+
 
 @SuppressLint("LocalContextGetResourceValueCall") // He tenido que poner esta linea porque sino me daba un error al utilizar context para coger recursos de strings
 @Composable
