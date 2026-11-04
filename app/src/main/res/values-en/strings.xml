@@ -59,7 +59,7 @@
     <string name="si">Yes</string>
     <string name="no">No</string>
     <string name="cr_tico_gastron_mico">Gastronomic Critic!</string>
-    <string name="has_realizado_una_rese_a_de_3_bares_distintos_y_has_obtenido_el_t_tulo_de_cr_tico_gastron_mico_tu_paladar_es_digno_de_una_estrella_michelin">You have reviewed 3 different bars and earned the Gastronomic Critic title. Your palate is worthy of a Michelin star!</string>
+    <string name="dialogo_logro_gastronomico">You have reviewed 3 different bars and earned the Gastronomic Critic title. Your palate is worthy of a Michelin star!</string>
     <string name="viva_murcia">Long live Murcia!</string>
 
     <string-array name="lista_bares">

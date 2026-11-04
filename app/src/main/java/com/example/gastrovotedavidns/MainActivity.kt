@@ -546,7 +546,7 @@ fun PantallaResenia(modifier: Modifier){
                 },
                 //Titulo de la ventana
                 title = { Text(stringResource(R.string.cr_tico_gastron_mico)) },
-                text = { Text(stringResource(R.string.has_realizado_una_rese_a_de_3_bares_distintos_y_has_obtenido_el_t_tulo_de_cr_tico_gastron_mico_tu_paladar_es_digno_de_una_estrella_michelin)) },
+                text = { Text(stringResource(R.string.dialogo_logro_gastronomico)) },
                 confirmButton = {
                     Button(
                         onClick = {

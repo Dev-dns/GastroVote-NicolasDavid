@@ -57,11 +57,11 @@
     <string name="si">Si</string>
     <string name="no">No</string>
     <string name="cr_tico_gastron_mico">¡Crítico Gastronómico!</string>
-    <string name="has_realizado_una_rese_a_de_3_bares_distintos_y_has_obtenido_el_t_tulo_de_cr_tico_gastron_mico_tu_paladar_es_digno_de_una_estrella_michelin">Has realizado una reseña de 3 bares distintos y has obtenido el título de Crítico Gastronómico. ¡Tu paladar es digno de una estrella Michelin!</string>
+    <string name="dialogo_logro_gastronomico">Has realizado una reseña de 3 bares distintos y has obtenido el título de Crítico Gastronómico. ¡Tu paladar es digno de una estrella Michelin!</string>
     <string name="viva_murcia">¡Viva Murcia!</string>
     <string name="ninguna">Ninguna</string>
     <string name="rese_a_publicada">¡Reseña Publicada!</string>
-    <string-array name="lista_bares">
+    <string-array name="lista_bares" translatable="false">
         <item>La Marinera Sabrosona</item>
         <item>El Rincón del Michirón</item>
         <item>Taberna El Zarangollo</item>
@@ -71,7 +71,7 @@
         <item>Bodega La Huerta</item>
         <item>El Quinto Pino</item>
     </string-array>
-    <string-array name="lista_tapas">
+    <string-array name="lista_tapas" translatable="false">
         <item>Marinera</item>
         <item>Cazuela de michirones picantes</item>
         <item>Tosta de zarangollo y gamba</item>
@@ -91,7 +91,7 @@
         <item>Pisto de verduras acompañado de huevo de codorniz.</item>
         <item>Hojaldre crujiente relleno de carne, huevo y chorizo.</item>
     </string-array>
-    <string-array name="precios_tapas">
+    <string-array name="precios_tapas" translatable="false">
         <item>2.50</item>
         <item>3.00</item>
         <item>2.50</item>
