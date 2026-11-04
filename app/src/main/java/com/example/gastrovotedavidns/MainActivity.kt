@@ -26,7 +26,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -90,8 +89,11 @@ fun PreviewResenia(){
     }
 }
 
-
-
+const val DESCUENTO_ESTUDIANTE = 0.10
+fun calcularPrecio(precio: Double, cantidad: Int, descuento: Boolean): Double {
+    val subtotal = precio * cantidad
+    return if (descuento) subtotal * (1 - DESCUENTO_ESTUDIANTE) else subtotal
+}
 
 @SuppressLint("LocalContextGetResourceValueCall") // He tenido que poner esta linea porque sino me daba un error al utilizar context para coger recursos de strings
 @Composable
@@ -457,23 +459,32 @@ fun PantallaResenia(modifier: Modifier){
                     R.string.punt_a_la_tapa_antes_de_publicar,Toast.LENGTH_SHORT).show()
             }else{
                 barReseniado[posicionBar] = true
+
                 var textoTamanio = ""
-                resumen = ""
-                var cantidad = 0.0
+                resumen = "" // Limpiamos el estado anterior del resumen
+
+                //Obtenemos los datos respectivos al precio para poder calcular
+                var cantidad = 0
+                val precio = preciosTapas[posicionBar].toDoubleOrNull() ?: 0.0
                 when(tamanioSelected){
                     "media" -> {
                         textoTamanio = context.getString(R.string.media_raci_n)
-                        cantidad = 2.0
+                        cantidad = 2
                     }
                     "tapa" -> {
                         textoTamanio = context.getString(R.string.tapa_mayus)
-                        cantidad = 1.0
+                        cantidad = 1
                     }
                     "racion" -> {
                         textoTamanio = context.getString(R.string.raci_n_mayus)
-                        cantidad = 3.0
+                        cantidad = 3
                     }
                 }
+                val subtotal = precio * cantidad
+                val precioFinal = calcularPrecio(precio,cantidad, descuentoEstudiante)
+
+
+
                 val gusta: String = if(meGusta){
                     context.getString(R.string.si)
                 }else{
@@ -486,7 +497,7 @@ fun PantallaResenia(modifier: Modifier){
                     if (picante) context.getString(R.string.picante) else null
                 ).joinToString(", ").ifEmpty { context.getString(R.string.ninguna) }
 
-                val precio = preciosTapas[posicionBar].toDoubleOrNull() ?: 0.0
+
 
                 //He pasado todos los strings al strings.xml para poder traducirlos sin problema y que se vea bien en todos los idiomas
                 resumen += context.getString(R.string.resumen_linea_tapa_bar, listaTapas[posicionBar], listaBares[posicionBar])
@@ -494,18 +505,15 @@ fun PantallaResenia(modifier: Modifier){
                 resumen += context.getString(R.string.resumen_linea_calidad_gusta, calidadPrecio, gusta)
                 resumen += context.getString(R.string.resumen_linea_etiquetas, etiquetas)
                 resumen += context.getString(R.string.resumen_linea_comentario, comentarioResenia.ifBlank { "-" })
-                resumen += context.getString(R.string.resumen_linea_precio, precio, cantidad, (cantidad * precio))
+                resumen += context.getString(R.string.resumen_linea_precio, precio, cantidad, subtotal)
 
-                if (descuentoEstudiante) {
-                    resumen += context.getString(R.string.descuento_estudiante, (cantidad * precio) * 0.10)
-                    resumen += context.getString(R.string.precio_final, (cantidad * precio) - ((cantidad * precio) * 0.10))
+                //Bloque de los precios
+                resumen += if (descuentoEstudiante) {
+                    context.getString(R.string.descuento_estudiante, subtotal - precioFinal)
                 } else {
-                    resumen += context.getString(R.string.descuento_no_aplica)
-                    resumen += context.getString(R.string.precio_final, (cantidad * precio))
+                    context.getString(R.string.descuento_no_aplica)
                 }
-
-
-
+                resumen += context.getString(R.string.precio_final, precioFinal)
 
                 Toast.makeText(context,
                     context.getString(R.string.rese_a_publicada),Toast.LENGTH_SHORT).show()

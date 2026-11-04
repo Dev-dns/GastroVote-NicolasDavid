@@ -53,7 +53,7 @@
     <string name="resumen_linea_tapa_bar">%1$s - %2$s\n</string>
     <string name="resumen_linea_tamanio">%1$s - %2$d/5 (%3$s)\n</string>
     <string name="resumen_linea_calidad_gusta">Value for money: %1$.0f/10 - Like: %2$s\n</string>
-    <string name="resumen_linea_precio">Price: %1$.2f x %2$.0f = %3$.2f\n</string>
+    <string name="resumen_linea_precio">Price: %1$.2f x %2$d = %3$.2f\n</string>
     <string name="descuento_no_aplica">Student discount: N/A\n</string>
     <string name="precio_final">Final price: %.2f €</string>
     <string name="media_raci_n">Half Portion</string>
