@@ -7,8 +7,6 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,15 +20,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -48,7 +42,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
@@ -60,11 +53,12 @@ import com.example.gastrovotedavidns.logic.calcularPrecio
 import com.example.gastrovotedavidns.model.TamanioTapa
 import com.example.gastrovotedavidns.model.crearListaBares
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
-import com.example.gastrovotedavidns.ui.components.BotonSecundario
 import com.example.gastrovotedavidns.ui.components.EtiquetaCampo
 import com.example.gastrovotedavidns.ui.components.TituloSeccion
 import com.example.gastrovotedavidns.ui.resenia.BarraProgreso
 import com.example.gastrovotedavidns.ui.resenia.Cabecera
+import com.example.gastrovotedavidns.ui.resenia.ElegirBar
+import com.example.gastrovotedavidns.ui.resenia.FichaBar
 import com.example.gastrovotedavidns.ui.resenia.Resumen
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
 import kotlin.math.roundToInt
@@ -165,85 +159,28 @@ fun PantallaResenia(modifier: Modifier){
         //Seccion Cabecera
         Cabecera()
 
-        //Seccion elige el bar
-        TituloSeccion(stringResource(R.string.elige_el_bar),modifier = Modifier.padding(end = 12.dp))
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            BotonSecundario(stringResource(R.string.menor_que),onClick = {
-                if(posicionBar-1 >= 0){
-                    posicionBar--
-                }else{
-                    posicionBar = numeroTotalBares-1
-                }
-            })
-
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(barActual.nombre,style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(R.string.bar) + (posicionBar+1) + stringResource(R.string.de_8))
+        //Seccion elegir el bar
+        ElegirBar(
+            nombre = barActual.nombre,
+            posicion = posicionBar,
+            onAnterior = {
+                posicionBar = if (posicionBar > 0) posicionBar - 1 else numeroTotalBares - 1
+            },
+            onSiguiente = {
+                posicionBar = if (posicionBar < numeroTotalBares - 1) posicionBar + 1 else 0
             }
-            BotonSecundario(stringResource(R.string.mayor_que),onClick = {
-                if(posicionBar+1 < numeroTotalBares){
-                    posicionBar++
-                }else{
-                    posicionBar = 0
-                }
-            })
-        }
+        )
 
         //Seccion Ficha del bar elegido
-        Card(
-            modifier = Modifier
-                .padding(12.dp)
-                .fillMaxWidth(),
-            shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
-            border = BorderStroke(2.dp, MaterialTheme.colorScheme.secondary)
-
-        ) {
-            Column(modifier = Modifier.padding(12.dp)) {
-                Row(
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text(barActual.tapa, style = MaterialTheme.typography.titleMedium)
-
-
-
-                    Icon(
-                        painter = if (gustaTapas[posicionBar]) painterResource(id = R.drawable.heart) else painterResource(id = R.drawable.heart_outline),
-                        contentDescription = stringResource(R.string.corazon_de_me_gusta),
-                        modifier = Modifier.clickable {
-                            gustaTapas[posicionBar] = !gustaTapas[posicionBar] // Cambia el estado al hacer clic
-                            //Sacamos un toast al pulsar el corazon de me gusta para indicar que se ha marcado o desmarcado
-                            if(gustaTapas[posicionBar]){
-                                Toast.makeText(context,
-                                    R.string.a_adido_a_favoritos,Toast.LENGTH_SHORT).show()
-                            }else{
-                                Toast.makeText(context,
-                                    R.string.quitado_de_favoritos,Toast.LENGTH_SHORT).show()
-                            }
-                        },
-                        tint = MaterialTheme.colorScheme.secondary
-                    )
-
-
-
-                }
-                Text(barActual.descripcionTapa, style = MaterialTheme.typography.bodySmall)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.precio_tapa, barActual.precioTapa), style = MaterialTheme.typography.bodyMedium)
-                    Row(modifier = Modifier.padding(start = 20.dp)) {
-                        repeat(5) {index ->
-                            Icon(
-                                painter = if (index >= barActual.estrellasTapa) painterResource(id = R.drawable.star_outline) else painterResource(id = R.drawable.star),
-                                contentDescription = stringResource(R.string.estrella_de_rese_a),
-                                tint = MaterialTheme.colorScheme.secondary
-                            )
-                        }
-                    }
-                }
+        FichaBar(
+            bar = barActual,
+            esFavorito = gustaTapas[posicionBar],
+            onFavoritoClick = {
+                gustaTapas[posicionBar] = !gustaTapas[posicionBar]
+                val mensaje = if (gustaTapas[posicionBar]) R.string.a_adido_a_favoritos else R.string.quitado_de_favoritos
+                Toast.makeText(context, mensaje, Toast.LENGTH_SHORT).show()
             }
-        }
-
+        )
 
         //Seccion Tu Reseña
         Column (modifier = Modifier.padding(12.dp)) {
