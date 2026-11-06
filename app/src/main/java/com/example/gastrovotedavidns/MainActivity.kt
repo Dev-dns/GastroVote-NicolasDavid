@@ -500,7 +500,7 @@ fun PantallaResenia(modifier: Modifier){
                 resumen += context.getString(R.string.resumen_linea_tamanio, textoTamanio, estrellaTuResenia, textoEstrellas)
                 resumen += context.getString(R.string.resumen_linea_calidad_gusta, calidadPrecio, gusta)
                 resumen += context.getString(R.string.resumen_linea_etiquetas, etiquetas)
-                resumen += context.getString(R.string.resumen_linea_comentario, comentarioResenia.ifBlank { "-" })
+                resumen += context.getString(R.string.resumen_linea_comentario, comentarioResenia.ifBlank {R.string.sin_comentario })
                 resumen += context.getString(R.string.resumen_linea_precio, precio, cantidad, subtotal)
 
                 //Bloque de los precios

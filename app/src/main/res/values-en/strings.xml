@@ -14,8 +14,6 @@
     <string name="menor_que" translatable="false"><![CDATA[<]]></string>
     <string name="mayor_que" translatable="false"><![CDATA[>]]></string>
     <string name="corazon_de_me_gusta">Favorite heart</string>
-    <string name="estrella_completa">Full star</string>
-    <string name="estrella_solo_bordes">Outline star</string>
     <string name="tu_rese_a">Your Review</string>
     <string name="tama_o">Size</string>
     <string name="puntuacion">Rating</string>
@@ -62,28 +60,6 @@
     <string name="dialogo_logro_gastronomico">You have reviewed 3 different bars and earned the Gastronomic Critic title. Your palate is worthy of a Michelin star!</string>
     <string name="viva_murcia">Long live Murcia!</string>
 
-    <string-array name="lista_bares">
-        <item>La Marinera Sabrosona</item>
-        <item>El Rincón del Michirón</item>
-        <item>Taberna El Zarangollo</item>
-        <item>La Croqueta Mecánica</item>
-        <item>Tasca El Pimentón</item>
-        <item>Los Caballitos de Oro</item>
-        <item>Bodega La Huerta</item>
-        <item>El Quinto Pino</item>
-    </string-array>
-
-    <string-array name="lista_tapas">
-        <item>Marinera</item>
-        <item>Spicy michirones stew</item>
-        <item>Zarangollo and prawn toast</item>
-        <item>Oxtail croquette</item>
-        <item>Murcian baked octopus</item>
-        <item>Caballito with black garlic aioli</item>
-        <item>Pisto with quail egg</item>
-        <item>Mini meat pie</item>
-    </string-array>
-
     <string-array name="descripciones_tapas">
         <item>Crunchy bagel with Russian salad and anchovy.</item>
         <item>Stewed broad beans with chorizo, ham, and a spicy touch.</item>
@@ -93,16 +69,5 @@
         <item>Crispy prawn with black garlic aioli.</item>
         <item>Vegetable pisto accompanied by a quail egg.</item>
         <item>Crispy puff pastry filled with meat, egg, and chorizo.</item>
-    </string-array>
-
-    <string-array name="precios_tapas">
-        <item>2.50</item>
-        <item>3.00</item>
-        <item>2.50</item>
-        <item>3.50</item>
-        <item>3.50</item>
-        <item>2.80</item>
-        <item>2.50</item>
-        <item>3.00</item>
     </string-array>
 </resources>
