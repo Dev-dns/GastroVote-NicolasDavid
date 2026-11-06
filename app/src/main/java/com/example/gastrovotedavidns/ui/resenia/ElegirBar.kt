@@ -63,7 +63,7 @@ fun FichaBar(
                     painter = painterResource(if (esFavorito) R.drawable.heart else R.drawable.heart_outline),
                     contentDescription = stringResource(R.string.corazon_de_me_gusta),
                     modifier = Modifier.clickable(onClick = onFavoritoClick),
-                    tint = MaterialTheme.colorScheme.secondary
+                    tint = MaterialTheme.colorScheme.onPrimary
                 )
             }
             Text(bar.descripcionTapa, style = MaterialTheme.typography.bodySmall)

@@ -35,6 +35,6 @@ fun BotonPrincipal(texto: String, onClick: () -> Unit, modifier: Modifier = Modi
 fun BotonSecundario(texto: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Button(onClick = onClick, modifier = modifier,
         colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary)) {
-        Text(texto, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.secondary)
+        Text(texto, textAlign = TextAlign.Center)
     }
 }

@@ -31,7 +31,7 @@ fun Cabecera() {
     Text(
         text = stringResource(R.string.gastrovote),
         style = MaterialTheme.typography.titleLarge,
-        color = MaterialTheme.colorScheme.primary,
+        color = MaterialTheme.colorScheme.tertiary,
         modifier = Modifier.padding(start = 14.dp, top = 10.dp)
     )
     //Subtitulo

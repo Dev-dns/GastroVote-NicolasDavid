@@ -20,7 +20,8 @@ private val DarkColorScheme = darkColorScheme( // Para el modo oscuro utilizarem
     background = TextoPrincipal,
     surface = TextoSecundario,
     onBackground = Fondo,
-    onSurface = Fondo
+    onSurface = Fondo,
+    tertiary = VerdeClaro
 ) // Utilizamos las varaibles por defecto y ademas las que nos indican mas abajo en el comentario que podemos utilizar
 
 private val LightColorScheme = lightColorScheme(
@@ -31,7 +32,8 @@ private val LightColorScheme = lightColorScheme(
     background = Fondo,
     surface = Superficie,
     onBackground = TextoPrincipal,
-    onSurface = TextoPrincipal
+    onSurface = TextoPrincipal,
+    tertiary = BotonPrincipal
 
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
