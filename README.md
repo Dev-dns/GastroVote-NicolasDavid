@@ -33,7 +33,7 @@ He personalizado la app a mi gusto añadiendo nuevos recursos como el icono de l
 
 Capturas de la aplicación ejecutándose en **modo vertical, tema oscuro e idioma inglés**:
 
-|                           Pantalla principal (Dark/EN)                           |                  Formulario y resumen (Dark/EN)                  |
+|                           Pantalla principal (Dark/EN)                           |                 Formulario y resumen (Claro/EN)                  |
 |:--------------------------------------------------------------------------------:|:----------------------------------------------------------------:|
 | ![Pantalla Principal Dark English](docs/capturas/pantalla_principal_dark_en.png) | ![Formulario y Resumen](docs/capturas/form_resumen_claro_en.png) |
 
