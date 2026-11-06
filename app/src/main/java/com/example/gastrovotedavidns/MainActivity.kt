@@ -8,30 +8,13 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -40,28 +23,31 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.toMutableStateList
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.logic.calcularPrecio
+import com.example.gastrovotedavidns.model.Bar
 import com.example.gastrovotedavidns.model.TamanioTapa
 import com.example.gastrovotedavidns.model.crearListaBares
-import com.example.gastrovotedavidns.ui.components.BotonPrincipal
-import com.example.gastrovotedavidns.ui.components.EtiquetaCampo
-import com.example.gastrovotedavidns.ui.components.TituloSeccion
 import com.example.gastrovotedavidns.ui.resenia.BarraProgreso
 import com.example.gastrovotedavidns.ui.resenia.Cabecera
+import com.example.gastrovotedavidns.ui.resenia.DialogoLimpiar
+import com.example.gastrovotedavidns.ui.resenia.DialogoLogro
 import com.example.gastrovotedavidns.ui.resenia.ElegirBar
 import com.example.gastrovotedavidns.ui.resenia.FichaBar
 import com.example.gastrovotedavidns.ui.resenia.Resumen
+import com.example.gastrovotedavidns.ui.resenia.TuReseniaBotones
+import com.example.gastrovotedavidns.ui.resenia.TuReseniaCalidadPrecio
+import com.example.gastrovotedavidns.ui.resenia.TuReseniaComentario
+import com.example.gastrovotedavidns.ui.resenia.TuReseniaEstudiante
+import com.example.gastrovotedavidns.ui.resenia.TuReseniaEtiquetas
+import com.example.gastrovotedavidns.ui.resenia.TuReseniaMeGusta
+import com.example.gastrovotedavidns.ui.resenia.TuReseniaPuntuacion
+import com.example.gastrovotedavidns.ui.resenia.TuReseniaTamanio
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
-import kotlin.math.roundToInt
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -91,7 +77,7 @@ fun PreviewResenia(){
 
 
 
-@SuppressLint("LocalContextGetResourceValueCall") // He tenido que poner esta linea porque sino me daba un error al utilizar context para coger recursos de strings
+@SuppressLint("LocalContextGetResourceValueCall") // He tenido que poner esta línea porque si no me daba un error al utilizar context para coger recursos de strings
 @Composable
 fun PantallaResenia(modifier: Modifier){
 
@@ -109,7 +95,7 @@ fun PantallaResenia(modifier: Modifier){
     var posicionBar by remember { mutableIntStateOf(0) }
     val barActual = bares[posicionBar]
 
-    //Cambio la inicializacion de las listas para que lo haga con el tamaño de los bares y lo pase a una lista mutable
+    //Cambio la inicialización de las listas para que lo haga con el tamaño de los bares y lo pase a una lista mutable
     val gustaTapas = remember { List(bares.size) { false }.toMutableStateList() }
     val barReseniado = remember { List(bares.size) { false }.toMutableStateList() }
 
@@ -150,28 +136,63 @@ fun PantallaResenia(modifier: Modifier){
     //LinearProgressIndicator para indicar cuantos bares llevamos reseñados
     val reseniados = barReseniado.count{ it }
 
+    val sinPuntuar = stringResource(R.string.sin_puntuar)
+
+    //Sacamos la función de limpiar para poder llamarla directamente, la ponemos dentro de aquí para que tenga acceso a las variables
+    val limpiarFormulario: () -> Unit = {
+        tamanioSelected = TamanioTapa.TAPA
+        estrellaTuResenia = 0
+        textoEstrellas = sinPuntuar
+        calidadPrecio = 5f
+        vegetariana = false
+        sinGluten = false
+        picante = false
+        meGusta = false
+        descuentoEstudiante = false
+        comentarioResenia = ""
+        resumen = ""
+    }
+
+    //Sacamos la función de publicar reseña aquí para que la podamos llamar, como no devuelve nada la podemos dejar dentro de la clase principal
+    val publicarResenia: () -> Unit = {
+        if (estrellaTuResenia == 0) {
+            Toast.makeText(context, R.string.punt_a_la_tapa_antes_de_publicar, Toast.LENGTH_SHORT).show()
+        } else {
+            barReseniado[posicionBar] = true
+            resumen = construirResumen( // Obtenemos el string del resumen de manera directa, pasándole lo que necesita
+                context = context, bar = barActual, tamanio = tamanioSelected,
+                estrellas = estrellaTuResenia, textoEstrellas = textoEstrellas,
+                calidadPrecio = calidadPrecio, meGusta = meGusta,
+                vegetariana = vegetariana, sinGluten = sinGluten, picante = picante,
+                descuento = descuentoEstudiante, comentario = comentarioResenia
+            )
+            Toast.makeText(context, R.string.rese_a_publicada, Toast.LENGTH_SHORT).show()
+            if (barReseniado.count { it } >= 3 && !logroMostrado) mostrarLogroGastronomico = true // Calculamos de manera directa la cantidad de bares reseñados para ver si tenemos que mostrar el logro
+        }
+    }
+
 
     Column(modifier = modifier
         .verticalScroll(scrollState)
         .background(MaterialTheme.colorScheme.background)) {
 
 
-        //Seccion Cabecera
+        //Sección Cabecera
         Cabecera()
 
-        //Seccion elegir el bar
+        //Sección elegir el bar
         ElegirBar(
             nombre = barActual.nombre,
             posicion = posicionBar,
             onAnterior = {
-                posicionBar = if (posicionBar > 0) posicionBar - 1 else numeroTotalBares - 1
+                posicionBar = if (posicionBar > 0) posicionBar - 1 else numeroTotalBares - 1; limpiarFormulario() // Cada vez que se pulse el botón se limpia el formulario, pues es un bar nuevo
             },
             onSiguiente = {
-                posicionBar = if (posicionBar < numeroTotalBares - 1) posicionBar + 1 else 0
+                posicionBar = if (posicionBar < numeroTotalBares - 1) posicionBar + 1 else 0;limpiarFormulario()
             }
         )
 
-        //Seccion Ficha del bar elegido
+        //Sección Ficha del bar elegido
         FichaBar(
             bar = barActual,
             esFavorito = gustaTapas[posicionBar],
@@ -182,316 +203,106 @@ fun PantallaResenia(modifier: Modifier){
             }
         )
 
-        //Seccion Tu Reseña
-        Column (modifier = Modifier.padding(12.dp)) {
-            TituloSeccion(stringResource(R.string.tu_rese_a))
-            FlowRow{
-                    Text(stringResource(R.string.tama_o),modifier = Modifier
-                        .align(Alignment.CenterVertically)
-                        .padding(end = 8.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        RadioButton(
-                            selected = tamanioSelected == TamanioTapa.TAPA,
-                            onClick = { tamanioSelected = TamanioTapa.TAPA }
-                        )
-                        Text(stringResource(TamanioTapa.TAPA.nombreRes))
-                    }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        RadioButton(
-                            selected = tamanioSelected == TamanioTapa.MEDIA,
-                            onClick = { tamanioSelected =  TamanioTapa.MEDIA }
-                        )
-                        Text(stringResource(TamanioTapa.MEDIA.nombreRes))
-                    }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        RadioButton(
-                            selected = tamanioSelected == TamanioTapa.RACION,
-                            onClick = { tamanioSelected =  TamanioTapa.RACION }
-                        )
-                        Text(stringResource(TamanioTapa.RACION.nombreRes))
-                    }
-            }
-        }
+
+        //Sección Tu Reseña - Tamaño
+        TuReseniaTamanio(tamanioSelected, onTamanioChange = {tamanioSelected = it})
 
 
-        //Seccion de puntuacion
-        Column(modifier = Modifier.padding(12.dp)) {
-            Text(stringResource(R.string.puntuacion))
-            Row {
-                repeat(5) {index ->
-                    Icon(
-                        painter = if ((index+1) > estrellaTuResenia) painterResource(id = R.drawable.star_outline) else painterResource(id = R.drawable.star),
-                        contentDescription = stringResource(R.string.estrella_de_rese_a),
-                        modifier = Modifier.clickable {
-                            estrellaTuResenia = index+1
-                        },
-                        tint = MaterialTheme.colorScheme.secondary
-                    )
-                }
-                when (estrellaTuResenia) {
-                    0 -> textoEstrellas = stringResource(R.string.sin_puntuar)
-                    1,2 -> textoEstrellas = stringResource(R.string.mejorable)
-                    3 -> textoEstrellas = stringResource(R.string.correcta)
-                    4 -> textoEstrellas = stringResource(R.string.muy_buena)
-                    5 -> textoEstrellas = stringResource(R.string.espectacular)
-                }
-                Text(textoEstrellas, modifier = Modifier.padding(start = 10.dp))
-            }
+        //Sección de puntuacion
+        TuReseniaPuntuacion(estrellaTuResenia, textoEstrellas, onPuntuacionChange = {estrellas , texto -> estrellaTuResenia = estrellas
+            textoEstrellas = texto})
 
-        }
 
-        //Seccion Calidad-Precio
-        Row(modifier = Modifier
-            .fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            EtiquetaCampo(stringResource(R.string.calidad_precio))
-            Slider(
-                value = calidadPrecio,
-                onValueChange = { newValue ->
-                    calidadPrecio = newValue
-                },
-                valueRange = 0f..10f,
-                steps = 9,
-                modifier = Modifier.weight(1f)
-            )
-            Text(
-                text = "${calidadPrecio.roundToInt()}/10",
-                modifier = Modifier.padding(12.dp)
-            )
-        }
+        //Sección Calidad-Precio
+        TuReseniaCalidadPrecio(calidadPrecio, onCalidadPrecioChange = {calidadPrecio = it})
 
-        //Seccion Tipos / Vegetariana / Sin gluten / picante
+
+        //Sección Tipos / Vegetariana / Sin gluten / picante
         //Cambio el Row por un FlowRow para que se adapte de manera correcta y se baje abajo cuando sea necesario
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox( //CheckBox Vegetariana
-                    checked = vegetariana,
-                    onCheckedChange = { vegetariana = !vegetariana }
-                )
-                Text(stringResource(R.string.vegetariana))
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox( // Checkbox SinGluten
-                    checked = sinGluten,
-                    onCheckedChange = { sinGluten = !sinGluten }
-                )
-                Text(stringResource(R.string.sin_gluten))
-            }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Checkbox( // Checkbox Picante
-                    checked = picante,
-                    onCheckedChange = { picante = !picante }
-                )
-                Text(stringResource(R.string.picante))
-            }
-        }
-
-        //Seccion Me gusta
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            EtiquetaCampo(stringResource(R.string.me_gusta))
-            Switch(
-                checked = meGusta,
-                onCheckedChange = { meGusta = !meGusta },modifier = Modifier.padding(12.dp)
-            )
-            if(meGusta){
-                Text(stringResource(R.string.te_gusta_esta_tapa))
-            }else{
-                Text(stringResource(R.string.te_ha_gustado))
-            }
-        }
+        TuReseniaEtiquetas(vegetariana, sinGluten, picante,onEtiquetasChange = { nuevaVegetariana, nuevaSinGluten, nuevaPicante ->
+            vegetariana = nuevaVegetariana
+            sinGluten = nuevaSinGluten
+            picante = nuevaPicante
+        })
 
 
-        //Seccion Descuento Estudiante
-        Row(verticalAlignment = Alignment.CenterVertically ) {
-            Checkbox( // Checkbox Estudiante
-                checked = descuentoEstudiante,
-                onCheckedChange = { descuentoEstudiante = !descuentoEstudiante },
-                modifier = Modifier.padding(12.dp)
-            )
-            Text(stringResource(R.string.descuento_estudiante_10))
-        }
-
-        //Seccion Comentario (Opcional)
-        Column(modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 12.dp, end = 12.dp)) {
-            OutlinedTextField(
-                value = comentarioResenia,
-                onValueChange = { nuevoTexto ->
-                    if(nuevoTexto.length <= maxCaracteres){
-                        comentarioResenia = nuevoTexto
-                    }
-                },
-                label = {Text(stringResource(R.string.comentario_opcional))},
-                placeholder = {Text(stringResource(R.string.este_tapa_me_parece))},
-                modifier = Modifier.fillMaxWidth()
-
-            )
-
-            Row(horizontalArrangement = Arrangement.End,modifier = Modifier.fillMaxWidth()) {
-                Text("${comentarioResenia.length}/${maxCaracteres}",textAlign = TextAlign.End)
-            }
-
-        }
-
-        //Seccion de los botones
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp),modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 12.dp, end = 12.dp)
-            .height(IntrinsicSize.Min)) { // Utilizamos el size para que coja la del hijo mas grande
-            Button( // Boton de limpiar
-                onClick = {
-                    mostrarDialogoLimpiar = true
-                },
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight() // Le permitimos que coja el height hasta coger al IntrinsicSize
-            ) {
-                Text(stringResource(R.string.limpiar))
-            }
-            //Codigo para el dialogo de confirmacion de limpieza de los datos
-            if (mostrarDialogoLimpiar) {
-                AlertDialog(
-                    onDismissRequest = {
-                        //Si el usuario clicka fuera del dialogo salimos
-                        mostrarDialogoLimpiar = false
-                    },
-                    //Titulo de la ventana
-                    title = { Text(text = stringResource(R.string.limpiar_la_rese_a)) },
-                    text = { Text(text = stringResource(R.string.est_s_seguro_de_que_quieres_borrar_todos_los_datos_de_la_rese_a_esta_acci_n_no_se_puede_deshacer)) },
-                    confirmButton = {
-                        Button(
-                            onClick = {
-                                //Proceso de limpiar todas las variables
-                                tamanioSelected =  TamanioTapa.TAPA
-                                textoEstrellas = ""
-                                estrellaTuResenia = 0
-                                calidadPrecio = 5f
-                                vegetariana = false
-                                sinGluten = false
-                                picante = false
-                                meGusta = false
-                                descuentoEstudiante = false
-                                comentarioResenia = ""
-                                resumen = ""
-                                mostrarDialogoLimpiar = false
-                                Toast.makeText(context,
-                                    R.string.formulario_limpio,Toast.LENGTH_SHORT).show()
-                            },
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Text(stringResource(R.string.s_limpiar))
-                        }
-                    },
-                    dismissButton = {
-                        Button(
-                            onClick = {
-                                mostrarDialogoLimpiar = false
-                            }
-                        ) {
-                            Text(stringResource(R.string.cancelar))
-                        }
-                    }
-                )
-            }
-
-            //Boton Publicar Reseña
-            BotonPrincipal(stringResource(R.string.publicar_rese_a), onClick = {if(estrellaTuResenia == 0){
-                Toast.makeText(context,
-                    R.string.punt_a_la_tapa_antes_de_publicar,Toast.LENGTH_SHORT).show()
-            }else{
-                barReseniado[posicionBar] = true
-
-                val textoTamanio = context.getString(tamanioSelected.nombreRes)
-                resumen = "" // Limpiamos el estado anterior del resumen
-
-                //Obtenemos los datos respectivos al precio para poder calcular
-                val cantidad = tamanioSelected.multiplicador
-                val precio = barActual.precioTapa
+        //Sección Me gusta
+        TuReseniaMeGusta(meGusta, onGustaChange = {meGusta = it})
 
 
-                val subtotal = precio * cantidad
-                val precioFinal = calcularPrecio(precio,cantidad, descuentoEstudiante)
+        //Sección Descuento Estudiante
+        TuReseniaEstudiante(descuentoEstudiante, onEstudianteChange = {descuentoEstudiante = it})
 
+        //Sección Comentario (Opcional)
+        TuReseniaComentario(comentarioResenia, maxCaracteres, onComentarioChange = {comentarioResenia = it})
 
+        //Sección de los botones
+        TuReseniaBotones(
+            onLimpiar = { mostrarDialogoLimpiar = true },
+            onPublicar = publicarResenia
+        )
 
-                val gusta: String = if(meGusta){
-                    context.getString(R.string.si)
-                }else{
-                    context.getString(R.string.no)
-                }
-                //Cogemos las etiquetas como Picante etc, asi como el comentario
-                val etiquetas = listOfNotNull(
-                    if (vegetariana) context.getString(R.string.vegetariana) else null,
-                    if (sinGluten) context.getString(R.string.sin_gluten) else null,
-                    if (picante) context.getString(R.string.picante) else null
-                ).joinToString(", ").ifEmpty { context.getString(R.string.ninguna) }
-
-
-
-                //He pasado todos los strings al strings.xml para poder traducirlos sin problema y que se vea bien en todos los idiomas
-                resumen += context.getString(R.string.resumen_linea_tapa_bar, barActual.tapa, barActual.nombre)
-                resumen += context.getString(R.string.resumen_linea_tamanio, textoTamanio, estrellaTuResenia, textoEstrellas)
-                resumen += context.getString(R.string.resumen_linea_calidad_gusta, calidadPrecio, gusta)
-                resumen += context.getString(R.string.resumen_linea_etiquetas, etiquetas)
-                resumen += context.getString(R.string.resumen_linea_comentario, comentarioResenia.ifBlank {R.string.sin_comentario })
-                resumen += context.getString(R.string.resumen_linea_precio, precio, cantidad, subtotal)
-
-                //Bloque de los precios
-                resumen += if (descuentoEstudiante) {
-                    context.getString(R.string.descuento_estudiante, subtotal - precioFinal)
-                } else {
-                    context.getString(R.string.descuento_no_aplica)
-                }
-                resumen += context.getString(R.string.precio_final, precioFinal)
-
-                Toast.makeText(context,
-                    context.getString(R.string.rese_a_publicada),Toast.LENGTH_SHORT).show()
-
-
-            }},modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight() )
-
-
-        }
-
-        //Seccion Resumen
+        //Sección Resumen
         Resumen(resumen)
 
         //Barra de Progreso
         BarraProgreso(reseniados, numeroTotalBares)
 
-        //Logro Crítico Gastronomico
-        if(reseniados >= 3 && !logroMostrado){
-            mostrarLogroGastronomico = true
+        //Diálogo Logro Crítico Gastronomico, como no se hace nada extra solo se le pasa la acción onCerrar
+        if (mostrarLogroGastronomico) {
+            DialogoLogro(onCerrar = {
+                mostrarLogroGastronomico = false
+                logroMostrado = true
+            })
         }
 
-        if (mostrarLogroGastronomico) {
-            AlertDialog(
-                onDismissRequest = {
-                    //Si el usuario clicka fuera del dialogo salimos
-                    mostrarLogroGastronomico = false
-                    logroMostrado = true
+        //Diálogo Limpiar, le pasamos lo que tiene que hacer si pulsa el botón de confirmar o el de cancelar
+        if (mostrarDialogoLimpiar) {
+            DialogoLimpiar(
+                onConfirmar = {
+                    limpiarFormulario()
+                    mostrarDialogoLimpiar = false
+                    Toast.makeText(context, R.string.formulario_limpio, Toast.LENGTH_SHORT).show()
                 },
-                //Titulo de la ventana
-                title = { Text(stringResource(R.string.cr_tico_gastron_mico)) },
-                text = { Text(stringResource(R.string.dialogo_logro_gastronomico)) },
-                confirmButton = {
-                    Button(
-                        onClick = {
-                            mostrarLogroGastronomico = false
-                            logroMostrado = true
-                        }
-                    ) {
-                        Text(stringResource(R.string.viva_murcia))
-                    }
-                },
+                onCancelar = { mostrarDialogoLimpiar = false }
             )
         }
-
 
 
     }
 }
 
+
+
+//Sacamos la lógica que teníamos dentro del botón de publicar reseña aquí, para tenerlo modularizado, usamos la misma lógica, pero la sacamos para poder llamarla desde cualquier parte, tiene que recibir todas las variables con la que trabajará
+fun construirResumen(
+    context: Context, bar: Bar, tamanio: TamanioTapa,
+    estrellas: Int, textoEstrellas: String, calidadPrecio: Float, meGusta: Boolean,
+    vegetariana: Boolean, sinGluten: Boolean, picante: Boolean,
+    descuento: Boolean, comentario: String
+): String {
+    val cantidad = tamanio.multiplicador
+    val precio = bar.precioTapa
+    val subtotal = precio * cantidad
+    val precioFinal = calcularPrecio(precio, cantidad, descuento)
+
+    val gusta = context.getString(if (meGusta) R.string.si else R.string.no)
+    val etiquetas = listOfNotNull(
+        if (vegetariana) context.getString(R.string.vegetariana) else null,
+        if (sinGluten) context.getString(R.string.sin_gluten) else null,
+        if (picante) context.getString(R.string.picante) else null
+    ).joinToString(", ").ifEmpty { context.getString(R.string.ninguna) }
+
+    var texto = ""
+    texto += context.getString(R.string.resumen_linea_tapa_bar, bar.tapa, bar.nombre)
+    texto += context.getString(R.string.resumen_linea_tamanio, context.getString(tamanio.nombreRes), estrellas, textoEstrellas)
+    texto += context.getString(R.string.resumen_linea_calidad_gusta, calidadPrecio, gusta)
+    texto += context.getString(R.string.resumen_linea_etiquetas, etiquetas)
+    texto += context.getString(R.string.resumen_linea_comentario, comentario.ifBlank { context.getString(R.string.sin_comentario)})
+    texto += context.getString(R.string.resumen_linea_precio, precio, cantidad, subtotal)
+    texto += if (descuento) context.getString(R.string.descuento_estudiante, subtotal - precioFinal)
+    else context.getString(R.string.descuento_no_aplica)
+    texto += context.getString(R.string.precio_final, precioFinal)
+    return texto
+}
 

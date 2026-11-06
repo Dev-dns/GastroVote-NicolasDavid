@@ -29,7 +29,7 @@ fun ElegirBar(
     nombre: String,
     posicion: Int,
     onAnterior: () -> Unit,
-    onSiguiente: () -> Unit
+    onSiguiente: () -> Unit,
 ) {
     TituloSeccion(stringResource(R.string.elige_el_bar))
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

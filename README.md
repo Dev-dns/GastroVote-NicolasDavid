@@ -6,7 +6,7 @@
 
 GastroVote es una app Android para seguir las rutas de la tapa de la Región de Murcia. El usuario elige un bar de la ruta, consulta la ficha de su tapa (descripción, precio y puntuación media) y escribe una reseña con puntuación, tamaño de la ración, etiquetas, comentario y descuento de estudiante. Al publicarla, la app calcula el precio final y muestra el progreso de la ruta.
 
-He personalizado la app a mi gusto añadiendo nuevos recursos como el icono de la app, banner, y los estilos, que siguen la paleta de colores de las imagenes
+He personalizado la app a mi gusto añadiendo nuevos recursos como el icono de la app, banner, y los estilos, que siguen la paleta de colores de las imágenes
 
 ---
 
@@ -18,10 +18,11 @@ He personalizado la app a mi gusto añadiendo nuevos recursos como el icono de l
 - **Selector de bar:** botones ◀ ▶ que recorren los 8 bares de forma circular, con el nombre y la posición («Bar 1 de 8»).
 - **Ficha del bar:** tarjeta con tapa, descripción, precio base, puntuación media con estrellas y corazón de favorito (cada bar recuerda su estado mientras la app está abierta).
 - **Formulario de reseña:** tamaño (Tapa / Media ración / Ración), puntuación con estrellas y texto de opinión, calidad-precio (barra de 0 a 10), etiquetas (Vegetariana, Sin gluten, Picante), «Me gusta», descuento de estudiante y comentario de hasta 200 caracteres.
-- **Botón «Publicar reseña»:** valida que haya puntuación, calcula el precio según el tamaño y el descuento, y escribe un resumen completo con un Toast de confirmación.
+- **Botón «Publicar reseña»:** válida que haya puntuación, calcula el precio según el tamaño y el descuento, y escribe un resumen completo con un Toast de confirmación.
 - **Botón «Limpiar»:** diálogo de confirmación y restauración del formulario sin tocar el bar elegido ni el progreso.
 - **Progreso de la ruta:** barra y texto «Ruta: N de 8 bares», sin contar dos veces el mismo bar.
 - **Recursos:** textos en español e inglés, catálogo en `string-array`, modo oscuro y estilos reutilizables (`TituloSeccion`, `EtiquetaCampo`, `BotonPrincipal`, `BotonSecundario`).
+- **Estructura de ficheros nueva implementada:** Tras terminar la primera version, decidí refactorizarlo para cumplir objetivos como la de funciones pequeñas, pero también para tener un código más limpio, quizás fue una mala idea por la cantidad de trabajo que se realizó, pero las cosas hay que realizarlas de la mejor forma posible, también pensando de cara a futuras entregas
 
 ### Ampliaciones opcionales
 
