@@ -63,6 +63,9 @@ import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.BotonSecundario
 import com.example.gastrovotedavidns.ui.components.EtiquetaCampo
 import com.example.gastrovotedavidns.ui.components.TituloSeccion
+import com.example.gastrovotedavidns.ui.resenia.BarraProgreso
+import com.example.gastrovotedavidns.ui.resenia.Cabecera
+import com.example.gastrovotedavidns.ui.resenia.Resumen
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
 import kotlin.math.roundToInt
 
@@ -157,20 +160,13 @@ fun PantallaResenia(modifier: Modifier){
     Column(modifier = modifier
         .verticalScroll(scrollState)
         .background(MaterialTheme.colorScheme.background)) {
-        //Imagen del banner de Gastrovote
-        Image(
-            painter = painterResource(R.drawable.banner_gastrovote_resenia),
-            contentDescription = stringResource(R.string.banner_actividad_rese_a),
-            modifier = Modifier.fillMaxWidth(),
-            contentScale = ContentScale.FillWidth
-        )
-        //Titulo principal
-        Text(text= stringResource(R.string.gastrovote),style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 14.dp, top = 10.dp))
-        //Subtitulo
-        Text(text= stringResource(R.string.ruta_de_la_tapa), color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.titleMedium,modifier = Modifier.padding(12.dp))
+
+
+        //Seccion Cabecera
+        Cabecera()
 
         //Seccion elige el bar
-        TituloSeccion(stringResource(R.string.elige_el_bar))
+        TituloSeccion(stringResource(R.string.elige_el_bar),modifier = Modifier.padding(end = 12.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             BotonSecundario(stringResource(R.string.menor_que),onClick = {
                 if(posicionBar-1 >= 0){
@@ -523,24 +519,10 @@ fun PantallaResenia(modifier: Modifier){
         }
 
         //Seccion Resumen
-        Row(horizontalArrangement = Arrangement.Center) {
-            Text(resumen, modifier = Modifier
-                .fillMaxWidth()
-                .padding(12.dp)
-                .background(MaterialTheme.colorScheme.secondary))
-        }
+        Resumen(resumen)
 
-
-
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.ruta_de_bares, reseniados, numeroTotalBares), modifier = Modifier.padding(10.dp))
-            LinearProgressIndicator(
-                progress = {reseniados.toFloat() / numeroTotalBares.toFloat()},
-                modifier = Modifier.fillMaxWidth(),
-                color = MaterialTheme.colorScheme.secondary,
-                trackColor = MaterialTheme.colorScheme.surfaceVariant
-            )
-        }
+        //Barra de Progreso
+        BarraProgreso(reseniados, numeroTotalBares)
 
         //Logro Crítico Gastronomico
         if(reseniados >= 3 && !logroMostrado){
@@ -574,3 +556,5 @@ fun PantallaResenia(modifier: Modifier){
 
     }
 }
+
+
