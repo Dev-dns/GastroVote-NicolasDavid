@@ -28,6 +28,7 @@ import com.example.gastrovotedavidns.ui.components.TituloSeccion
 fun ElegirBar(
     nombre: String,
     posicion: Int,
+    total : Int,
     onAnterior: () -> Unit,
     onSiguiente: () -> Unit,
 ) {
@@ -37,7 +38,7 @@ fun ElegirBar(
 
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(nombre, style = MaterialTheme.typography.titleSmall)
-            Text(stringResource(R.string.bar) + (posicion + 1) + stringResource(R.string.de_8))
+            Text(stringResource(R.string.bar_posicion, posicion + 1, total))
         }
 
         BotonSecundario(stringResource(R.string.mayor_que), onClick = onSiguiente)

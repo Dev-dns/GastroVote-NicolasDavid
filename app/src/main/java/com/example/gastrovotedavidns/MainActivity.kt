@@ -103,9 +103,9 @@ fun PantallaResenia(modifier: Modifier){
     var tamanioSelected by remember { mutableStateOf(TamanioTapa.TAPA) }
 
 
+    val sinPuntuar = stringResource(R.string.sin_puntuar)
 
-
-    var textoEstrellas by remember { mutableStateOf("") }
+    var textoEstrellas by remember { mutableStateOf(sinPuntuar) }
     var estrellaTuResenia by remember { mutableIntStateOf(0) }
 
     var calidadPrecio by remember { mutableFloatStateOf(5f) }
@@ -136,7 +136,7 @@ fun PantallaResenia(modifier: Modifier){
     //LinearProgressIndicator para indicar cuantos bares llevamos reseñados
     val reseniados = barReseniado.count{ it }
 
-    val sinPuntuar = stringResource(R.string.sin_puntuar)
+
 
     //Sacamos la función de limpiar para poder llamarla directamente, la ponemos dentro de aquí para que tenga acceso a las variables
     val limpiarFormulario: () -> Unit = {
@@ -184,11 +184,12 @@ fun PantallaResenia(modifier: Modifier){
         ElegirBar(
             nombre = barActual.nombre,
             posicion = posicionBar,
+            total = numeroTotalBares,
             onAnterior = {
-                posicionBar = if (posicionBar > 0) posicionBar - 1 else numeroTotalBares - 1; limpiarFormulario() // Cada vez que se pulse el botón se limpia el formulario, pues es un bar nuevo
+                posicionBar = if (posicionBar > 0) posicionBar - 1 else numeroTotalBares - 1
             },
             onSiguiente = {
-                posicionBar = if (posicionBar < numeroTotalBares - 1) posicionBar + 1 else 0;limpiarFormulario()
+                posicionBar = if (posicionBar < numeroTotalBares - 1) posicionBar + 1 else 0
             }
         )
 

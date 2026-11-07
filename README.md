@@ -23,6 +23,14 @@ He personalizado la app a mi gusto añadiendo nuevos recursos como el icono de l
 - **Progreso de la ruta:** barra y texto «Ruta: N de 8 bares», sin contar dos veces el mismo bar.
 - **Recursos:** textos en español e inglés, catálogo en `string-array`, modo oscuro y estilos reutilizables (`TituloSeccion`, `EtiquetaCampo`, `BotonPrincipal`, `BotonSecundario`).
 - **Estructura de ficheros nueva implementada:** Tras terminar la primera version, decidí refactorizarlo para cumplir objetivos como la de funciones pequeñas, pero también para tener un código más limpio, quizás fue una mala idea por la cantidad de trabajo que se realizó, pero las cosas hay que realizarlas de la mejor forma posible, también pensando de cara a futuras entregas
+  - `MainActivity.kt`: la actividad y `PantallaResenia`, que guarda todo el estado de la pantalla y decide qué hacer ante cada evento (publicar, limpiar, favoritos...). Aquí está también `construirResumen`, que crea el texto del resumen.
+  - `ui/resenia/`: las secciones de la pantalla como composables propios: `ElegirBar.kt` (selector y ficha del bar), `CabeceraResumen.kt` (cabecera, resumen y barra de progreso), `FormularioResenia.kt` (tamaño, puntuación, calidad-precio, etiquetas, «Me gusta», descuento, comentario y botones) y `Dialogos.kt` (confirmación de «Limpiar» y logro).
+  - `ui/components/Estilos.kt`: estilos reutilizables (`TituloSeccion`, `EtiquetaCampo`, `BotonPrincipal`, `BotonSecundario`).
+  - `ui/theme/`: colores, tipografía y tema claro/oscuro.
+  - `model/`: datos del catálogo (`Bar`, `crearListaBares`) y el enum `TamanioTapa`.
+  - `logic/`: reglas de negocio sin interfaz (`calcularPrecio`).
+
+Los composables de sección **no guardan estado**: reciben el valor que deben mostrar y avisan con una lambda (`onXxxChange`) cuando el usuario cambia algo, y es `PantallaResenia` quien lo guarda. Así cada pieza se entiende y se prueba por separado.
 
 ### Ampliaciones opcionales
 

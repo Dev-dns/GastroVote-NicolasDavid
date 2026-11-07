@@ -8,8 +8,7 @@
     <string name="ruta_de_la_tapa">Tapas Route</string>
     <string name="elige_el_bar">Choose the bar</string>
     <string name="banner_actividad_rese_a">Review Activity Banner</string>
-    <string name="bar">"Bar "</string>
-    <string name="de_8">" of 8"</string>
+    <string name="bar_posicion">Bar %1$d of %2$d</string>
     <string name="corazon_de_me_gusta">Favorite heart</string>
     <string name="tu_rese_a">Your Review</string>
     <string name="tama_o">Size</string>
