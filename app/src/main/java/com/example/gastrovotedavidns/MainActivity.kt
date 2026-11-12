@@ -2,6 +2,7 @@ package com.example.gastrovotedavidns
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -31,13 +32,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.gastrovotedavidns.logic.calcularPrecio
 import com.example.gastrovotedavidns.model.Bar
 import com.example.gastrovotedavidns.model.TamanioTapa
-import com.example.gastrovotedavidns.model.crearListaBares
+import com.example.gastrovotedavidns.model.cargarCatalogo
+import com.example.gastrovotedavidns.ui.RutaActivity
+import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.resenia.BarraProgreso
 import com.example.gastrovotedavidns.ui.resenia.Cabecera
 import com.example.gastrovotedavidns.ui.resenia.DialogoLimpiar
 import com.example.gastrovotedavidns.ui.resenia.DialogoLogro
 import com.example.gastrovotedavidns.ui.resenia.ElegirBar
-import com.example.gastrovotedavidns.ui.resenia.FichaBar
 import com.example.gastrovotedavidns.ui.resenia.Resumen
 import com.example.gastrovotedavidns.ui.resenia.TuReseniaBotones
 import com.example.gastrovotedavidns.ui.resenia.TuReseniaCalidadPrecio
@@ -81,22 +83,17 @@ fun PreviewResenia(){
 @Composable
 fun PantallaResenia(modifier: Modifier){
 
-
+    //Sacamos el contexto de la app para usarlo en cosas como los Toast
+    val context: Context = LocalContext.current
 
     val scrollState = rememberScrollState()
-    val arrayBares: Array<String> = stringArrayResource(R.array.lista_bares)
-    val arrayTapas: Array<String> = stringArrayResource(R.array.lista_tapas)
-    val arrayDescripciones: Array<String> = stringArrayResource(R.array.descripciones_tapas)
-    val arrayPrecios: Array<String> = stringArrayResource(R.array.precios_tapas)
-    val arrayEstrellas: Array<String> = stringArrayResource(R.array.puntuaciones_tapas)
 
-    val bares = remember {crearListaBares(arrayBares,arrayTapas,arrayDescripciones,arrayPrecios,arrayEstrellas)}
+    val bares = remember { cargarCatalogo(context) }
     val numeroTotalBares = bares.size
     var posicionBar by remember { mutableIntStateOf(0) }
     val barActual = bares[posicionBar]
 
     //Cambio la inicialización de las listas para que lo haga con el tamaño de los bares y lo pase a una lista mutable
-    val gustaTapas = remember { List(bares.size) { false }.toMutableStateList() }
     val barReseniado = remember { List(bares.size) { false }.toMutableStateList() }
 
 
@@ -126,8 +123,7 @@ fun PantallaResenia(modifier: Modifier){
     var resumen by remember { mutableStateOf("") }
 
 
-    //Sacamos el contexto de la app para usarlo en cosas como los Toast
-    val context: Context = LocalContext.current
+
 
 
     var mostrarLogroGastronomico by remember { mutableStateOf(false) }
@@ -193,18 +189,6 @@ fun PantallaResenia(modifier: Modifier){
             }
         )
 
-        //Sección Ficha del bar elegido
-        FichaBar(
-            bar = barActual,
-            esFavorito = gustaTapas[posicionBar],
-            onFavoritoClick = {
-                gustaTapas[posicionBar] = !gustaTapas[posicionBar]
-                val mensaje = if (gustaTapas[posicionBar]) R.string.a_adido_a_favoritos else R.string.quitado_de_favoritos
-                Toast.makeText(context, mensaje, Toast.LENGTH_SHORT).show()
-            }
-        )
-
-
         //Sección Tu Reseña - Tamaño
         TuReseniaTamanio(tamanioSelected, onTamanioChange = {tamanioSelected = it})
 
@@ -248,6 +232,16 @@ fun PantallaResenia(modifier: Modifier){
 
         //Barra de Progreso
         BarraProgreso(reseniados, numeroTotalBares)
+
+        //Boton de Enlace a la Pantalla de la Ruta
+        BotonPrincipal(
+            texto = stringResource(R.string.ver_la_ruta),
+            onClick = {
+                val intent = Intent(context, RutaActivity::class.java)
+                context.startActivity(intent) }
+        )
+
+
 
         //Diálogo Logro Crítico Gastronomico, como no se hace nada extra solo se le pasa la acción onCerrar
         if (mostrarLogroGastronomico) {

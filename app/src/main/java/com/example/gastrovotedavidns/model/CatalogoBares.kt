@@ -1,0 +1,16 @@
+package com.example.gastrovotedavidns.model
+
+import android.content.Context
+import com.example.gastrovotedavidns.R
+
+//Utilizamos una nueva Clase para crear el catalogo de los bares, sera utilizada en pantallas como Ruta, donde la llamaremos para obtener la lista de bares, en el Main quitaremos el crearListaBares por esta nueva, unicamente recibe el contexto
+fun cargarCatalogo(context: Context): List<Bar> {
+    val r = context.resources
+    return crearListaBares(
+        r.getStringArray(R.array.lista_bares),
+        r.getStringArray(R.array.lista_tapas),
+        r.getStringArray(R.array.descripciones_tapas),
+        r.getStringArray(R.array.precios_tapas),
+        r.getStringArray(R.array.puntuaciones_tapas)
+    )
+}

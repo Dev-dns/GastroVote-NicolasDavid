@@ -22,6 +22,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".ui.RutaActivity"
+            android:exported="false"
+            android:label="@string/title_activity_ruta"
+            android:theme="@style/Theme.GastroVoteDavidNS"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
