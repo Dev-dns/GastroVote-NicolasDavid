@@ -23,9 +23,15 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ui.RutaActivity"
+            android:name=".ui.ruta.RutaActivity"
             android:exported="false"
             android:label="@string/title_activity_ruta"
+            android:theme="@style/Theme.GastroVoteDavidNS"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.detalleBar.DetalleBarActivity"
+            android:exported="false"
+            android:label="@string/title_activity_detalleBar"
             android:theme="@style/Theme.GastroVoteDavidNS"
             android:windowSoftInputMode="adjustResize" />
     </application>

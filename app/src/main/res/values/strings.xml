@@ -109,8 +109,38 @@
         <item>3</item>
         <item>1</item>
     </string-array>
-    <string name="title_activity_ruta">RutaActivity</string>
+    <string-array name="direcciones_bares" translatable="false">
+        <item>Plaza de las Flores, Murcia</item>
+        <item>Plaza de Santo Domingo, Murcia</item>
+        <item>Calle Trapería, Murcia</item>
+        <item>Plaza de San Juan, Murcia</item>
+        <item>Avenida Alfonso X el Sabio, Murcia</item>
+        <item>Calle Platería, Murcia</item>
+        <item>Plaza de Belluga, Murcia</item>
+        <item>Calle Alejandro Séiquer, Murcia</item>
+    </string-array>
+
+    <string-array name="telefonos_bares" translatable="false">
+        <item>968 000 001</item>
+        <item>968 000 002</item>
+        <item>968 000 003</item>
+        <item>968 000 004</item>
+        <item>968 000 005</item>
+        <item>968 000 006</item>
+        <item>968 000 007</item>
+        <item>968 000 008</item>
+    </string-array>
+
+    <string name="web_bares" translatable="false">https://www.murciaturistica.es</string>
+
+    <string name="title_activity_ruta" translatable="false">RutaActivity</string>
     <string name="ver_la_ruta">Ver la Ruta</string>
     <string name="icono_de_checkmark">Icono de checkmark</string>
     <string name="ruta">Ruta</string>
+    <string name="title_activity_detalleBar">Detalle Bar Activity\n</string>
+    <string name="telf_direc">%1$s - %2$s</string>
+    <string name="llamar">LLAMAR</string>
+    <string name="string_web">WEB</string>
+    <string name="c_mo_llegar">CÓMO LLEGAR</string>
+    <string name="compartir">COMPARTIR</string>
 </resources>

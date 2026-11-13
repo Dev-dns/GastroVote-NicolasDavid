@@ -1,4 +1,4 @@
-package com.example.gastrovotedavidns.ui.resenia
+package com.example.gastrovotedavidns.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -21,8 +21,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.model.Bar
-import com.example.gastrovotedavidns.ui.components.BotonSecundario
-import com.example.gastrovotedavidns.ui.components.TituloSeccion
 
 @Composable
 fun ElegirBar(

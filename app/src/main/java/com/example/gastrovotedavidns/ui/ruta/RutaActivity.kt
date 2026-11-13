@@ -1,5 +1,6 @@
-package com.example.gastrovotedavidns.ui
+package com.example.gastrovotedavidns.ui.ruta
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -15,9 +16,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import com.example.gastrovotedavidns.EXTRA_POSICION_BAR
 import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.model.cargarCatalogo
-import com.example.gastrovotedavidns.ui.ruta.FichaRutaBar
+import com.example.gastrovotedavidns.ui.detalleBar.DetalleBarActivity
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
 
 class RutaActivity : ComponentActivity() {
@@ -51,7 +53,11 @@ fun RutaActivity(tituloBanner : String, modifier:  Modifier){
             FichaRutaBar(
                 bar = bares[barActual],
                 reseniado = false,
-                onClick = {}
+                onClick = { // Al hacer click en la ficha de un bar, hacemos una llamada a la actividad de detalle pasandole los datos del bar actual, en este caso la posicion
+                    val intent = Intent(context, DetalleBarActivity::class.java)
+                    intent.putExtra(EXTRA_POSICION_BAR, barActual)
+                    context.startActivity(intent)
+                }
             )
         }
     }

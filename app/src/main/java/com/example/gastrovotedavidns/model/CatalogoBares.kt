@@ -11,6 +11,10 @@ fun cargarCatalogo(context: Context): List<Bar> {
         r.getStringArray(R.array.lista_tapas),
         r.getStringArray(R.array.descripciones_tapas),
         r.getStringArray(R.array.precios_tapas),
-        r.getStringArray(R.array.puntuaciones_tapas)
+        r.getStringArray(R.array.puntuaciones_tapas),
+        r.getStringArray(R.array.direcciones_bares),
+        r.getStringArray(R.array.telefonos_bares),
+        r.getString(R.string.web_bares)
+
     )
 }
