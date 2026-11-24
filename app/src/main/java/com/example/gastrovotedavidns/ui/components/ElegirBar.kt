@@ -22,26 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.model.Bar
 
-@Composable
-fun ElegirBar(
-    nombre: String,
-    posicion: Int,
-    total : Int,
-    onAnterior: () -> Unit,
-    onSiguiente: () -> Unit,
-) {
-    TituloSeccion(stringResource(R.string.elige_el_bar))
-    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        BotonSecundario(stringResource(R.string.menor_que), onClick = onAnterior)
 
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(nombre, style = MaterialTheme.typography.titleSmall)
-            Text(stringResource(R.string.bar_posicion, posicion + 1, total))
-        }
-
-        BotonSecundario(stringResource(R.string.mayor_que), onClick = onSiguiente)
-    }
-}
 
 @Composable
 fun FichaBar(

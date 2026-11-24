@@ -146,4 +146,6 @@
     <string name="no_se_encuentra_una_app_para_lanzar_la_acci_n">No se encuentra una app para lanzar la acción</string>
     <string name="compartir_con">"Compartir con: "</string>
     <string name="me_gustaria_compartirte_esta_tapa">Me gustaria compartirte esta tapa</string>
+    <string name="bot_n_para_volver_atr_s">Botón para volver atrás</string>
+    <string name="la_ruta">La ruta</string>
 </resources>

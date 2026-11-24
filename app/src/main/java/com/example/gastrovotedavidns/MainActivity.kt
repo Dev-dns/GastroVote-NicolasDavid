@@ -32,9 +32,8 @@ import com.example.gastrovotedavidns.logic.calcularPrecio
 import com.example.gastrovotedavidns.model.Bar
 import com.example.gastrovotedavidns.model.TamanioTapa
 import com.example.gastrovotedavidns.model.cargarCatalogo
-import com.example.gastrovotedavidns.ui.ruta.RutaActivity
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
-import com.example.gastrovotedavidns.ui.components.ElegirBar
+import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
 import com.example.gastrovotedavidns.ui.resenia.BarraProgreso
 import com.example.gastrovotedavidns.ui.resenia.Cabecera
 import com.example.gastrovotedavidns.ui.resenia.DialogoLimpiar
@@ -48,6 +47,7 @@ import com.example.gastrovotedavidns.ui.resenia.TuReseniaEtiquetas
 import com.example.gastrovotedavidns.ui.resenia.TuReseniaMeGusta
 import com.example.gastrovotedavidns.ui.resenia.TuReseniaPuntuacion
 import com.example.gastrovotedavidns.ui.resenia.TuReseniaTamanio
+import com.example.gastrovotedavidns.ui.ruta.RutaActivity
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
 
 class MainActivity : ComponentActivity() {
@@ -56,7 +56,13 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             GastroVoteDavidNSTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(modifier = Modifier.fillMaxSize(),
+                    topBar = { // Establecemos la Cabecera superior, le pasamos el título y la acción a realizar
+                        CabeceraSuperior(
+                            titulo = stringResource(R.string.gastrovote),
+                            onAtras = null
+                        )
+                    }) { innerPadding ->
                     PantallaResenia(
                         modifier = Modifier.padding(innerPadding)
                     )
@@ -69,7 +75,8 @@ class MainActivity : ComponentActivity() {
 @Preview(showBackground = true)
 @Composable
 fun PreviewResenia(){
-    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+    Scaffold(modifier = Modifier.fillMaxSize(),
+        ) { innerPadding ->
         PantallaResenia(
             modifier = Modifier.padding(innerPadding)
         )
@@ -174,19 +181,6 @@ fun PantallaResenia(modifier: Modifier){
 
         //Sección Cabecera
         Cabecera()
-
-        //Sección elegir el bar
-        ElegirBar(
-            nombre = barActual.nombre,
-            posicion = posicionBar,
-            total = numeroTotalBares,
-            onAnterior = {
-                posicionBar = if (posicionBar > 0) posicionBar - 1 else numeroTotalBares - 1
-            },
-            onSiguiente = {
-                posicionBar = if (posicionBar < numeroTotalBares - 1) posicionBar + 1 else 0
-            }
-        )
 
         //Sección Tu Reseña - Tamaño
         TuReseniaTamanio(tamanioSelected, onTamanioChange = {tamanioSelected = it})

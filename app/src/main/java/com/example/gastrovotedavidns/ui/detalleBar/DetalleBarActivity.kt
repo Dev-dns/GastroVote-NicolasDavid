@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.EXTRA_POSICION_BAR
 import com.example.gastrovotedavidns.model.Bar
 import com.example.gastrovotedavidns.model.cargarCatalogo
+import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
 import com.example.gastrovotedavidns.ui.components.FichaBar
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
 
@@ -28,9 +29,9 @@ class DetalleBarActivity : ComponentActivity() {
         //En esta parte leeremos los datos que nos ha mandado la activado de ruta, le asignamos un valor default de -1
         val barActual = intent.getIntExtra(EXTRA_POSICION_BAR,-1)
 
-        val bares = cargarCatalogo(this) //Recibimos los bares pasandole this como contexto
+        val bares = cargarCatalogo(this) //Recibimos los bares pasándole this como contexto
 
-        //Comprobamos si el baractual es valido, si no lo es terminamos la pantalla
+        //Comprobamos si el bar actual es valido, si no lo es terminamos la pantalla
         if(barActual !in bares.indices){
             finish()
             return
@@ -41,7 +42,13 @@ class DetalleBarActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             GastroVoteDavidNSTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                Scaffold(modifier = Modifier.fillMaxSize(),
+                    topBar = {
+                        CabeceraSuperior(
+                            titulo = bar.nombre,
+                            onAtras = { finish() }
+                        )
+                    }) { innerPadding ->
                     DetalleBar (
                         bar = bar, modifier = Modifier.padding(innerPadding)
                     )
