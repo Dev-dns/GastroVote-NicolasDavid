@@ -133,11 +133,9 @@
 
     <string name="web_bares" translatable="false">https://www.murciaturistica.es</string>
 
-    <string name="title_activity_ruta" translatable="false">RutaActivity</string>
     <string name="ver_la_ruta">Ver la Ruta</string>
     <string name="icono_de_checkmark">Icono de checkmark</string>
     <string name="ruta">Ruta</string>
-    <string name="title_activity_detalleBar">Detalle Bar Activity\n</string>
     <string name="telf_direc">%1$s - %2$s</string>
     <string name="llamar">LLAMAR</string>
     <string name="string_web">WEB</string>
@@ -148,4 +146,7 @@
     <string name="me_gustaria_compartirte_esta_tapa">Me gustaria compartirte esta tapa</string>
     <string name="bot_n_para_volver_atr_s">Botón para volver atrás</string>
     <string name="la_ruta">La ruta</string>
+    <string name="nueva_rese_a">Nueva Reseña</string>
+    <string name="escribir_rese_a">Escribir Reseña</string>
+    <string name="todavia_no_has_rese_ado_este_bar">¡Todavia no has reseñado este bar!</string>
 </resources>

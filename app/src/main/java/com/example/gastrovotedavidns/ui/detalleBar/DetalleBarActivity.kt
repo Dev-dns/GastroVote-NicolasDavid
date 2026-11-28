@@ -1,25 +1,40 @@
 package com.example.gastrovotedavidns.ui.detalleBar
 
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.R
 import com.example.gastrovotedavidns.EXTRA_POSICION_BAR
+import com.example.gastrovotedavidns.EXTRA_RESUMEN
 import com.example.gastrovotedavidns.model.Bar
 import com.example.gastrovotedavidns.model.cargarCatalogo
+import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
 import com.example.gastrovotedavidns.ui.components.FichaBar
+import com.example.gastrovotedavidns.ui.resenia.ResenaActivity
+import com.example.gastrovotedavidns.ui.resenia.Resumen
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
 
 class DetalleBarActivity : ComponentActivity() {
@@ -50,7 +65,7 @@ class DetalleBarActivity : ComponentActivity() {
                         )
                     }) { innerPadding ->
                     DetalleBar (
-                        bar = bar, modifier = Modifier.padding(innerPadding)
+                        modifier = Modifier.padding(innerPadding), bar = bar, posicion = barActual
                     )
                 }
             }
@@ -60,13 +75,31 @@ class DetalleBarActivity : ComponentActivity() {
 
 
 @Composable
-fun DetalleBar(modifier:  Modifier, bar : Bar){
+fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int){
     val context: Context = LocalContext.current
-    Column(modifier = modifier.fillMaxWidth().padding(16.dp),verticalArrangement = Arrangement.spacedBy(16.dp)) {
+
+    //Utilizamos esta variable de momento antes de pasarlo a sharedpreferences
+    var esFavorito by rememberSaveable { mutableStateOf(false) }
+    //Variable para gestionar el estado de mi resumen, que esta conectada con el lanzador para recibir el valor del resumen
+    var miResumen by rememberSaveable { mutableStateOf<String?>(null) }
+
+    //Declaremos el lanzador que nos servira para obtener de vuelta el valor del resumen
+    val lanzadorResenia = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { resultado ->
+        if (resultado.resultCode == Activity.RESULT_OK) {
+            miResumen = resultado.data?.getStringExtra(EXTRA_RESUMEN)
+        }
+    }
+
+
+    Column(modifier = modifier
+        .fillMaxWidth()
+        .padding(16.dp),verticalArrangement = Arrangement.spacedBy(16.dp)) {
         FichaBar(
             bar = bar,
-            esFavorito = false,
-            onFavoritoClick = {}
+            esFavorito = esFavorito,
+            onFavoritoClick = {esFavorito = !esFavorito}
         )
 
         ContactoBar(bar)
@@ -81,6 +114,25 @@ fun DetalleBar(modifier:  Modifier, bar : Bar){
             context = context,
             direccion = bar.direccionBar
         )})
+
+        Text(stringResource(com.example.gastrovotedavidns.R.string.tu_rese_a))
+
+
+        Resumen(miResumen ?: stringResource(com.example.gastrovotedavidns.R.string.todavia_no_has_rese_ado_este_bar))
+
+
+        BotonPrincipal(
+            texto = stringResource(com.example.gastrovotedavidns.R.string.escribir_rese_a),
+            onClick = {
+                val intent = Intent(context, ResenaActivity::class.java)
+                intent.putExtra(EXTRA_POSICION_BAR, posicion)
+                lanzadorResenia.launch(intent)
+            }
+        )
+
+
+
+
 
     }
 }
