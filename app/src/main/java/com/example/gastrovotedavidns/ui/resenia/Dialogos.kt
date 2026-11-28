@@ -28,3 +28,14 @@ fun DialogoLogro(onCerrar: () -> Unit) {
         confirmButton = { Button(onClick = onCerrar) { Text(stringResource(R.string.viva_murcia)) } }
     )
 }
+
+@Composable
+fun DialogoDescarte(onDescartar: () -> Unit, onSeguir: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onSeguir,
+        title = { Text(stringResource(R.string.descartar_resenia_titulo)) },
+        text = { Text(stringResource(R.string.descartar_resenia_texto)) },
+        confirmButton = { Button(onClick = onDescartar) { Text(stringResource(R.string.descartar)) } },
+        dismissButton = { Button(onClick = onSeguir) { Text(stringResource(R.string.seguir_editando)) } }
+    )
+}

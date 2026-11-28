@@ -66,4 +66,22 @@
         <item>Vegetable pisto accompanied by a quail egg.</item>
         <item>Crispy puff pastry filled with meat, egg, and chorizo.</item>
     </string-array>
+
+    <!-- Entrega 2: ruta, ficha del bar y reseña -->
+    <string name="ver_la_ruta">See the Route</string>
+    <string name="ruta">Route</string>
+    <string name="la_ruta">The Route</string>
+    <string name="icono_de_checkmark">Checkmark icon</string>
+    <string name="bot_n_para_volver_atr_s">Back button</string>
+    <string name="telf_direc">%1$s - %2$s</string>
+    <string name="llamar">CALL</string>
+    <string name="string_web">WEB</string>
+    <string name="c_mo_llegar">DIRECTIONS</string>
+    <string name="compartir">SHARE</string>
+    <string name="compartir_con">"Share with: "</string>
+    <string name="me_gustaria_compartirte_esta_tapa">I\'d like to share this tapa with you</string>
+    <string name="no_se_encuentra_una_app_para_lanzar_la_acci_n">No app found to perform this action</string>
+    <string name="nueva_rese_a">New Review</string>
+    <string name="escribir_rese_a">Write Review</string>
+    <string name="todavia_no_has_rese_ado_este_bar">You haven\'t reviewed this bar yet!</string>
 </resources>

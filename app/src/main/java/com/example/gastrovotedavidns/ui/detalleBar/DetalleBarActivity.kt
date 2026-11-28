@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -99,7 +100,14 @@ fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int){
         FichaBar(
             bar = bar,
             esFavorito = esFavorito,
-            onFavoritoClick = {esFavorito = !esFavorito}
+            onFavoritoClick = {
+                esFavorito = !esFavorito
+                if(esFavorito){
+                    Toast.makeText(context, com.example.gastrovotedavidns.R.string.a_adido_a_favoritos, Toast.LENGTH_SHORT).show()
+                }else{
+                    Toast.makeText(context, com.example.gastrovotedavidns.R.string.quitado_de_favoritos, Toast.LENGTH_SHORT).show()
+                }
+            }
         )
 
         ContactoBar(bar)

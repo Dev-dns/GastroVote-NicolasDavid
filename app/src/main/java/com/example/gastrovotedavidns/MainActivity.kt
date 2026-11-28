@@ -4,13 +4,13 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -18,8 +18,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -28,25 +26,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.gastrovotedavidns.logic.calcularPrecio
-import com.example.gastrovotedavidns.model.Bar
-import com.example.gastrovotedavidns.model.TamanioTapa
+import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.model.cargarCatalogo
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
 import com.example.gastrovotedavidns.ui.resenia.BarraProgreso
 import com.example.gastrovotedavidns.ui.resenia.Cabecera
-import com.example.gastrovotedavidns.ui.resenia.DialogoLimpiar
 import com.example.gastrovotedavidns.ui.resenia.DialogoLogro
-import com.example.gastrovotedavidns.ui.resenia.Resumen
-import com.example.gastrovotedavidns.ui.resenia.TuReseniaBotones
-import com.example.gastrovotedavidns.ui.resenia.TuReseniaCalidadPrecio
-import com.example.gastrovotedavidns.ui.resenia.TuReseniaComentario
-import com.example.gastrovotedavidns.ui.resenia.TuReseniaEstudiante
-import com.example.gastrovotedavidns.ui.resenia.TuReseniaEtiquetas
-import com.example.gastrovotedavidns.ui.resenia.TuReseniaMeGusta
-import com.example.gastrovotedavidns.ui.resenia.TuReseniaPuntuacion
-import com.example.gastrovotedavidns.ui.resenia.TuReseniaTamanio
 import com.example.gastrovotedavidns.ui.ruta.RutaActivity
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
 
@@ -125,7 +111,8 @@ fun PantallaResenia(modifier: Modifier){
             texto = stringResource(R.string.ver_la_ruta),
             onClick = {
                 val intent = Intent(context, RutaActivity::class.java)
-                context.startActivity(intent) }
+                context.startActivity(intent) },
+            modifier = Modifier.fillMaxWidth().padding(16.dp)
         )
 
 
