@@ -5,6 +5,7 @@ import com.example.gastrovotedavidns.NOMBRE_PREFERENCIAS
 import com.example.gastrovotedavidns.PREF_FAVORITO
 import com.example.gastrovotedavidns.PREF_RESENIADO
 import androidx.core.content.edit
+import com.example.gastrovotedavidns.PREF_LOGRO_MOSTRADO
 
 //Utilizo esta clase centralizada para tratar con las preferencias, asi no tengo las cosas repartidas por la app, generando asi incoherencias
 class PreferenciasApp(context: Context) {
@@ -38,6 +39,15 @@ class PreferenciasApp(context: Context) {
         prefs.edit { putBoolean(PREF_FAVORITO + posicion, nuevoValor) }
         return nuevoValor
     }
+
+    fun logroMostrado() : Boolean =
+        prefs.getBoolean(PREF_LOGRO_MOSTRADO,false)
+
+
+    fun marcarLogroMostrado(){
+        prefs.edit { putBoolean(PREF_LOGRO_MOSTRADO, true) }
+    }
+
 
 
 }

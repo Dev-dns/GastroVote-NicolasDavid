@@ -1,6 +1,5 @@
 package com.example.gastrovotedavidns
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -22,11 +21,9 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.toMutableStateList
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.model.cargarCatalogo
@@ -52,57 +49,42 @@ class MainActivity : ComponentActivity() {
                             onAtras = null
                         )
                     }) { innerPadding ->
-                    PantallaResenia(
-                        modifier = Modifier.padding(innerPadding)
+                    PantallaInicio(
+                        modifier = Modifier.padding(innerPadding), reseniados,
+                        mostrarLogro, onCerrarLogro = {
+                            mostrarLogro = false
+                            PreferenciasApp(this).marcarLogroMostrado()
+                        }
                     )
                 }
             }
         }
     }
+
+
+
+    private var mostrarLogro by mutableStateOf(false)
     private var reseniados by mutableIntStateOf(0)
 
     override fun onResume() {
         super.onResume()
-        reseniados = PreferenciasApp(this).totalReseniados(totalBares(this))
+        val prefs = PreferenciasApp(this)
+        reseniados = prefs.totalReseniados(totalBares(this))
+        mostrarLogro = reseniados >= 3 && !prefs.logroMostrado()
+
     }
 
 }
 
-@Preview(showBackground = true)
 @Composable
-fun PreviewResenia(){
-    Scaffold(modifier = Modifier.fillMaxSize(),
-        ) { innerPadding ->
-        PantallaResenia(
-            modifier = Modifier.padding(innerPadding)
-        )
-    }
-}
+fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean, onCerrarLogro: () -> Unit){
 
-
-
-@SuppressLint("LocalContextGetResourceValueCall") // He tenido que poner esta línea porque si no me daba un error al utilizar context para coger recursos de strings
-@Composable
-fun PantallaResenia(modifier: Modifier){
-
-    //Sacamos el contexto de la app para usarlo en cosas como los Toast
     val context: Context = LocalContext.current
 
     val scrollState = rememberScrollState()
 
     val bares = remember { cargarCatalogo(context) }
     val numeroTotalBares = bares.size
-
-    //Cambio la inicialización de las listas para que lo haga con el tamaño de los bares y lo pase a una lista mutable
-    val barReseniado = remember { List(bares.size) { false }.toMutableStateList() }
-
-
-
-    var mostrarLogroGastronomico by remember { mutableStateOf(false) }
-    var logroMostrado by remember { mutableStateOf(false) }
-
-    //LinearProgressIndicator para indicar cuantos bares llevamos reseñados
-    val reseniados = barReseniado.count{ it }
 
 
     Column(modifier = modifier
@@ -128,11 +110,8 @@ fun PantallaResenia(modifier: Modifier){
 
 
         //Diálogo Logro Crítico Gastronomico, como no se hace nada extra solo se le pasa la acción onCerrar
-        if (mostrarLogroGastronomico) {
-            DialogoLogro(onCerrar = {
-                mostrarLogroGastronomico = false
-                logroMostrado = true
-            })
+        if (mostrarLogro) {
+            DialogoLogro(onCerrar = onCerrarLogro)
         }
 
 
