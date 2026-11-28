@@ -79,9 +79,13 @@
     <string name="c_mo_llegar">DIRECTIONS</string>
     <string name="compartir">SHARE</string>
     <string name="compartir_con">"Share with: "</string>
-    <string name="me_gustaria_compartirte_esta_tapa">I\'d like to share this tapa with you</string>
+    <string name="texto_compartir">I\'m trying the %1$s at %2$s on the tapas route with GastroVote</string>
     <string name="no_se_encuentra_una_app_para_lanzar_la_acci_n">No app found to perform this action</string>
     <string name="nueva_rese_a">New Review</string>
     <string name="escribir_rese_a">Write Review</string>
     <string name="todavia_no_has_rese_ado_este_bar">You haven\'t reviewed this bar yet!</string>
+    <string name="descartar_resenia_titulo">Discard review?</string>
+    <string name="descartar_resenia_texto">Everything you have written or changed will be lost.</string>
+    <string name="descartar">Discard</string>
+    <string name="seguir_editando">Keep Reviewing</string>
 </resources>

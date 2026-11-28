@@ -143,14 +143,14 @@
     <string name="compartir">COMPARTIR</string>
     <string name="no_se_encuentra_una_app_para_lanzar_la_acci_n">No se encuentra una app para lanzar la acción</string>
     <string name="compartir_con">"Compartir con: "</string>
-    <string name="me_gustaria_compartirte_esta_tapa">Estoy probando la %1$s de %2$s en la ruta de la tapa con GastroVote</string>
+    <string name="texto_compartir">Estoy probando la %1$s de %2$s en la ruta de la tapa con GastroVote</string>
     <string name="bot_n_para_volver_atr_s">Botón para volver atrás</string>
     <string name="la_ruta">La ruta</string>
     <string name="nueva_rese_a">Nueva Reseña</string>
     <string name="escribir_rese_a">Escribir Reseña</string>
-    <string name="todavia_no_has_rese_ado_este_bar">¡Todavia no has reseñado este bar!</string>
-    <string name="descartar_resenia_titulo">¿Desea descartar la reseña?</string>
-    <string name="descartar_resenia_texto">Recuerda que todo lo que haya escrito o cambiado se perderá</string>
+    <string name="todavia_no_has_rese_ado_este_bar">¡Todavía no has reseñado este bar!</string>
+    <string name="descartar_resenia_titulo">¿Descartar la reseña?</string>
+    <string name="descartar_resenia_texto">Todo lo que hayas escrito o cambiado se perderá.</string>
     <string name="descartar">Descartar</string>
     <string name="seguir_editando">Seguir Reseñando</string>
 </resources>

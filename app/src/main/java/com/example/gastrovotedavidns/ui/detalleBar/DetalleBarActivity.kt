@@ -20,20 +20,22 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.R
 import com.example.gastrovotedavidns.EXTRA_POSICION_BAR
 import com.example.gastrovotedavidns.EXTRA_RESUMEN
+import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.model.Bar
 import com.example.gastrovotedavidns.model.cargarCatalogo
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
 import com.example.gastrovotedavidns.ui.components.FichaBar
+import com.example.gastrovotedavidns.ui.components.TituloSeccion
 import com.example.gastrovotedavidns.ui.resenia.ResenaActivity
 import com.example.gastrovotedavidns.ui.resenia.Resumen
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
@@ -79,8 +81,12 @@ class DetalleBarActivity : ComponentActivity() {
 fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int){
     val context: Context = LocalContext.current
 
-    //Utilizamos esta variable de momento antes de pasarlo a sharedpreferences
-    var esFavorito by rememberSaveable { mutableStateOf(false) }
+
+    val prefs = remember { PreferenciasApp(context) }
+
+    var esFavorito by remember { mutableStateOf(prefs.esFavorito(posicion)) }
+
+
     //Variable para gestionar el estado de mi resumen, que esta conectada con el lanzador para recibir el valor del resumen
     var miResumen by rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -101,7 +107,7 @@ fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int){
             bar = bar,
             esFavorito = esFavorito,
             onFavoritoClick = {
-                esFavorito = !esFavorito
+                esFavorito = prefs.cambiarFavorito(posicion)
                 if(esFavorito){
                     Toast.makeText(context, com.example.gastrovotedavidns.R.string.a_adido_a_favoritos, Toast.LENGTH_SHORT).show()
                 }else{
@@ -123,7 +129,7 @@ fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int){
             direccion = bar.direccionBar
         )})
 
-        Text(stringResource(com.example.gastrovotedavidns.R.string.tu_rese_a))
+        TituloSeccion(stringResource(com.example.gastrovotedavidns.R.string.tu_rese_a))
 
 
         Resumen(miResumen ?: stringResource(com.example.gastrovotedavidns.R.string.todavia_no_has_rese_ado_este_bar))

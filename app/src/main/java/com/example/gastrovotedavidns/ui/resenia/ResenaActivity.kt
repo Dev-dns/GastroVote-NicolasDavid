@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import com.example.gastrovotedavidns.EXTRA_POSICION_BAR
 import com.example.gastrovotedavidns.EXTRA_RESUMEN
 import com.example.gastrovotedavidns.R
+import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.model.Bar
 import com.example.gastrovotedavidns.model.TamanioTapa
 import com.example.gastrovotedavidns.model.cargarCatalogo
@@ -64,6 +65,8 @@ class ResenaActivity : ComponentActivity() {
                         onPublicar = { resumen -> // Cuando se pulse el boton de publicar, se recolectara el resumen y se le pasaran los datos a la pantalla anterior para poder cerrar la actividad
                             val datos = Intent().putExtra(EXTRA_RESUMEN,resumen)
                             setResult(RESULT_OK,datos)
+                            //Cuando pulse publicar, se guardara en shared preferences que dicho bar ha sido reseniado
+                            PreferenciasApp(this).marcarReseniado(barActual)
                             finish()
                         },
                         onTerminar = { finish() }
@@ -130,6 +133,7 @@ fun ReseniaPantalla(modifier : Modifier, bar : Bar, onPublicar: (String) -> Unit
             )
             Toast.makeText(context, R.string.rese_a_publicada, Toast.LENGTH_SHORT).show()
             onPublicar(resumen)
+
         }
     }
 

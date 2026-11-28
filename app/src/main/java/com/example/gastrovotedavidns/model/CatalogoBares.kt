@@ -18,3 +18,6 @@ fun cargarCatalogo(context: Context): List<Bar> {
 
     )
 }
+
+fun totalBares(context: Context): Int =
+    context.resources.getStringArray(R.array.lista_bares).size

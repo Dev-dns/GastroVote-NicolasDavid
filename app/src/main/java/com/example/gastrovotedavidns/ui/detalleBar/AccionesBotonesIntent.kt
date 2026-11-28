@@ -37,7 +37,7 @@ fun accionBotonComoLlegar(context : Context, direccion : String){
 
 fun accionBotonCompartir(context: Context, bar: Bar){
     //Creamos el texto para compartir
-    val texto = context.getString(R.string.me_gustaria_compartirte_esta_tapa)
+    val texto = context.getString(R.string.texto_compartir, bar.tapa, bar.nombre)
 
     val intent  = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain" // Indicamos que lo que va a enviar es un texto plano

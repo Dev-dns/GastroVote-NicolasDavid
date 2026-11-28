@@ -2,6 +2,7 @@ package com.example.gastrovotedavidns.ui.ruta
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,12 +24,11 @@ import com.example.gastrovotedavidns.model.Bar
 
 //Usaremos este componente para representar los bares dentro de la pantalla de la ruta
 @Composable
-fun FichaRutaBar(bar : Bar, reseniado : Boolean, onClick : () ->Unit){
+fun FichaRutaBar(bar : Bar, reseniado : Boolean,favorito : Boolean,  onClick : () ->Unit){
     Card( //Utilizamos una card como en la ficha
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(16.dp),
+            .clickable(onClick = onClick),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
         border = BorderStroke(2.dp, MaterialTheme.colorScheme.secondary)
@@ -41,13 +41,27 @@ fun FichaRutaBar(bar : Bar, reseniado : Boolean, onClick : () ->Unit){
                 Text(bar.nombre, style = MaterialTheme.typography.titleMedium)
                 Text(bar.tapa, style = MaterialTheme.typography.bodyMedium)
             }
-            if (reseniado) {
-                Icon(
-                    painter = painterResource(R.drawable.checkmark),
-                    contentDescription = stringResource(R.string.icono_de_checkmark),
-                    tint = MaterialTheme.colorScheme.onPrimary
-                )
+            //Iconos de favorito y reseñado, juntos a la derecha y separados del texto
+            Row(
+                modifier = Modifier.padding(start = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                if (favorito) {
+                    Icon(
+                        painter = painterResource(R.drawable.heart),
+                        contentDescription = stringResource(R.string.corazon_de_me_gusta),
+                        tint = MaterialTheme.colorScheme.onPrimary
+                    )
+                }
+                if (reseniado) {
+                    Icon(
+                        painter = painterResource(R.drawable.checkmark),
+                        contentDescription = stringResource(R.string.icono_de_checkmark),
+                        tint = MaterialTheme.colorScheme.onPrimary
+                    )
+                }
             }
+
         }
     }
 }

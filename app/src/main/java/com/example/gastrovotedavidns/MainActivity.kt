@@ -18,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -27,7 +28,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.model.cargarCatalogo
+import com.example.gastrovotedavidns.model.totalBares
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
 import com.example.gastrovotedavidns.ui.resenia.BarraProgreso
@@ -56,6 +59,13 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+    private var reseniados by mutableIntStateOf(0)
+
+    override fun onResume() {
+        super.onResume()
+        reseniados = PreferenciasApp(this).totalReseniados(totalBares(this))
+    }
+
 }
 
 @Preview(showBackground = true)
