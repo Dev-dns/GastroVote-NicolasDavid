@@ -56,7 +56,7 @@ class ResenaActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize(),
                     topBar = {
                         CabeceraSuperior(
-                            titulo = stringResource(R.string.nueva_rese_a),
+                            titulo = stringResource(R.string.titulo_nueva_resenia),
                             onAtras = { onBackPressedDispatcher.onBackPressed() }
                         )
                     }) { innerPadding ->
@@ -122,7 +122,7 @@ fun ReseniaPantalla(modifier : Modifier, bar : Bar, onPublicar: (String) -> Unit
     //Sacamos la función de publicar reseña aquí para que la podamos llamar, como no devuelve nada la podemos dejar dentro de la clase principal
     val publicarResenia: () -> Unit = {
         if (estrellaTuResenia == 0) {
-            Toast.makeText(context, R.string.punt_a_la_tapa_antes_de_publicar, Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.toast_puntua_antes_de_publicar, Toast.LENGTH_SHORT).show()
         } else {
             val resumen = construirResumen( // Obtenemos el string del resumen de manera directa, pasándole lo que necesita
                 context = context, bar = bar, tamanio = tamanioSelected,
@@ -131,7 +131,7 @@ fun ReseniaPantalla(modifier : Modifier, bar : Bar, onPublicar: (String) -> Unit
                 vegetariana = vegetariana, sinGluten = sinGluten, picante = picante,
                 descuento = descuentoEstudiante, comentario = comentarioResenia
             )
-            Toast.makeText(context, R.string.rese_a_publicada, Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, R.string.toast_resenia_publicada, Toast.LENGTH_SHORT).show()
             onPublicar(resumen)
 
         }
@@ -202,7 +202,7 @@ fun ReseniaPantalla(modifier : Modifier, bar : Bar, onPublicar: (String) -> Unit
                 onConfirmar = {
                     limpiarFormulario()
                     mostrarDialogoLimpiar = false
-                    Toast.makeText(context, R.string.formulario_limpio, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, R.string.toast_formulario_limpio, Toast.LENGTH_SHORT).show()
                 },
                 onCancelar = { mostrarDialogoLimpiar = false }
             )

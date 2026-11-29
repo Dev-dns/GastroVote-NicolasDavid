@@ -26,14 +26,14 @@ fun BotonesIntents(
             modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
             BotonSecundario(
                 modifier = Modifier.weight(1f).fillMaxHeight(),
-                texto = stringResource(R.string.llamar),
+                texto = stringResource(R.string.boton_llamar),
                 onClick = {
                     onLlamar()
                 }
             )
             BotonSecundario(
                 modifier = Modifier.weight(1f).fillMaxHeight(),
-                texto = stringResource(R.string.string_web),
+                texto = stringResource(R.string.boton_web),
                 onClick = {
                     onWeb()
                 }
@@ -43,14 +43,14 @@ fun BotonesIntents(
             modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
             BotonSecundario(
                 modifier = Modifier.weight(1f).fillMaxHeight(),
-                texto = stringResource(R.string.c_mo_llegar),
+                texto = stringResource(R.string.boton_como_llegar),
                 onClick = {
                     onComoLlegar()
                 }
             )
             BotonSecundario(
                 modifier = Modifier.weight(1f).fillMaxHeight(),
-                texto = stringResource(R.string.compartir),
+                texto = stringResource(R.string.boton_compartir),
                 onClick = {
                     onCompartir()
                 }

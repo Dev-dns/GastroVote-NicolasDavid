@@ -1,20 +1,16 @@
 <resources>
     <string name="resumen_linea_etiquetas">Etiquetas: %1$s\n</string>
     <string name="resumen_linea_comentario">Comentario: %1$s\n</string>
-    <string name="sin_comentario">Sin comentario</string>
+    <string name="resumen_sin_comentario">Sin comentario</string>
     <string name="app_name">GastroVote DavidNS</string>
     <string name="gastrovote" translatable="false">GastroVote</string>
     <string name="ruta_de_la_tapa">Ruta de la tapa</string>
-    <string name="elige_el_bar">Elige el bar</string>
-    <string name="banner_actividad_rese_a">Banner Actividad Reseña</string>
-    <string name="bar_posicion">Bar %1$d de %2$d</string>
-    <string name="menor_que" translatable="false"><![CDATA[<]]></string>
-    <string name="mayor_que" translatable="false"><![CDATA[>]]></string>
-    <string name="corazon_de_me_gusta">Corazon de Me gusta</string>
-    <string name="tu_rese_a">Tu Reseña</string>
-    <string name="tama_o">Tamaño</string>
-    <string name="puntuacion">Puntuacion</string>
-    <string name="estrella_de_rese_a">Estrella de Reseña</string>
+    <string name="descripcion_banner">Banner Actividad Reseña</string>
+    <string name="descripcion_corazon_favorito">Corazón de favorito</string>
+    <string name="titulo_tu_resenia">Tu Reseña</string>
+    <string name="tamanio">Tamaño</string>
+    <string name="puntuacion">Puntuación</string>
+    <string name="descripcion_estrella">Estrella de Reseña</string>
     <string name="sin_puntuar">Sin puntuar</string>
     <string name="mejorable">Mejorable</string>
     <string name="correcta">Correcta</string>
@@ -27,38 +23,38 @@
     <string name="me_gusta">Me gusta</string>
     <string name="te_gusta_esta_tapa">¡Te gusta esta tapa!</string>
     <string name="te_ha_gustado">¿Te ha gustado?</string>
-    <string name="descuento_estudiante_10">Descuento Estudiante (10%)</string>
-    <string name="este_tapa_me_parece">Esta tapa me ha parecido...</string>
-    <string name="comentario_opcional">Comentario (Opcional)</string>
-    <string name="limpiar">Limpiar</string>
-    <string name="publicar_rese_a">Publicar Reseña</string>
-    <string name="s_limpiar">Sí, borrar</string>
-    <string name="limpiar_la_rese_a">¿Borrar la reseña?</string>
-    <string name="est_s_seguro_de_que_quieres_borrar_todos_los_datos_de_la_rese_a_esta_acci_n_no_se_puede_deshacer">¿Estás seguro de que quieres borrar todos los datos de la reseña? Esta acción no se puede deshacer.</string>
+    <string name="etiqueta_descuento_estudiante">Descuento Estudiante (10%)</string>
+    <string name="texto_opinion_tapa">Esta tapa me ha parecido...</string>
+    <string name="etiqueta_comentario">Comentario (Opcional)</string>
+    <string name="boton_limpiar">Limpiar</string>
+    <string name="boton_publicar_resenia">Publicar Reseña</string>
+    <string name="dialogo_limpiar_confirmar">Sí, borrar</string>
+    <string name="dialogo_limpiar_titulo">¿Borrar la reseña?</string>
+    <string name="dialogo_limpiar_texto">¿Estás seguro de que quieres borrar todos los datos de la reseña? Esta acción no se puede deshacer.</string>
     <string name="cancelar">Cancelar</string>
-    <string name="a_adido_a_favoritos">Añadido a favoritos</string>
-    <string name="quitado_de_favoritos">Quitado de favoritos</string>
-    <string name="punt_a_la_tapa_antes_de_publicar">Puntúa la tapa antes de publicar</string>
-    <string name="formulario_limpio">Formulario limpio</string>
-    <string name="ruta_de_bares">Ruta: %1$d de %2$d bares</string>
-    <string name="descuento_estudiante">Descuento estudiante: %1$.2f €\n</string>
+    <string name="toast_anadido_favoritos">Añadido a favoritos</string>
+    <string name="toast_quitado_favoritos">Quitado de favoritos</string>
+    <string name="toast_puntua_antes_de_publicar">Puntúa la tapa antes de publicar</string>
+    <string name="toast_formulario_limpio">Formulario limpio</string>
+    <string name="progreso_ruta">Ruta: %1$d de %2$d bares</string>
+    <string name="resumen_linea_descuento">Descuento estudiante: %1$.2f €\n</string>
     <string name="resumen_linea_tapa_bar">%1$s - %2$s\n</string>
     <string name="resumen_linea_tamanio">%1$s - %2$d/5 (%3$s)\n</string>
     <string name="resumen_linea_calidad_gusta">Calidad-Precio: %1$.0f/10 - Me gusta: %2$s\n</string>
     <string name="resumen_linea_precio">Precio: %1$.2f x %2$d = %3$.2f\n</string>
-    <string name="descuento_no_aplica">Descuento estudiante: No aplica\n</string>
-    <string name="precio_final">Precio final: %.2f €</string>
-    <string name="media_raci_n">Media Ración</string>
-    <string name="tapa_mayus">Tapa</string>
-    <string name="raci_n_mayus">Ración</string>
-    <string name="si">Si</string>
+    <string name="resumen_linea_sin_descuento">Descuento estudiante: No aplica\n</string>
+    <string name="resumen_linea_precio_final">Precio final: %.2f €</string>
+    <string name="tamanio_media_racion">Media Ración</string>
+    <string name="tamanio_tapa">Tapa</string>
+    <string name="tamanio_racion">Ración</string>
+    <string name="si">Sí</string>
     <string name="no">No</string>
-    <string name="cr_tico_gastron_mico">¡Crítico Gastronómico!</string>
-    <string name="dialogo_logro_gastronomico">Has realizado una reseña de 3 bares distintos y has obtenido el título de Crítico Gastronómico. ¡Tu paladar es digno de una estrella Michelin!</string>
-    <string name="viva_murcia">¡Viva Murcia!</string>
-    <string name="ninguna">Ninguna</string>
-    <string name="rese_a_publicada">¡Reseña Publicada!</string>
-    <string name="precio_tapa" translatable="false">%1$.2f €</string>
+    <string name="dialogo_logro_titulo">¡Crítico Gastronómico!</string>
+    <string name="dialogo_logro_texto">Has realizado una reseña de 3 bares distintos y has obtenido el título de Crítico Gastronómico. ¡Tu paladar es digno de una estrella Michelin!</string>
+    <string name="dialogo_logro_boton">¡Viva Murcia!</string>
+    <string name="resumen_sin_etiquetas">Ninguna</string>
+    <string name="toast_resenia_publicada">¡Reseña Publicada!</string>
+    <string name="formato_precio" translatable="false">%1$.2f €</string>
     <string-array name="lista_bares" translatable="false">
         <item>La Marinera Sabrosona</item>
         <item>El Rincón del Michirón</item>
@@ -133,35 +129,34 @@
 
     <string name="web_bares" translatable="false">https://www.murciaturistica.es</string>
 
-    <string name="ver_la_ruta">Ver la Ruta</string>
-    <string name="icono_de_checkmark">Icono de checkmark</string>
-    <string name="ruta">Ruta</string>
-    <string name="telf_direc">%1$s - %2$s</string>
-    <string name="llamar">LLAMAR</string>
-    <string name="string_web">WEB</string>
-    <string name="c_mo_llegar">CÓMO LLEGAR</string>
-    <string name="compartir">COMPARTIR</string>
-    <string name="no_se_encuentra_una_app_para_lanzar_la_acci_n">No se encuentra una app para lanzar la acción</string>
-    <string name="compartir_con">"Compartir con: "</string>
-    <string name="texto_compartir">Estoy probando la %1$s de %2$s en la ruta de la tapa con GastroVote</string>
-    <string name="bot_n_para_volver_atr_s">Botón para volver atrás</string>
-    <string name="la_ruta">La ruta</string>
-    <string name="nueva_rese_a">Nueva Reseña</string>
-    <string name="escribir_rese_a">Escribir Reseña</string>
-    <string name="todavia_no_has_rese_ado_este_bar">¡Todavía no has reseñado este bar!</string>
-    <string name="descartar_resenia_titulo">¿Descartar la reseña?</string>
-    <string name="descartar_resenia_texto">Todo lo que hayas escrito o cambiado se perderá.</string>
-    <string name="descartar">Descartar</string>
-    <string name="seguir_editando">Seguir Reseñando</string>
+    <string name="boton_ver_ruta">Ver la Ruta</string>
+    <string name="descripcion_icono_reseniado">Icono de checkmark</string>
+    <string name="formato_contacto">%1$s - %2$s</string>
+    <string name="boton_llamar">LLAMAR</string>
+    <string name="boton_web">WEB</string>
+    <string name="boton_como_llegar">CÓMO LLEGAR</string>
+    <string name="boton_compartir">COMPARTIR</string>
+    <string name="toast_sin_app">No se encuentra una app para lanzar la acción</string>
+    <string name="titulo_selector_compartir">"Compartir con: "</string>
+    <string name="texto_compartir_tapa">Estoy probando la %1$s de %2$s en la ruta de la tapa con GastroVote</string>
+    <string name="descripcion_boton_volver">Botón para volver atrás</string>
+    <string name="titulo_ruta">La ruta</string>
+    <string name="titulo_nueva_resenia">Nueva Reseña</string>
+    <string name="boton_escribir_resenia">Escribir Reseña</string>
+    <string name="sin_resenia_todavia">¡Todavía no has reseñado este bar!</string>
+    <string name="dialogo_descartar_titulo">¿Descartar la reseña?</string>
+    <string name="dialogo_descartar_texto">Todo lo que hayas escrito o cambiado se perderá.</string>
+    <string name="dialogo_descartar_confirmar">Descartar</string>
+    <string name="dialogo_descartar_seguir">Seguir Reseñando</string>
     <string name="ajustes">Ajustes</string>
-    <string name="bienvenido">¡Bienvenido!</string>
-    <string name="hola">¡Hola, %1$s!</string>
-    <string name="tu_nombre">Tu Nombre:</string>
-    <string name="menu">Menu</string>
-    <string name="acerca_de">Acerca de</string>
-    <string name="compartir_gastrovote">Compartir GastroVote</string>
-    <string name="acerca_de_gastrovote">Acerca de GastroVote</string>
-    <string name="nombre_de_la_app_gastrovote_version_0_2_0_nombre_del_autor_david_nicol_s_s_nchez">Nombre de la App: GastroVote\nVersion: 0.2.0\nNombre del autor : David Nicolás Sánchez</string>
-    <string name="estoy_haciendo_la_ruta_de_la_tapa_de_murcia_con_gastrovote_de_david_nicol_s_ap_ntate">Estoy haciendo la ruta de la tapa de Murcia con GastroVote de David Nicolás. ¡Apúntate!</string>
-    <string name="activar_las_notificaciones">Activar las Notificaciones</string>
+    <string name="saludo_sin_nombre">¡Bienvenido!</string>
+    <string name="saludo_con_nombre">¡Hola, %1$s!</string>
+    <string name="etiqueta_nombre">Tu nombre</string>
+    <string name="descripcion_menu">Menú</string>
+    <string name="menu_acerca_de">Acerca de</string>
+    <string name="menu_compartir_app">Compartir GastroVote</string>
+    <string name="dialogo_acerca_de_titulo">Acerca de GastroVote</string>
+    <string name="dialogo_acerca_de_texto">Nombre de la App: GastroVote\nVersión: 0.2.0\nNombre del autor : David Nicolás Sánchez</string>
+    <string name="texto_compartir_app">Estoy haciendo la ruta de la tapa de Murcia con GastroVote de David Nicolás. ¡Apúntate!</string>
+    <string name="etiqueta_notificaciones">Activar las Notificaciones</string>
 </resources>

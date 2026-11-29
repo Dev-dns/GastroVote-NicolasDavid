@@ -10,6 +10,6 @@ import com.example.gastrovotedavidns.model.Bar
 @Composable
 fun ContactoBar(bar: Bar) {
     Row() {
-        Text(stringResource(R.string.telf_direc, bar.direccionBar, bar.telefonoBar))
+        Text(stringResource(R.string.formato_contacto, bar.direccionBar, bar.telefonoBar))
     }
 }

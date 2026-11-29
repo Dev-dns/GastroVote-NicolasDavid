@@ -41,19 +41,19 @@ fun FichaBar(
                 Text(bar.tapa, style = MaterialTheme.typography.titleMedium)
                 Icon(
                     painter = painterResource(if (esFavorito) R.drawable.heart else R.drawable.heart_outline),
-                    contentDescription = stringResource(R.string.corazon_de_me_gusta),
+                    contentDescription = stringResource(R.string.descripcion_corazon_favorito),
                     modifier = Modifier.clickable(onClick = onFavoritoClick),
                     tint = MaterialTheme.colorScheme.onPrimary
                 )
             }
             Text(bar.descripcionTapa, style = MaterialTheme.typography.bodySmall)
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.precio_tapa, bar.precioTapa), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.formato_precio, bar.precioTapa), style = MaterialTheme.typography.bodyMedium)
                 Row(modifier = Modifier.padding(start = 20.dp)) {
                     repeat(5) { index ->
                         Icon(
                             painter = painterResource(if (index >= bar.estrellasTapa) R.drawable.star_outline else R.drawable.star),
-                            contentDescription = stringResource(R.string.estrella_de_rese_a),
+                            contentDescription = stringResource(R.string.descripcion_estrella),
                             tint = MaterialTheme.colorScheme.secondary
                         )
                     }

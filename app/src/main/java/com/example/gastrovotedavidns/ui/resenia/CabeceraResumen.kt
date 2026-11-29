@@ -23,7 +23,7 @@ fun Cabecera() {
     //Imagen del banner de Gastrovote
     Image(
         painter = painterResource(R.drawable.banner_gastrovote_resenia),
-        contentDescription = stringResource(R.string.banner_actividad_rese_a),
+        contentDescription = stringResource(R.string.descripcion_banner),
         modifier = Modifier.fillMaxWidth(),
         contentScale = ContentScale.FillWidth
     )
@@ -52,7 +52,7 @@ fun Resumen(resumen: String) {
 fun BarraProgreso(reseniados: Int, numeroTotalBares: Int) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
-            stringResource(R.string.ruta_de_bares, reseniados, numeroTotalBares),
+            stringResource(R.string.progreso_ruta, reseniados, numeroTotalBares),
             modifier = Modifier.padding(10.dp)
         )
         LinearProgressIndicator(

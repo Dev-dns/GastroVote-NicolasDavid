@@ -70,12 +70,12 @@ fun PantallaAjustes(modifier : Modifier){
                 nombre = nuevoTexto
                 prefs.guardarNombre(nuevoTexto)
             },
-            label = { Text(stringResource(R.string.tu_nombre)) },
+            label = { Text(stringResource(R.string.etiqueta_nombre)) },
             modifier = Modifier.fillMaxWidth()
         )
 
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.activar_las_notificaciones), modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.etiqueta_notificaciones), modifier = Modifier.weight(1f))
             Switch(
                 checked = notificaciones,
                 onCheckedChange = { activas ->

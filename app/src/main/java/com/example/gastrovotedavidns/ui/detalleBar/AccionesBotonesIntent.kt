@@ -27,7 +27,7 @@ fun accionBotonComoLlegar(context : Context, direccion : String){
 
 fun accionBotonCompartir(context: Context, bar: Bar){
     //Creamos el texto para compartir
-    val texto = context.getString(R.string.texto_compartir, bar.tapa, bar.nombre)
+    val texto = context.getString(R.string.texto_compartir_tapa, bar.tapa, bar.nombre)
 
     val intent  = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain" // Indicamos que lo que va a enviar es un texto plano
@@ -35,6 +35,6 @@ fun accionBotonCompartir(context: Context, bar: Bar){
     }
     
     //Necesitamos comprobar el intent y lanzamos el selector de apps para que el usuario elija la que quiera
-    val selector = Intent.createChooser(intent, context.getString(R.string.compartir_con))
+    val selector = Intent.createChooser(intent, context.getString(R.string.titulo_selector_compartir))
     comprobarAppLanzar(context, intent, selector)
 }

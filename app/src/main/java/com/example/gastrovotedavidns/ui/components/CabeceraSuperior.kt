@@ -23,7 +23,7 @@ fun CabeceraSuperior(titulo: String, onAtras: (() -> Unit)? = null, acciones: @C
                 IconButton(onClick = onAtras) {
                     Icon(
                         painter = painterResource(R.drawable.arrowback),
-                        contentDescription = stringResource(R.string.bot_n_para_volver_atr_s)
+                        contentDescription = stringResource(R.string.descripcion_boton_volver)
                     )
                 }
             }

@@ -37,10 +37,10 @@ import kotlin.math.roundToInt
 @Composable
 fun TuReseniaTamanio(tamanioSelected: TamanioTapa, onTamanioChange : (TamanioTapa) ->Unit) {
     Column(modifier = Modifier.padding(12.dp)) {
-        TituloSeccion(stringResource(R.string.tu_rese_a))
+        TituloSeccion(stringResource(R.string.titulo_tu_resenia))
         FlowRow {
             Text(
-                stringResource(R.string.tama_o), modifier = Modifier
+                stringResource(R.string.tamanio), modifier = Modifier
                     .align(Alignment.CenterVertically)
                     .padding(end = 8.dp)
             )
@@ -94,7 +94,7 @@ fun TuReseniaPuntuacion(
                     painter = painterResource(
                         if (index + 1 > estrellaTuResenia) R.drawable.star_outline else R.drawable.star
                     ),
-                    contentDescription = stringResource(R.string.estrella_de_rese_a),
+                    contentDescription = stringResource(R.string.descripcion_estrella),
                     modifier = Modifier.clickable {
                         onPuntuacionChange(index + 1, textos[index + 1])
                     },
@@ -191,7 +191,7 @@ fun TuReseniaEstudiante(descuentoEstudiante: Boolean, onEstudianteChange: (Boole
             onCheckedChange = { onEstudianteChange(it) },
             modifier = Modifier.padding(12.dp)
         )
-        Text(stringResource(R.string.descuento_estudiante_10))
+        Text(stringResource(R.string.etiqueta_descuento_estudiante))
     }
 }
 
@@ -210,8 +210,8 @@ fun TuReseniaComentario(comentarioResenia: String, maxCaracteres: Int, onComenta
                     onComentarioChange(nuevoTexto)
                 }
             },
-            label = { Text(stringResource(R.string.comentario_opcional)) },
-            placeholder = { Text(stringResource(R.string.este_tapa_me_parece)) },
+            label = { Text(stringResource(R.string.etiqueta_comentario)) },
+            placeholder = { Text(stringResource(R.string.texto_opinion_tapa)) },
             modifier = Modifier.fillMaxWidth()
 
         )
@@ -232,10 +232,10 @@ fun TuReseniaBotones(onLimpiar: () -> Unit, onPublicar: () -> Unit) {
         modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp).height(IntrinsicSize.Min)
     ) {
         Button(onClick = onLimpiar, modifier = Modifier.weight(1f).fillMaxHeight()) {
-            Text(stringResource(R.string.limpiar))
+            Text(stringResource(R.string.boton_limpiar))
         }
         BotonPrincipal(
-            stringResource(R.string.publicar_rese_a),
+            stringResource(R.string.boton_publicar_resenia),
             onClick = onPublicar,
             modifier = Modifier.weight(1f).fillMaxHeight()
         )

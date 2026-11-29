@@ -49,14 +49,14 @@ fun FichaRutaBar(bar : Bar, reseniado : Boolean,favorito : Boolean,  onClick : (
                 if (favorito) {
                     Icon(
                         painter = painterResource(R.drawable.heart),
-                        contentDescription = stringResource(R.string.corazon_de_me_gusta),
+                        contentDescription = stringResource(R.string.descripcion_corazon_favorito),
                         tint = MaterialTheme.colorScheme.onPrimary
                     )
                 }
                 if (reseniado) {
                     Icon(
                         painter = painterResource(R.drawable.checkmark),
-                        contentDescription = stringResource(R.string.icono_de_checkmark),
+                        contentDescription = stringResource(R.string.descripcion_icono_reseniado),
                         tint = MaterialTheme.colorScheme.onPrimary
                     )
                 }

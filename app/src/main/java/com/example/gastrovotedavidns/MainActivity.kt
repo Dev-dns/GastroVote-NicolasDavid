@@ -65,7 +65,7 @@ class MainActivity : ComponentActivity() {
                                 IconButton(onClick = { menuAbierto = true }) {
                                     Icon(
                                         painter = painterResource(R.drawable.menu_2),
-                                        contentDescription = stringResource(R.string.menu)
+                                        contentDescription = stringResource(R.string.descripcion_menu)
                                     )
                                 }
                                 DropdownMenu(
@@ -80,14 +80,14 @@ class MainActivity : ComponentActivity() {
                                         }
                                     )
                                     DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.acerca_de)) },
+                                        text = { Text(stringResource(R.string.menu_acerca_de)) },
                                         onClick = {
                                             menuAbierto = false
                                             acercaDe = true
                                         }
                                     )
                                     DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.compartir_gastrovote)) },
+                                        text = { Text(stringResource(R.string.menu_compartir_app)) },
                                         onClick = {
                                             menuAbierto = false
                                             compartirGastroVote(this@MainActivity)
@@ -152,9 +152,9 @@ fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean,
 
 
         if(nombre.isNotBlank()){
-            TituloSeccion(stringResource(R.string.hola, nombre))
+            TituloSeccion(stringResource(R.string.saludo_con_nombre, nombre))
         }else{
-            TituloSeccion(stringResource(R.string.bienvenido))
+            TituloSeccion(stringResource(R.string.saludo_sin_nombre))
         }
 
         //Barra de Progreso
@@ -162,7 +162,7 @@ fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean,
 
         //Boton de Enlace a la Pantalla de la Ruta
         BotonPrincipal(
-            texto = stringResource(R.string.ver_la_ruta),
+            texto = stringResource(R.string.boton_ver_ruta),
             onClick = {
                 val intent = Intent(context, RutaActivity::class.java)
                 context.startActivity(intent) },

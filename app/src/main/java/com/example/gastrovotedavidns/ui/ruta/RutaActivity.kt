@@ -43,7 +43,7 @@ class RutaActivity : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize(),
                     topBar = {
                         CabeceraSuperior(
-                            titulo = stringResource(R.string.la_ruta),
+                            titulo = stringResource(R.string.titulo_ruta),
                             onAtras = { finish() }
                         )
                     }) { innerPadding ->

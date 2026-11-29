@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.EXTRA_POSICION_BAR
 import com.example.gastrovotedavidns.EXTRA_RESUMEN
 import com.example.gastrovotedavidns.data.PreferenciasApp
@@ -109,9 +110,9 @@ fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int){
             onFavoritoClick = {
                 esFavorito = prefs.cambiarFavorito(posicion)
                 if(esFavorito){
-                    Toast.makeText(context, com.example.gastrovotedavidns.R.string.a_adido_a_favoritos, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, R.string.toast_anadido_favoritos, Toast.LENGTH_SHORT).show()
                 }else{
-                    Toast.makeText(context, com.example.gastrovotedavidns.R.string.quitado_de_favoritos, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, R.string.toast_quitado_favoritos, Toast.LENGTH_SHORT).show()
                 }
             }
         )
@@ -129,14 +130,14 @@ fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int){
             direccion = bar.direccionBar
         )})
 
-        TituloSeccion(stringResource(com.example.gastrovotedavidns.R.string.tu_rese_a))
+        TituloSeccion(stringResource(R.string.titulo_tu_resenia))
 
 
-        Resumen(miResumen ?: stringResource(com.example.gastrovotedavidns.R.string.todavia_no_has_rese_ado_este_bar))
+        Resumen(miResumen ?: stringResource(R.string.sin_resenia_todavia))
 
 
         BotonPrincipal(
-            texto = stringResource(com.example.gastrovotedavidns.R.string.escribir_rese_a),
+            texto = stringResource(R.string.boton_escribir_resenia),
             onClick = {
                 val intent = Intent(context, ResenaActivity::class.java)
                 intent.putExtra(EXTRA_POSICION_BAR, posicion)

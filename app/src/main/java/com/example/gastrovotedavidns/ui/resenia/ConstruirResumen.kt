@@ -23,17 +23,17 @@ fun construirResumen(
         if (vegetariana) context.getString(R.string.vegetariana) else null,
         if (sinGluten) context.getString(R.string.sin_gluten) else null,
         if (picante) context.getString(R.string.picante) else null
-    ).joinToString(", ").ifEmpty { context.getString(R.string.ninguna) }
+    ).joinToString(", ").ifEmpty { context.getString(R.string.resumen_sin_etiquetas) }
 
     var texto = ""
     texto += context.getString(R.string.resumen_linea_tapa_bar, bar.tapa, bar.nombre)
     texto += context.getString(R.string.resumen_linea_tamanio, context.getString(tamanio.nombreRes), estrellas, textoEstrellas)
     texto += context.getString(R.string.resumen_linea_calidad_gusta, calidadPrecio, gusta)
     texto += context.getString(R.string.resumen_linea_etiquetas, etiquetas)
-    texto += context.getString(R.string.resumen_linea_comentario, comentario.ifBlank { context.getString(R.string.sin_comentario)})
+    texto += context.getString(R.string.resumen_linea_comentario, comentario.ifBlank { context.getString(R.string.resumen_sin_comentario)})
     texto += context.getString(R.string.resumen_linea_precio, precio, cantidad, subtotal)
-    texto += if (descuento) context.getString(R.string.descuento_estudiante, subtotal - precioFinal)
-    else context.getString(R.string.descuento_no_aplica)
-    texto += context.getString(R.string.precio_final, precioFinal)
+    texto += if (descuento) context.getString(R.string.resumen_linea_descuento, subtotal - precioFinal)
+    else context.getString(R.string.resumen_linea_sin_descuento)
+    texto += context.getString(R.string.resumen_linea_precio_final, precioFinal)
     return texto
 }
