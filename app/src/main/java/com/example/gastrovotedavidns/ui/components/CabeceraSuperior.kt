@@ -1,5 +1,6 @@
 package com.example.gastrovotedavidns.ui.components
 
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -14,7 +15,7 @@ import com.example.gastrovotedavidns.R
 
 @OptIn(ExperimentalMaterial3Api::class) // Es necesario poner esta linea para evitar el error que nos puede dar
 @Composable
-fun CabeceraSuperior(titulo: String, onAtras: (() -> Unit)? = null) {
+fun CabeceraSuperior(titulo: String, onAtras: (() -> Unit)? = null, acciones: @Composable RowScope.() -> Unit = {} ) { // Añadimos la opcion acciones, que se utilizara para pintar el menu
     TopAppBar(
         title = { Text(titulo) },
         navigationIcon = {
@@ -27,11 +28,13 @@ fun CabeceraSuperior(titulo: String, onAtras: (() -> Unit)? = null) {
                 }
             }
         } ,
+        actions = acciones, // Le mandamos nuestras acciones al parametro actions de topaapbar
         //Establecemos la paleta de colores
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.primary,
             titleContentColor = MaterialTheme.colorScheme.onPrimary,
-            navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
+            navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
+            actionIconContentColor = MaterialTheme.colorScheme.onPrimary
         )
     )
 }

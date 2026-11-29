@@ -39,3 +39,13 @@ fun DialogoDescarte(onDescartar: () -> Unit, onSeguir: () -> Unit) {
         dismissButton = { Button(onClick = onSeguir) { Text(stringResource(R.string.seguir_editando)) } }
     )
 }
+
+@Composable
+fun DialogoAcercaDe(onCerrar: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onCerrar,
+        title = { Text(stringResource(R.string.acerca_de_gastrovote)) },
+        text = { Text(stringResource(R.string.nombre_de_la_app_gastrovote_version_0_2_0_nombre_del_autor_david_nicol_s_s_nchez)) },
+        confirmButton = { Button(onClick = onCerrar) { Text(stringResource(R.string.viva_murcia)) } }
+    )
+}

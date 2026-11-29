@@ -153,4 +153,15 @@
     <string name="descartar_resenia_texto">Todo lo que hayas escrito o cambiado se perderá.</string>
     <string name="descartar">Descartar</string>
     <string name="seguir_editando">Seguir Reseñando</string>
+    <string name="ajustes">Ajustes</string>
+    <string name="bienvenido">¡Bienvenido!</string>
+    <string name="hola">¡Hola, %1$s!</string>
+    <string name="tu_nombre">Tu Nombre:</string>
+    <string name="menu">Menu</string>
+    <string name="acerca_de">Acerca de</string>
+    <string name="compartir_gastrovote">Compartir GastroVote</string>
+    <string name="acerca_de_gastrovote">Acerca de GastroVote</string>
+    <string name="nombre_de_la_app_gastrovote_version_0_2_0_nombre_del_autor_david_nicol_s_s_nchez">Nombre de la App: GastroVote\nVersion: 0.2.0\nNombre del autor : David Nicolás Sánchez</string>
+    <string name="estoy_haciendo_la_ruta_de_la_tapa_de_murcia_con_gastrovote_de_david_nicol_s_ap_ntate">Estoy haciendo la ruta de la tapa de Murcia con GastroVote de David Nicolás. ¡Apúntate!</string>
+    <string name="activar_las_notificaciones">Activar las Notificaciones</string>
 </resources>

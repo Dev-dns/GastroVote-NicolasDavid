@@ -13,25 +13,36 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.model.cargarCatalogo
 import com.example.gastrovotedavidns.model.totalBares
+import com.example.gastrovotedavidns.ui.ajustes.AjustesActivity
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
+import com.example.gastrovotedavidns.ui.components.TituloSeccion
+import com.example.gastrovotedavidns.ui.components.compartirGastroVote
 import com.example.gastrovotedavidns.ui.resenia.BarraProgreso
 import com.example.gastrovotedavidns.ui.resenia.Cabecera
+import com.example.gastrovotedavidns.ui.resenia.DialogoAcercaDe
 import com.example.gastrovotedavidns.ui.resenia.DialogoLogro
 import com.example.gastrovotedavidns.ui.ruta.RutaActivity
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
@@ -42,11 +53,48 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             GastroVoteDavidNSTheme {
+                var menuAbierto by rememberSaveable { mutableStateOf(false) } // Tenemos que saber si el menu esta abierto
+                var acercaDe by rememberSaveable { mutableStateOf(false) }
+
                 Scaffold(modifier = Modifier.fillMaxSize(),
                     topBar = { // Establecemos la Cabecera superior, le pasamos el título y la acción a realizar
                         CabeceraSuperior(
                             titulo = stringResource(R.string.gastrovote),
-                            onAtras = null
+                            onAtras = null,
+                            acciones = {
+                                IconButton(onClick = { menuAbierto = true }) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.menu_2),
+                                        contentDescription = stringResource(R.string.menu)
+                                    )
+                                }
+                                DropdownMenu(
+                                    expanded = menuAbierto,
+                                    onDismissRequest = { menuAbierto = false }   // tocar fuera lo cierra
+                                ) {
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.ajustes)) },
+                                        onClick = {
+                                            menuAbierto = false
+                                            startActivity(Intent(this@MainActivity, AjustesActivity::class.java))
+                                        }
+                                    )
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.acerca_de)) },
+                                        onClick = {
+                                            menuAbierto = false
+                                            acercaDe = true
+                                        }
+                                    )
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.compartir_gastrovote)) },
+                                        onClick = {
+                                            menuAbierto = false
+                                            compartirGastroVote(this@MainActivity)
+                                        }
+                                    )
+                                }
+                            }
                         )
                     }) { innerPadding ->
                     PantallaInicio(
@@ -54,8 +102,12 @@ class MainActivity : ComponentActivity() {
                         mostrarLogro, onCerrarLogro = {
                             mostrarLogro = false
                             PreferenciasApp(this).marcarLogroMostrado()
-                        }
+                        }, nombre
                     )
+                }
+
+                if (acercaDe) {
+                    DialogoAcercaDe(onCerrar = { acercaDe = false })
                 }
             }
         }
@@ -66,18 +118,20 @@ class MainActivity : ComponentActivity() {
     private var mostrarLogro by mutableStateOf(false)
     private var reseniados by mutableIntStateOf(0)
 
+    private var nombre by mutableStateOf("")
+
     override fun onResume() {
         super.onResume()
         val prefs = PreferenciasApp(this)
         reseniados = prefs.totalReseniados(totalBares(this))
         mostrarLogro = reseniados >= 3 && !prefs.logroMostrado()
-
+        nombre = prefs.getNombre()
     }
 
 }
 
 @Composable
-fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean, onCerrarLogro: () -> Unit){
+fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean, onCerrarLogro: () -> Unit, nombre : String){
 
     val context: Context = LocalContext.current
 
@@ -95,6 +149,14 @@ fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean,
         //Sección Cabecera
         Cabecera()
 
+
+
+        if(nombre.isNotBlank()){
+            TituloSeccion(stringResource(R.string.hola, nombre))
+        }else{
+            TituloSeccion(stringResource(R.string.bienvenido))
+        }
+
         //Barra de Progreso
         BarraProgreso(reseniados, numeroTotalBares)
 
@@ -104,7 +166,9 @@ fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean,
             onClick = {
                 val intent = Intent(context, RutaActivity::class.java)
                 context.startActivity(intent) },
-            modifier = Modifier.fillMaxWidth().padding(16.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
         )
 
 

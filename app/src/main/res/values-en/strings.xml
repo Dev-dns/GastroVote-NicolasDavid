@@ -88,4 +88,16 @@
     <string name="descartar_resenia_texto">Everything you have written or changed will be lost.</string>
     <string name="descartar">Discard</string>
     <string name="seguir_editando">Keep Reviewing</string>
+    <!-- Entrega 2: inicio, menú y ajustes -->
+    <string name="acerca_de">About</string>
+    <string name="acerca_de_gastrovote">About GastroVote</string>
+    <string name="activar_las_notificaciones">Enable Notifications</string>
+    <string name="ajustes">Settings</string>
+    <string name="bienvenido">Welcome!</string>
+    <string name="compartir_gastrovote">Share GastroVote</string>
+    <string name="estoy_haciendo_la_ruta_de_la_tapa_de_murcia_con_gastrovote_de_david_nicol_s_ap_ntate">I\'m doing the Murcia tapas route with GastroVote by David Nicolás. Join me!</string>
+    <string name="hola">Hi, %1$s!</string>
+    <string name="menu">Menu</string>
+    <string name="nombre_de_la_app_gastrovote_version_0_2_0_nombre_del_autor_david_nicol_s_s_nchez">App name: GastroVote\nVersion: 0.2.0\nAuthor: David Nicolás Sánchez</string>
+    <string name="tu_nombre">Your Name:</string>
 </resources>
