@@ -32,9 +32,9 @@ fun BotonPrincipal(texto: String, onClick: () -> Unit, modifier: Modifier = Modi
 }
 
 @Composable
-fun BotonSecundario(texto: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun BotonSecundario(texto: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     Button(onClick = onClick, modifier = modifier,
-        colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary)) {
+        colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary), enabled = enabled) {
         Text(texto, textAlign = TextAlign.Center)
     }
 }

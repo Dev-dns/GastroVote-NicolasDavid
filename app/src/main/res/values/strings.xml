@@ -166,4 +166,7 @@
     <string name="notificacion_ruta_titulo">¡Ruta Completada!</string>
     <string name="notificacion_ruta_texto">Has completado todas las reseñas de la ruta, ¡Enhorabuena!</string>
     <string name="toast_sin_permiso_notificaciones">No se ha podido otorgar el permiso de notificaciones</string>
+    <string name="conectado_por_wifi">Conectado por WIFI</string>
+    <string name="conectado_por_datos_m_viles">Conectado por Datos Móviles</string>
+    <string name="el_dispositivo_no_se_encuentra_conectado">El dispositivo no se encuentra conectado</string>
 </resources>

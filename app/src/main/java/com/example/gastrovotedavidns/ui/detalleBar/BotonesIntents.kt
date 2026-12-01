@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.R
+import com.example.gastrovotedavidns.model.TipoConectividad
 import com.example.gastrovotedavidns.ui.components.BotonSecundario
 
 @Composable
@@ -19,7 +20,8 @@ fun BotonesIntents(
     onLlamar: () -> Unit,
     onWeb : () -> Unit,
     onComoLlegar: () -> Unit,
-    onCompartir: () -> Unit
+    onCompartir: () -> Unit,
+    conexion: TipoConectividad
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -36,7 +38,8 @@ fun BotonesIntents(
                 texto = stringResource(R.string.boton_web),
                 onClick = {
                     onWeb()
-                }
+                },
+                enabled = (conexion != TipoConectividad.SIN_CONEXIÓN)
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp),

@@ -33,9 +33,11 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.data.PreferenciasApp
+import com.example.gastrovotedavidns.model.TipoConectividad
 import com.example.gastrovotedavidns.model.cargarCatalogo
 import com.example.gastrovotedavidns.model.totalBares
 import com.example.gastrovotedavidns.notificaciones.crearCanalNotificaciones
+import com.example.gastrovotedavidns.red.conexionDispositivo
 import com.example.gastrovotedavidns.ui.ajustes.AjustesActivity
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
@@ -107,7 +109,7 @@ class MainActivity : ComponentActivity() {
                         mostrarLogro, onCerrarLogro = {
                             mostrarLogro = false
                             PreferenciasApp(this).marcarLogroMostrado()
-                        }, nombre
+                        }, nombre, conexion
                     )
                 }
 
@@ -123,6 +125,8 @@ class MainActivity : ComponentActivity() {
     private var mostrarLogro by mutableStateOf(false)
     private var reseniados by mutableIntStateOf(0)
 
+    private var conexion by mutableStateOf(TipoConectividad.SIN_CONEXIÓN)
+
     private var nombre by mutableStateOf("")
 
     override fun onResume() {
@@ -131,12 +135,15 @@ class MainActivity : ComponentActivity() {
         reseniados = prefs.totalReseniados(totalBares(this))
         mostrarLogro = reseniados >= 3 && !prefs.logroMostrado()
         nombre = prefs.getNombre()
+
+        conexion = conexionDispositivo(this)
+
     }
 
 }
 
 @Composable
-fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean, onCerrarLogro: () -> Unit, nombre : String){
+fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean, onCerrarLogro: () -> Unit, nombre : String, conexion: TipoConectividad){
 
     val context: Context = LocalContext.current
 
@@ -164,7 +171,7 @@ fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean,
 
 
         //Sección de la conexión
-
+        Text(stringResource(conexion.textoRes))
 
 
         //Barra de Progreso

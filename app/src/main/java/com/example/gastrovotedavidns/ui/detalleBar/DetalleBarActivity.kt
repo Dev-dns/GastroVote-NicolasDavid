@@ -32,7 +32,9 @@ import com.example.gastrovotedavidns.EXTRA_POSICION_BAR
 import com.example.gastrovotedavidns.EXTRA_RESUMEN
 import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.model.Bar
+import com.example.gastrovotedavidns.model.TipoConectividad
 import com.example.gastrovotedavidns.model.cargarCatalogo
+import com.example.gastrovotedavidns.red.conexionDispositivo
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
 import com.example.gastrovotedavidns.ui.components.FichaBar
@@ -69,17 +71,24 @@ class DetalleBarActivity : ComponentActivity() {
                         )
                     }) { innerPadding ->
                     DetalleBar (
-                        modifier = Modifier.padding(innerPadding), bar = bar, posicion = barActual
+                        modifier = Modifier.padding(innerPadding), bar = bar, posicion = barActual, conexion
                     )
                 }
             }
         }
     }
+
+    private var conexion by mutableStateOf(TipoConectividad.SIN_CONEXIÓN)
+    override fun onResume() {
+        super.onResume()
+        conexion = conexionDispositivo(this)
+    }
+
 }
 
 
 @Composable
-fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int){
+fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int, conexion: TipoConectividad){
     val context: Context = LocalContext.current
 
 
@@ -119,7 +128,9 @@ fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int){
 
         ContactoBar(bar)
 
-        BotonesIntents(onLlamar = { accionBotonLlamar(context, bar.telefonoBar)}, onWeb = {accionBotonAbrirWeb(
+
+
+        BotonesIntents(conexion = conexion,onLlamar = { accionBotonLlamar(context, bar.telefonoBar)}, onWeb = {accionBotonAbrirWeb(
             context = context,
             web = bar.webBar
         )}, onCompartir = {accionBotonCompartir(
