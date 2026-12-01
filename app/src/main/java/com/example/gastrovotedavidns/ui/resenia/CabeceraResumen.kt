@@ -42,15 +42,16 @@ fun Resumen(resumen: String) {
         Text(
             resumen, modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp)
                 .background(MaterialTheme.colorScheme.secondary)
+                .padding(12.dp)
+                ,
         )
     }
 }
 
 @Composable
 fun BarraProgreso(reseniados: Int, numeroTotalBares: Int) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(10.dp)) {
         Text(
             stringResource(R.string.progreso_ruta, reseniados, numeroTotalBares),
             modifier = Modifier.padding(10.dp)

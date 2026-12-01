@@ -163,7 +163,10 @@ fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int, conexion: TipoConec
                 val intent = Intent(context, ResenaActivity::class.java)
                 intent.putExtra(EXTRA_POSICION_BAR, posicion)
                 lanzadorResenia.launch(intent)
-            }
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
         )
 
 
