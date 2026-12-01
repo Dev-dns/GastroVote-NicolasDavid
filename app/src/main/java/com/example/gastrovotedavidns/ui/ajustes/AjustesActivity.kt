@@ -1,9 +1,13 @@
 package com.example.gastrovotedavidns.ui.ajustes
 
+import android.Manifest
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.data.PreferenciasApp
+import com.example.gastrovotedavidns.notificaciones.tienePermisoNotificaciones
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
 
@@ -63,6 +68,19 @@ fun PantallaAjustes(modifier : Modifier){
     var nombre by remember { mutableStateOf(prefs.getNombre()) }
     var notificaciones by remember { mutableStateOf(prefs.notificacionesActivas()) }
 
+    //Usamos este lanzador para recibir el resultado de si el usuario nos concede el permiso para activar las notificaciones
+    val lanzadorPermiso = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { concedido ->
+        notificaciones = concedido
+        prefs.guardarNotificaciones(concedido)
+        if (!concedido) {
+            Toast.makeText(context, R.string.toast_sin_permiso_notificaciones, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+
+
     Column(modifier = modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         OutlinedTextField(
             value = nombre,
@@ -79,8 +97,13 @@ fun PantallaAjustes(modifier : Modifier){
             Switch(
                 checked = notificaciones,
                 onCheckedChange = { activas ->
-                    notificaciones = activas
-                    prefs.guardarNotificaciones(activas)
+                   if(activas && !tienePermisoNotificaciones(context)){ // Si quiere activar y no tenemos todavía el permiso, lo pide
+                       lanzadorPermiso.launch(Manifest.permission.POST_NOTIFICATIONS)
+
+                   }else{ // Si quiere activar o desactivar pero ya tenemos el permiso, lo hace de manera automática
+                       notificaciones = activas
+                       prefs.guardarNotificaciones(activas)
+                   }
                 }
             )
         }

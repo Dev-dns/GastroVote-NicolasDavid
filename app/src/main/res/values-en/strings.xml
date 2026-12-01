@@ -97,4 +97,12 @@
     <string name="descripcion_menu">Menu</string>
     <string name="dialogo_acerca_de_texto">App name: GastroVote\nVersion: 0.2.0\nAuthor: David Nicolás Sánchez</string>
     <string name="etiqueta_nombre">Your Name:</string>
+    <!-- Entrega 2: notificaciones -->
+    <string name="nombre_canal_de_notificaciones">Notification channel name</string>
+    <string name="canal_de_notificaciones_de_gastrovote_davidns">GastroVote - DavidNS notification channel</string>
+    <string name="rese_a_publicada">Review Published!</string>
+    <string name="llevas_de">You have %1$d of %2$d</string>
+    <string name="notificacion_ruta_titulo">Route Completed!</string>
+    <string name="notificacion_ruta_texto">You have completed all the reviews on the route. Congratulations!</string>
+    <string name="toast_sin_permiso_notificaciones">Notification permission could not be granted</string>
 </resources>

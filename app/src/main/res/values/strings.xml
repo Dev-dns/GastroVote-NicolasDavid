@@ -159,4 +159,11 @@
     <string name="dialogo_acerca_de_texto">Nombre de la App: GastroVote\nVersión: 0.2.0\nNombre del autor : David Nicolás Sánchez</string>
     <string name="texto_compartir_app">Estoy haciendo la ruta de la tapa de Murcia con GastroVote de David Nicolás. ¡Apúntate!</string>
     <string name="etiqueta_notificaciones">Activar las Notificaciones</string>
+    <string name="nombre_canal_de_notificaciones">Reseñas</string>
+    <string name="canal_de_notificaciones_de_gastrovote_davidns">Canal de notificaciones de GastroVote - DavidNS</string>
+    <string name="llevas_de">Llevas %1$d de %2$d bares</string>
+    <string name="rese_a_publicada">¡Reseña Publicada!</string>
+    <string name="notificacion_ruta_titulo">¡Ruta Completada!</string>
+    <string name="notificacion_ruta_texto">Has completado todas las reseñas de la ruta, ¡Enhorabuena!</string>
+    <string name="toast_sin_permiso_notificaciones">No se ha podido otorgar el permiso de notificaciones</string>
 </resources>

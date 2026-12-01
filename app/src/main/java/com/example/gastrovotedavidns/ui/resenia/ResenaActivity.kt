@@ -30,6 +30,7 @@ import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.model.Bar
 import com.example.gastrovotedavidns.model.TamanioTapa
 import com.example.gastrovotedavidns.model.cargarCatalogo
+import com.example.gastrovotedavidns.notificaciones.notificarResenia
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
 
@@ -65,8 +66,19 @@ class ResenaActivity : ComponentActivity() {
                         onPublicar = { resumen -> // Cuando se pulse el boton de publicar, se recolectara el resumen y se le pasaran los datos a la pantalla anterior para poder cerrar la actividad
                             val datos = Intent().putExtra(EXTRA_RESUMEN,resumen)
                             setResult(RESULT_OK,datos)
+
+                            val prefs = PreferenciasApp(this)
+
+                            //Comprobamos si ya estaba reseñado
+                            val estabaReseniado = prefs.estaReseniado(barActual)
                             //Cuando pulse publicar, se guardara en shared preferences que dicho bar ha sido reseniado
-                            PreferenciasApp(this).marcarReseniado(barActual)
+                            prefs.marcarReseniado(barActual)
+
+                            if(prefs.notificacionesActivas()){ // Si tenenemos el permiso, lanzamos la notificacion
+                                val total = bares.size
+                                notificarResenia(this,prefs.totalReseniados(total),total, estabaReseniado)
+                            }
+
                             finish()
                         },
                         onTerminar = { finish() }
@@ -103,6 +115,7 @@ fun ReseniaPantalla(modifier : Modifier, bar : Bar, onPublicar: (String) -> Unit
     var mostrarDialogoLimpiar by rememberSaveable { mutableStateOf(false) }
 
     var mostrarDialogoDescarte by rememberSaveable { mutableStateOf(false) }
+
 
 
     //Sacamos la función de limpiar para poder llamarla directamente, la ponemos dentro de aquí para que tenga acceso a las variables
@@ -208,7 +221,7 @@ fun ReseniaPantalla(modifier : Modifier, bar : Bar, onPublicar: (String) -> Unit
             )
         }
 
-        //Añadimos la seccion para controlar lo que pasa con el dialogo de descartar la reseña empezada, para saber si se continua o no
+        //Añadimos la seccion para controlar lo que pasa con el diálogo de descartar la reseña empezada, para saber si se continua o no
         if (mostrarDialogoDescarte) {
             DialogoDescarte(
                 onDescartar = {

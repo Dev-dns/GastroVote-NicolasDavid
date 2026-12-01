@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.model.cargarCatalogo
 import com.example.gastrovotedavidns.model.totalBares
+import com.example.gastrovotedavidns.notificaciones.crearCanalNotificaciones
 import com.example.gastrovotedavidns.ui.ajustes.AjustesActivity
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
@@ -51,6 +52,10 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        //Creamos el canal de notificaciones nada mas empezar la aplicación
+        crearCanalNotificaciones(this)
+
         setContent {
             GastroVoteDavidNSTheme {
                 var menuAbierto by rememberSaveable { mutableStateOf(false) } // Tenemos que saber si el menu esta abierto
@@ -150,12 +155,17 @@ fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean,
         Cabecera()
 
 
-
+        //Sección del saludo con el nombre
         if(nombre.isNotBlank()){
             TituloSeccion(stringResource(R.string.saludo_con_nombre, nombre))
         }else{
             TituloSeccion(stringResource(R.string.saludo_sin_nombre))
         }
+
+
+        //Sección de la conexión
+
+
 
         //Barra de Progreso
         BarraProgreso(reseniados, numeroTotalBares)
