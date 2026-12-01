@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,9 +28,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.EXTRA_POSICION_BAR
 import com.example.gastrovotedavidns.EXTRA_RESUMEN
+import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.model.Bar
 import com.example.gastrovotedavidns.model.TipoConectividad
@@ -128,6 +129,10 @@ fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int, conexion: TipoConec
 
         ContactoBar(bar)
 
+        if(conexion == TipoConectividad.SIN_CONEXIÓN){
+            Text(stringResource(R.string.aviso_sin_conexion_web),
+                color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+        }
 
 
         BotonesIntents(conexion = conexion,onLlamar = { accionBotonLlamar(context, bar.telefonoBar)}, onWeb = {accionBotonAbrirWeb(
@@ -142,6 +147,8 @@ fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int, conexion: TipoConec
         )})
 
         TituloSeccion(stringResource(R.string.titulo_tu_resenia))
+
+
 
 
         Resumen(miResumen ?: stringResource(R.string.sin_resenia_todavia))

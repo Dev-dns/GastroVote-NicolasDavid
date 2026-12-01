@@ -22,11 +22,11 @@ fun crearCanalNotificaciones(context: Context) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         val canal = NotificationChannel(
             ID_CANAL,
-            context.getString(R.string.nombre_canal_de_notificaciones),
+            context.getString(R.string.canal_notificaciones_nombre),
             NotificationManager.IMPORTANCE_DEFAULT
         )
         canal.description =
-            context.getString(R.string.canal_de_notificaciones_de_gastrovote_davidns)
+            context.getString(R.string.canal_notificaciones_descripcion)
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(canal)
     }
 }
@@ -45,8 +45,8 @@ fun notificarResenia(context: Context, reseniados: Int, total: Int, estabaReseni
     }else{
             val notificacion = NotificationCompat.Builder(context, ID_CANAL)
                 .setSmallIcon(R.drawable.notificaciones)
-                .setContentTitle(context.getString(R.string.rese_a_publicada))
-                .setContentText(context.getString(R.string.llevas_de, reseniados, total))
+                .setContentTitle(context.getString(R.string.notificacion_resenia_titulo))
+                .setContentText(context.getString(R.string.notificacion_resenia_texto, reseniados, total))
                 .setAutoCancel(true)
                 .build()
             NotificationManagerCompat.from(context).notify(ID_NOTIFICACION_RESENIA_NORMAL, notificacion)

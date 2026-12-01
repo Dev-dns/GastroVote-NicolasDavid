@@ -4,7 +4,7 @@ import androidx.annotation.StringRes
 import com.example.gastrovotedavidns.R
 
 enum class TipoConectividad (@StringRes val textoRes: Int){
-    WIFI((R.string.conectado_por_wifi)),
-    DATOS((R.string.conectado_por_datos_m_viles)),
-    SIN_CONEXIÓN((R.string.el_dispositivo_no_se_encuentra_conectado))
+    WIFI((R.string.conexion_wifi)),
+    DATOS((R.string.conexion_datos)),
+    SIN_CONEXIÓN((R.string.conexion_sin_conexion))
 }
