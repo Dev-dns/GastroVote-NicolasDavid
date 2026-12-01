@@ -14,3 +14,12 @@ val Superficie = Color(0xFFFFFFFF)
 val TextoPrincipal = Color(0xFF263632)
 val TextoSecundario = Color(0xFF6C7770)
 val VerdeClaro = Color(0xFF8FD3C9)
+
+
+//Colores de la Conexion
+val ConexionWifiFondo = Color(0xFFE1EEE8)
+val ConexionWifiTexto = Color(0xFF205B56)
+val ConexionDatosFondo = Color(0xFFFDE6DC)
+val ConexionDatosTexto = Color(0xFF9A3B1C)
+val SinConexionFondo = Color(0xFFFCE4E4)
+val SinConexionTexto = Color(0xFF8C1D18)

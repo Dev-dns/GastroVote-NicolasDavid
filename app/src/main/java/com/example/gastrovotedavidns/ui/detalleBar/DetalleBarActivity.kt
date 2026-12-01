@@ -40,6 +40,7 @@ import com.example.gastrovotedavidns.model.cargarCatalogo
 import com.example.gastrovotedavidns.red.conexionDispositivo
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
+import com.example.gastrovotedavidns.ui.components.EstadoConexion
 import com.example.gastrovotedavidns.ui.components.FichaBar
 import com.example.gastrovotedavidns.ui.components.TituloSeccion
 import com.example.gastrovotedavidns.ui.resenia.ResenaActivity
@@ -81,7 +82,7 @@ class DetalleBarActivity : ComponentActivity() {
         }
     }
 
-    private var conexion by mutableStateOf(TipoConectividad.SIN_CONEXIÓN)
+    private var conexion by mutableStateOf(TipoConectividad.SIN_CONEXION)
     override fun onResume() {
         super.onResume()
         conexion = conexionDispositivo(this)
@@ -132,10 +133,7 @@ fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int, conexion: TipoConec
 
         ContactoBar(bar)
 
-        if(conexion == TipoConectividad.SIN_CONEXIÓN){
-            Text(stringResource(R.string.aviso_sin_conexion_web),
-                color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
-        }
+        EstadoConexion(conexion,modifier = Modifier.padding(12.dp))
 
 
         BotonesIntents(conexion = conexion,onLlamar = { accionBotonLlamar(context, bar.telefonoBar)}, onWeb = {accionBotonAbrirWeb(

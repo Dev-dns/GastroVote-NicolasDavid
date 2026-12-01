@@ -39,7 +39,7 @@ fun BotonesIntents(
                 onClick = {
                     onWeb()
                 },
-                enabled = (conexion != TipoConectividad.SIN_CONEXIÓN)
+                enabled = (conexion != TipoConectividad.SIN_CONEXION)
             )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp),

@@ -41,6 +41,7 @@ import com.example.gastrovotedavidns.red.conexionDispositivo
 import com.example.gastrovotedavidns.ui.ajustes.AjustesActivity
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
+import com.example.gastrovotedavidns.ui.components.EstadoConexion
 import com.example.gastrovotedavidns.ui.components.TituloSeccion
 import com.example.gastrovotedavidns.ui.components.compartirGastroVote
 import com.example.gastrovotedavidns.ui.resenia.BarraProgreso
@@ -125,7 +126,7 @@ class MainActivity : ComponentActivity() {
     private var mostrarLogro by mutableStateOf(false)
     private var reseniados by mutableIntStateOf(0)
 
-    private var conexion by mutableStateOf(TipoConectividad.SIN_CONEXIÓN)
+    private var conexion by mutableStateOf(TipoConectividad.SIN_CONEXION)
 
     private var nombre by mutableStateOf("")
 
@@ -171,7 +172,7 @@ fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean,
 
 
         //Sección de la conexión
-        Text(stringResource(conexion.textoRes))
+        EstadoConexion(conexion,modifier = Modifier.padding(12.dp))
 
 
         //Barra de Progreso
