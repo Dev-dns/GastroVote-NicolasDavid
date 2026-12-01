@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -93,6 +95,7 @@ fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int, conexion: TipoConec
     val context: Context = LocalContext.current
 
 
+    val scrollState = rememberScrollState()
     val prefs = remember { PreferenciasApp(context) }
 
     var esFavorito by remember { mutableStateOf(prefs.esFavorito(posicion)) }
@@ -113,7 +116,7 @@ fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int, conexion: TipoConec
 
     Column(modifier = modifier
         .fillMaxWidth()
-        .padding(16.dp),verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        .padding(16.dp).verticalScroll(scrollState),verticalArrangement = Arrangement.spacedBy(16.dp)) {
         FichaBar(
             bar = bar,
             esFavorito = esFavorito,

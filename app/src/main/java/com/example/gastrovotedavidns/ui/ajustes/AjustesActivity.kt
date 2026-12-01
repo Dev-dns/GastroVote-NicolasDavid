@@ -66,8 +66,10 @@ fun PantallaAjustes(modifier : Modifier){
     val prefs = remember { PreferenciasApp(context) }
 
     var nombre by remember { mutableStateOf(prefs.getNombre()) }
-    var notificaciones by remember { mutableStateOf(prefs.notificacionesActivas()) }
 
+    var notificaciones by remember { // Iniciamos las notificaciones comprobando el estado del permiso
+        mutableStateOf(prefs.notificacionesActivas() && tienePermisoNotificaciones(context))
+    }
     //Usamos este lanzador para recibir el resultado de si el usuario nos concede el permiso para activar las notificaciones
     val lanzadorPermiso = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
