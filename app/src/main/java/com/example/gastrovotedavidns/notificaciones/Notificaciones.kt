@@ -15,7 +15,6 @@ import androidx.core.content.ContextCompat
 import com.example.gastrovotedavidns.EXTRA_POSICION_BAR
 import com.example.gastrovotedavidns.EXTRA_RESUMEN
 import com.example.gastrovotedavidns.R
-import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.ui.detalleBar.DetalleBarActivity
 
 const val ID_CANAL = "canal_notificaciones_resenias"
