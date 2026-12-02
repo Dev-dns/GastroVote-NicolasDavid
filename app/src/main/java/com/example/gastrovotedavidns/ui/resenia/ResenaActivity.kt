@@ -76,7 +76,7 @@ class ResenaActivity : ComponentActivity() {
 
                             if(prefs.notificacionesActivas()){ // Si tenenemos el permiso, lanzamos la notificacion
                                 val total = bares.size
-                                notificarResenia(this,prefs.totalReseniados(total),total, estabaReseniado)
+                                notificarResenia(this,prefs.totalReseniados(total),total, estabaReseniado, barActual, resumen)
                             }
 
                             finish()

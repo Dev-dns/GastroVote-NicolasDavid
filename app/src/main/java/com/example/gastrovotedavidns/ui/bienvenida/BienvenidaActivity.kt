@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -34,7 +33,6 @@ import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.BotonSecundario
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
-import com.example.gastrovotedavidns.ui.components.EtiquetaCampo
 import com.example.gastrovotedavidns.ui.components.TituloSeccion
 import com.example.gastrovotedavidns.ui.resenia.Cabecera
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme

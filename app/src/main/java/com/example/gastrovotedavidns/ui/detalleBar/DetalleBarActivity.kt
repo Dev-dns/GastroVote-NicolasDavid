@@ -62,6 +62,9 @@ class DetalleBarActivity : ComponentActivity() {
 
         val bar = bares[barActual]
 
+        //Recogemos el estado vale,
+        val resumenInicial = intent.getStringExtra(EXTRA_RESUMEN) // será null si venimos de la ruta
+
         enableEdgeToEdge()
         setContent {
             GastroVoteDavidNSTheme {
@@ -73,7 +76,7 @@ class DetalleBarActivity : ComponentActivity() {
                         )
                     }) { innerPadding ->
                     DetalleBar (
-                        modifier = Modifier.padding(innerPadding), bar = bar, posicion = barActual, conexion
+                        modifier = Modifier.padding(innerPadding), bar = bar, posicion = barActual, conexion, resumenInicial = resumenInicial
                     )
                 }
             }
@@ -90,8 +93,9 @@ class DetalleBarActivity : ComponentActivity() {
 
 
 @Composable
-fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int, conexion: TipoConectividad){
+fun DetalleBar(modifier: Modifier, bar: Bar, posicion: Int, conexion: TipoConectividad, resumenInicial: String?){
     val context: Context = LocalContext.current
+
 
 
     val scrollState = rememberScrollState()
@@ -101,7 +105,7 @@ fun DetalleBar(modifier: Modifier, bar: Bar, posicion : Int, conexion: TipoConec
 
 
     //Variable para gestionar el estado de mi resumen, que esta conectada con el lanzador para recibir el valor del resumen
-    var miResumen by rememberSaveable { mutableStateOf<String?>(null) }
+    var miResumen by rememberSaveable { mutableStateOf(resumenInicial) }
 
     //Declaremos el lanzador que nos servira para obtener de vuelta el valor del resumen
     val lanzadorResenia = rememberLauncherForActivityResult(
