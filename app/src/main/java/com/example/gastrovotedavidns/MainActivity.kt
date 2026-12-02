@@ -39,6 +39,7 @@ import com.example.gastrovotedavidns.model.totalBares
 import com.example.gastrovotedavidns.notificaciones.crearCanalNotificaciones
 import com.example.gastrovotedavidns.red.conexionDispositivo
 import com.example.gastrovotedavidns.ui.ajustes.AjustesActivity
+import com.example.gastrovotedavidns.ui.bienvenida.BienvenidaActivity
 import com.example.gastrovotedavidns.ui.components.BotonPrincipal
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
 import com.example.gastrovotedavidns.ui.components.EstadoConexion
@@ -55,6 +56,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        //Si no se ha lanzado la bienvenida para introducir el nombre, la lanzamos
+        if (!PreferenciasApp(this).bienvenidaVista()) {
+            startActivity(Intent(this, BienvenidaActivity::class.java))
+        }
 
         //Creamos el canal de notificaciones nada mas empezar la aplicación
         crearCanalNotificaciones(this)

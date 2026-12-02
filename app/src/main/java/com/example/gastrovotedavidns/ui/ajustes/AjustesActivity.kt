@@ -88,7 +88,7 @@ fun PantallaAjustes(modifier : Modifier){
             value = nombre,
             onValueChange = { nuevoTexto ->
                 nombre = nuevoTexto
-                prefs.guardarNombre(nuevoTexto)
+                prefs.guardarNombre(nuevoTexto.trim())
             },
             label = { Text(stringResource(R.string.etiqueta_nombre)) },
             modifier = Modifier.fillMaxWidth()

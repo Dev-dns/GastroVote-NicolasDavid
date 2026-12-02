@@ -5,6 +5,7 @@ import com.example.gastrovotedavidns.NOMBRE_PREFERENCIAS
 import com.example.gastrovotedavidns.PREF_FAVORITO
 import com.example.gastrovotedavidns.PREF_RESENIADO
 import androidx.core.content.edit
+import com.example.gastrovotedavidns.PREF_BIENVENIDA_VISTA
 import com.example.gastrovotedavidns.PREF_LOGRO_MOSTRADO
 import com.example.gastrovotedavidns.PREF_NOMBRE
 import com.example.gastrovotedavidns.PREF_NOTIFICACIONES
@@ -63,6 +64,14 @@ class PreferenciasApp(context: Context) {
     fun guardarNotificaciones(activas: Boolean){
         prefs.edit { putBoolean(PREF_NOTIFICACIONES, activas) }
     }
+
+    fun bienvenidaVista() : Boolean =
+        prefs.getBoolean(PREF_BIENVENIDA_VISTA,false)
+
+    fun marcarBienvenidaVista(){
+        prefs.edit { putBoolean(PREF_BIENVENIDA_VISTA, true) }
+    }
+
 
 
 }

@@ -170,4 +170,8 @@
     <string name="conexion_datos">Conectado por Datos Móviles</string>
     <string name="conexion_sin_conexion">El dispositivo no se encuentra conectado</string>
     <string name="aviso_sin_conexion_web">Al no haber conectividad, el botón de WEB no se encuentra disponible</string>
+    <string name="boton_ahora_no">Ahora No</string>
+    <string name="boton_continuar_bienvenida">Continuar</string>
+    <string name="titulo_bienvenida">Bienvenida</string>
+    <string name="texto_bienvenida">Bienvenido a GastroVote, inserte su nombre por favor.</string>
 </resources>

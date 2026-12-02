@@ -12,3 +12,6 @@ const val PREF_LOGRO_MOSTRADO = "logro"
 
 const val PREF_NOMBRE = "nombre"
 const val PREF_NOTIFICACIONES = "notificaciones"
+
+const val PREF_BIENVENIDA_VISTA = "bienvenida_vista"
+
