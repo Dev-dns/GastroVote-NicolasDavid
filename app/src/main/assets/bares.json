@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "nombre": "La Marinera Sabrosona",
+    "tapa": "Marinera",
+    "descripcion": "Rosquilla crujiente con ensaladilla rusa y anchoa.",
+    "precio": 2.5,
+    "direccion": "Plaza de las Flores, Murcia",
+    "telefono": "968000001",
+    "web": "https://www.murciaturistica.es"
+  },
+  {
+    "id": 2,
+    "nombre": "El Rincón del Michirón",
+    "tapa": "Cazuela de michirones picantes",
+    "descripcion": "Habas guisadas con chorizo, jamón y un toque picante.",
+    "precio": 3.0,
+    "direccion": "Plaza de Santo Domingo, Murcia",
+    "telefono": "968000002",
+    "web": "https://www.murciaturistica.es"
+  },
+  {
+    "id": 3,
+    "nombre": "Taberna El Zarangollo",
+    "tapa": "Tosta de zarangollo y gamba",
+    "descripcion": "Revuelto tradicional de calabacín, cebolla y huevo.",
+    "precio": 2.5,
+    "direccion": "Calle Trapería, Murcia",
+    "telefono": "968000003",
+    "web": "https://www.murciaturistica.es"
+  },
+  {
+    "id": 4,
+    "nombre": "La Croqueta Mecánica",
+    "tapa": "Croqueta de rabo de toro",
+    "descripcion": "Rabo de toro tierno con un rebozado crujiente.",
+    "precio": 3.5,
+    "direccion": "Plaza de San Juan, Murcia",
+    "telefono": "968000004",
+    "web": "https://www.murciaturistica.es"
+  },
+  {
+    "id": 5,
+    "nombre": "Tasca El Pimentón",
+    "tapa": "Pulpo al horno murciano",
+    "descripcion": "Pulpo al horno al estilo tradicional murciano.",
+    "precio": 3.5,
+    "direccion": "Avenida Alfonso X el Sabio, Murcia",
+    "telefono": "968000005",
+    "web": "https://www.murciaturistica.es"
+  },
+  {
+    "id": 6,
+    "nombre": "Los Caballitos de Oro",
+    "tapa": "Caballito con alioli de ajo negro",
+    "descripcion": "Langostino crujiente con alioli de ajo negro.",
+    "precio": 2.8,
+    "direccion": "Calle Platería, Murcia",
+    "telefono": "968000006",
+    "web": "https://www.murciaturistica.es"
+  },
+  {
+    "id": 7,
+    "nombre": "Bodega La Huerta",
+    "tapa": "Pisto con huevo de codorniz",
+    "descripcion": "Pisto de verduras acompañado de huevo de codorniz.",
+    "precio": 2.5,
+    "direccion": "Plaza de Belluga, Murcia",
+    "telefono": "968000007",
+    "web": "https://www.murciaturistica.es"
+  },
+  {
+    "id": 8,
+    "nombre": "El Quinto Pino",
+    "tapa": "Mini pastel de carne",
+    "descripcion": "Hojaldre crujiente relleno de carne, huevo y chorizo.",
+    "precio": 3.0,
+    "direccion": "Calle Alejandro Séiquer, Murcia",
+    "telefono": "968000008",
+    "web": "https://www.murciaturistica.es"
+  }
+]
