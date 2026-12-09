@@ -8,6 +8,7 @@ import androidx.room.Transaction
 import androidx.room.Update
 import com.example.gastrovotedavidns.data.database.entidades.Bar
 import com.example.gastrovotedavidns.data.database.entidades.BarConResenas
+import com.example.gastrovotedavidns.data.database.entidades.Logro
 import com.example.gastrovotedavidns.data.database.entidades.Resenia
 import kotlinx.coroutines.flow.Flow
 
@@ -21,14 +22,12 @@ interface GastroVoteDAO{ // Como las tablas son pocas, prefiero aplicar todas la
     fun obtenerFavoritos() : Flow<List<Bar>>
 
     @Transaction
-    @Query("select * from bar where id = :barid")
-    fun obtenerBarConResenia(barid : Int) : Flow<BarConResenas>
+    @Query("select * from bar where id = :barId")
+    fun obtenerBarConResenia(barId : Int) : Flow<BarConResenas>
 
+    //Utilizado nada más un metodo de actualizar, ya que le pasamos el bar y mira el valor de favorito cambiado
     @Update
-    suspend fun marcarFavorito(bar : Bar)
-
-    @Update
-    suspend fun desmarcarFavorito(bar : Bar)
+    suspend fun actualizarFavorito(bar : Bar)
 
     @Insert
     suspend fun insertarResena(resenia : Resenia)
@@ -47,6 +46,38 @@ interface GastroVoteDAO{ // Como las tablas son pocas, prefiero aplicar todas la
 
     @Query("select * from resenia order by resenia.fecha desc")
     fun obtenerMisResenias() : Flow<List<Resenia>>
+
+
+    @Query("select * from resenia where resenia.barId = :barId order by fecha desc")
+    fun obtenerReseniasBar(barId : Int) : Flow<List<Resenia>>
+
+    @Query("select * from resenia where id = :id")
+    suspend fun obtenerReseniaId(id : Int) : Resenia?
+
+    @Query("select count(*) from resenia")
+    suspend fun totalResenias() : Int
+
+    @Query("select count(*) from bar where bar.favorito = 1")
+    suspend fun numeroFavoritos() : Int
+
+    @Query("select count(distinct resenia.barId) from resenia")
+    suspend fun totalBaresReseniadosDistintos() : Int
+
+    @Query("SELECT * from logro")
+    fun obtenerLogros(): Flow<List<Logro>>
+
+    @Query("update logro set conseguido = 1 , fecha = :fecha where logro.id = :idLogro and conseguido !=1")
+    suspend fun marcarLogroConseguido(idLogro : Int, fecha : Long =  System.currentTimeMillis()) : Int
+
+    @Query("SELECT count(*) from bar")
+    suspend fun contarBaresCarga(): Int
+
+    @Insert
+    suspend fun insertarListaBares(items : List<Bar>)
+
+    @Insert
+    suspend fun insertarListaLogros(items : List<Logro>)
+
 
 
 }
