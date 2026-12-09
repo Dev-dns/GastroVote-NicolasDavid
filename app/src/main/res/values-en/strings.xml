@@ -53,19 +53,6 @@
     <string name="dialogo_logro_titulo">Gastronomic Critic!</string>
     <string name="dialogo_logro_texto">You have reviewed 3 different bars and earned the Gastronomic Critic title. Your palate is worthy of a Michelin star!</string>
     <string name="dialogo_logro_boton">Long live Murcia!</string>
-
-    <string-array name="descripciones_tapas">
-        <item>Crunchy bagel with Russian salad and anchovy.</item>
-        <item>Stewed broad beans with chorizo, ham, and a spicy touch.</item>
-        <item>Traditional scrambled zucchini, onion, and egg.</item>
-        <item>Tender oxtail with a crispy coating.</item>
-        <item>Baked octopus in traditional Murcian style.</item>
-        <item>Crispy prawn with black garlic aioli.</item>
-        <item>Vegetable pisto accompanied by a quail egg.</item>
-        <item>Crispy puff pastry filled with meat, egg, and chorizo.</item>
-    </string-array>
-
-    <!-- Entrega 2: ruta, ficha del bar y reseña -->
     <string name="boton_ver_ruta">See the Route</string>
     <string name="titulo_ruta">The Route</string>
     <string name="descripcion_icono_reseniado">Checkmark icon</string>
@@ -85,7 +72,6 @@
     <string name="dialogo_descartar_texto">Everything you have written or changed will be lost.</string>
     <string name="dialogo_descartar_confirmar">Discard</string>
     <string name="dialogo_descartar_seguir">Keep Reviewing</string>
-    <!-- Entrega 2: inicio, menú y ajustes -->
     <string name="menu_acerca_de">About</string>
     <string name="dialogo_acerca_de_titulo">About GastroVote</string>
     <string name="etiqueta_notificaciones">Enable Notifications</string>
@@ -97,7 +83,6 @@
     <string name="descripcion_menu">Menu</string>
     <string name="dialogo_acerca_de_texto">App name: GastroVote\nVersion: 0.2.0\nAuthor: David Nicolás Sánchez</string>
     <string name="etiqueta_nombre">Your name</string>
-    <!-- Entrega 2: notificaciones -->
     <string name="canal_notificaciones_nombre">Reviews</string>
     <string name="canal_notificaciones_descripcion">GastroVote - DavidNS notification channel</string>
     <string name="notificacion_resenia_titulo">Review Published!</string>
@@ -105,7 +90,6 @@
     <string name="notificacion_ruta_titulo">Route Completed!</string>
     <string name="notificacion_ruta_texto">You have completed all the reviews on the route. Congratulations!</string>
     <string name="toast_sin_permiso_notificaciones">Notification permission could not be granted</string>
-    <!-- Entrega 2: conexión -->
     <string name="conexion_wifi">Connected via WIFI</string>
     <string name="conexion_datos">Connected via Mobile Data</string>
     <string name="conexion_sin_conexion">The device is not connected</string>
