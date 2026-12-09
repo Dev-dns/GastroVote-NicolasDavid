@@ -4,14 +4,15 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
 
-@Entity
-data class Resenia (
-    @PrimaryKey(autoGenerate = true) val id : Int,
-    val nombre : String,
+@Entity(
+    //Es necesario declarar las foreign key para que se puedan conectar bien
+    foreignKeys = [ForeignKey(entity = Bar::class, parentColumns = ["id"], childColumns = ["barId"], onDelete = ForeignKey.CASCADE)]
+)
+data class Resenia (@PrimaryKey(autoGenerate = true) val id : Int = 0, // Asignamos valor por defecto a 0 para evitar errores
     val barId : Int,
     val fecha : Long,
     val tamanio : String,
-    val precioFinal : Int,
+    val precioFinal : Double,
     val puntuacion : Int,
     val calidadPrecio : Int,
     val etiquetas : String,
