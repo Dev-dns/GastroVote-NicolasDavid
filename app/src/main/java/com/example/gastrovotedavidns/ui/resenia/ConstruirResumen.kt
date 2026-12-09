@@ -3,7 +3,7 @@ package com.example.gastrovotedavidns.ui.resenia
 import android.content.Context
 import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.logic.calcularPrecio
-import com.example.gastrovotedavidns.model.Bar
+import com.example.gastrovotedavidns.data.database.entidades.Bar
 import com.example.gastrovotedavidns.model.TamanioTapa
 
 //Sacamos la lógica que teníamos dentro del botón de publicar reseña aquí, para tenerlo modularizado, usamos la misma lógica, pero la sacamos para poder llamarla desde cualquier parte, tiene que recibir todas las variables con la que trabajará

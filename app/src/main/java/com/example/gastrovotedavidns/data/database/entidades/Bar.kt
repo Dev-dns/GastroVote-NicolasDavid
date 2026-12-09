@@ -1,4 +1,6 @@
-package com.example.gastrovotedavidns.model
+package com.example.gastrovotedavidns.data.database.entidades
+
+import androidx.room.Entity
 
 fun crearListaBares(listaBares: Array<String>,listaTapas: Array<String>,descripcionesTapas: Array<String>,preciosTapas: Array<String>,estrellasTapa : Array<String>,direccionBares : Array<String>,telefonosBares : Array<String>,webBares : String) : List<Bar>{
     val totalBares = listaBares.size
@@ -8,6 +10,7 @@ fun crearListaBares(listaBares: Array<String>,listaTapas: Array<String>,descripc
 
         return List(listaBares.size) { i ->
             Bar(
+                id = -1, // PREVENTIVO HASTA OBTENERLO POR DB
                 nombre = listaBares[i],
                 tapa = listaTapas[i],
                 descripcionTapa = descripcionesTapas[i],
@@ -15,13 +18,16 @@ fun crearListaBares(listaBares: Array<String>,listaTapas: Array<String>,descripc
                 estrellasTapa = estrellasTapa[i].toIntOrNull() ?: 0,
                 direccionBar = direccionBares[i],
                 telefonoBar = telefonosBares[i],
-                webBar = webBares
+                webBar = webBares,
+                favorito = false // PREVENTIVO HASTA OBTENERLO POR DB
             )
         }
 
 }
 
+@Entity
 data class Bar(
+    val id : Int,
     val nombre: String,
     val tapa : String ,
     val descripcionTapa: String,
@@ -29,6 +35,7 @@ data class Bar(
     val estrellasTapa : Int,
     val direccionBar : String,
     val telefonoBar : String,
-    val webBar : String
+    val webBar : String,
+    val favorito : Boolean
 
 )

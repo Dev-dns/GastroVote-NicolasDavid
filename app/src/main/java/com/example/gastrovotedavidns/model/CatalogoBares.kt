@@ -2,6 +2,8 @@ package com.example.gastrovotedavidns.model
 
 import android.content.Context
 import com.example.gastrovotedavidns.R
+import com.example.gastrovotedavidns.data.database.entidades.Bar
+import com.example.gastrovotedavidns.data.database.entidades.crearListaBares
 
 //Utilizamos una nueva Clase para crear el catalogo de los bares, sera utilizada en pantallas como Ruta, donde la llamaremos para obtener la lista de bares, en el Main quitaremos el crearListaBares por esta nueva, unicamente recibe el contexto
 fun cargarCatalogo(context: Context): List<Bar> {

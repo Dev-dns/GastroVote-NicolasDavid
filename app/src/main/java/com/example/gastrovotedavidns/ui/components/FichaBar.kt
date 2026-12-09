@@ -20,7 +20,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.R
-import com.example.gastrovotedavidns.model.Bar
+import com.example.gastrovotedavidns.data.database.entidades.Bar
 
 
 

@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import com.example.gastrovotedavidns.R
-import com.example.gastrovotedavidns.model.Bar
+import com.example.gastrovotedavidns.data.database.entidades.Bar
 import androidx.core.net.toUri
 import com.example.gastrovotedavidns.ui.components.comprobarAppLanzar
 

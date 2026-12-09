@@ -32,7 +32,7 @@ import com.example.gastrovotedavidns.EXTRA_POSICION_BAR
 import com.example.gastrovotedavidns.EXTRA_RESUMEN
 import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.data.PreferenciasApp
-import com.example.gastrovotedavidns.model.Bar
+import com.example.gastrovotedavidns.data.database.entidades.Bar
 import com.example.gastrovotedavidns.model.TipoConectividad
 import com.example.gastrovotedavidns.model.cargarCatalogo
 import com.example.gastrovotedavidns.red.conexionDispositivo
