@@ -25,6 +25,10 @@ interface GastroVoteDAO{ // Como las tablas son pocas, prefiero aplicar todas la
     @Query("select * from bar where id = :barId")
     fun obtenerBarConResenia(barId : Int) : Flow<BarConResenas>
 
+    @Transaction
+    @Query("select * from bar")
+    fun obtenerBaresConResenias() : Flow<List<BarConResenas>>
+
     //Utilizado nada más un metodo de actualizar, ya que le pasamos el bar y mira el valor de favorito cambiado
     @Update
     suspend fun actualizarFavorito(bar : Bar)

@@ -12,6 +12,7 @@ import com.example.gastrovotedavidns.data.database.entidades.Bar
 import com.example.gastrovotedavidns.data.database.entidades.BarConResenas
 import com.example.gastrovotedavidns.data.database.entidades.Logro
 import com.example.gastrovotedavidns.data.database.entidades.Resenia
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
@@ -19,6 +20,7 @@ import org.json.JSONArray
 import kotlin.collections.mutableListOf
 
 class GastroVoteRepository(context : Context){
+
     private val dao = GastroVoteDatabase.getInstance(context).gastroVoteDAO()
 
     val bares : Flow<List<Bar>> = dao.obtenerBares()
@@ -28,8 +30,12 @@ class GastroVoteRepository(context : Context){
 
     val favoritos : Flow<List<Bar>> = dao.obtenerFavoritos()
 
+    val baresConResenias : Flow<List<BarConResenas>> = dao.obtenerBaresConResenias()
+
     fun obtenerReseniasBar(barId: Int): Flow<List<Resenia>> = dao.obtenerReseniasBar(barId)
+
     fun obtenerBarConResenia(barId: Int) : Flow<BarConResenas> = dao.obtenerBarConResenia(barId)
+
 
 
     suspend fun insertarResenia(resenia: Resenia): List<Int> {
