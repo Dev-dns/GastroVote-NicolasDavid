@@ -23,7 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import com.example.gastrovotedavidns.EXTRA_POSICION_BAR
+import com.example.gastrovotedavidns.EXTRA_ID_BAR
 import com.example.gastrovotedavidns.EXTRA_RESUMEN
 import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.data.PreferenciasApp
@@ -39,7 +39,7 @@ class ResenaActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         //En esta parte leeremos los datos que nos ha mandado la activado de ruta, le asignamos un valor default de -1
-        val barActual = intent.getIntExtra(EXTRA_POSICION_BAR,-1)
+        val barActual = intent.getIntExtra(EXTRA_ID_BAR,-1)
 
         val bares = cargarCatalogo(this) //Recibimos los bares pasándole this como contexto
 
