@@ -25,6 +25,9 @@ interface GastroVoteDAO{ // Como las tablas son pocas, prefiero aplicar todas la
     @Query("select * from bar where id = :barId")
     fun obtenerBarConResenia(barId : Int) : Flow<BarConResenas>
 
+    @Query("select count(*) from bar")
+    fun totalBares() : Flow<Int>
+
     @Transaction
     @Query("select * from bar")
     fun obtenerBaresConResenias() : Flow<List<BarConResenas>>

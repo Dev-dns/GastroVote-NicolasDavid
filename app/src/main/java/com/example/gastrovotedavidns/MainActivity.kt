@@ -21,10 +21,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -32,10 +31,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.model.TipoConectividad
-import com.example.gastrovotedavidns.model.cargarCatalogo
-import com.example.gastrovotedavidns.model.totalBares
 import com.example.gastrovotedavidns.notificaciones.crearCanalNotificaciones
 import com.example.gastrovotedavidns.red.conexionDispositivo
 import com.example.gastrovotedavidns.ui.ajustes.AjustesActivity
@@ -48,7 +46,6 @@ import com.example.gastrovotedavidns.ui.components.compartirGastroVote
 import com.example.gastrovotedavidns.ui.resenia.BarraProgreso
 import com.example.gastrovotedavidns.ui.resenia.Cabecera
 import com.example.gastrovotedavidns.ui.resenia.DialogoAcercaDe
-import com.example.gastrovotedavidns.ui.resenia.DialogoLogro
 import com.example.gastrovotedavidns.ui.ruta.RutaActivity
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
 
@@ -56,6 +53,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
 
         //Si no se ha lanzado la bienvenida para introducir el nombre, la lanzamos
         if (!PreferenciasApp(this).bienvenidaVista()) {
@@ -112,11 +110,7 @@ class MainActivity : ComponentActivity() {
                         )
                     }) { innerPadding ->
                     PantallaInicio(
-                        modifier = Modifier.padding(innerPadding), reseniados,
-                        mostrarLogro, onCerrarLogro = {
-                            mostrarLogro = false
-                            PreferenciasApp(this).marcarLogroMostrado()
-                        }, nombre, conexion
+                        modifier = Modifier.padding(innerPadding), nombre, conexion
                     )
                 }
 
@@ -129,9 +123,6 @@ class MainActivity : ComponentActivity() {
 
 
 
-    private var mostrarLogro by mutableStateOf(false)
-    private var reseniados by mutableIntStateOf(0)
-
     private var conexion by mutableStateOf(TipoConectividad.SIN_CONEXION)
 
     private var nombre by mutableStateOf("")
@@ -139,8 +130,6 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         val prefs = PreferenciasApp(this)
-        reseniados = prefs.totalReseniados(totalBares(this))
-        mostrarLogro = reseniados >= 3 && !prefs.logroMostrado()
         nombre = prefs.getNombre()
 
         conexion = conexionDispositivo(this)
@@ -150,14 +139,15 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean, onCerrarLogro: () -> Unit, nombre : String, conexion: TipoConectividad){
+fun PantallaInicio(modifier: Modifier, nombre : String, conexion: TipoConectividad, viewModel: MainViewModel = viewModel()){
 
     val context: Context = LocalContext.current
 
     val scrollState = rememberScrollState()
 
-    val bares = remember { cargarCatalogo(context) }
-    val numeroTotalBares = bares.size
+    val reseniados by viewModel.numeroBaresDistintosReseniados.collectAsState()
+    val totalBares by viewModel.totalBares.collectAsState()
+
 
 
     Column(modifier = modifier
@@ -182,7 +172,7 @@ fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean,
 
 
         //Barra de Progreso
-        BarraProgreso(reseniados, numeroTotalBares)
+        BarraProgreso(reseniados, totalBares)
 
         //Boton de Enlace a la Pantalla de la Ruta
         BotonPrincipal(
@@ -194,16 +184,6 @@ fun PantallaInicio(modifier: Modifier, reseniados : Int, mostrarLogro : Boolean,
                 .fillMaxWidth()
                 .padding(16.dp)
         )
-
-
-
-        //Diálogo Logro Crítico Gastronomico, como no se hace nada extra solo se le pasa la acción onCerrar
-        if (mostrarLogro) {
-            DialogoLogro(onCerrar = onCerrarLogro)
-        }
-
-
-
 
     }
 }
