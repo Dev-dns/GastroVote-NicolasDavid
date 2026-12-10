@@ -98,4 +98,13 @@
     <string name="boton_continuar_bienvenida">Continue</string>
     <string name="titulo_bienvenida">Welcome</string>
     <string name="texto_bienvenida">Welcome to GastroVote, please enter your name.</string>
+
+    <string name="logro_primer_bocado_nombre">First Bite</string>
+    <string name="logro_primer_bocado_descripcion">Publish your first review.</string>
+    <string name="logro_critico_gastronomico_nombre">Food Critic</string>
+    <string name="logro_critico_gastronomico_descripcion">Review 3 different bars.</string>
+    <string name="logro_corazon_tapero_nombre">Tapas Lover</string>
+    <string name="logro_corazon_tapero_descripcion">Mark 3 bars as favourites.</string>
+    <string name="logro_ruta_completada_nombre">Route Completed</string>
+    <string name="logro_ruta_completada_descripcion">Review all 8 bars on the route.</string>
 </resources>

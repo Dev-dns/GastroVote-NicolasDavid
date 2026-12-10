@@ -11,3 +11,9 @@ const val PREF_NOTIFICACIONES = "notificaciones"
 
 const val PREF_BIENVENIDA_VISTA = "bienvenida_vista"
 
+
+//Claves constantes de los logros
+const val LOGRO_PRIMER_BOCADO = 0
+const val LOGRO_CORAZON_TAPERO = 2
+const val LOGRO_RUTA_COMPLETADA = 3
+const val LOGRO_CRITICO_GASTRONOMICO = 1

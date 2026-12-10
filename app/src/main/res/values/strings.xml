@@ -100,4 +100,13 @@
     <string name="boton_continuar_bienvenida">Continuar</string>
     <string name="titulo_bienvenida">Bienvenida</string>
     <string name="texto_bienvenida">Bienvenido a GastroVote, inserte su nombre por favor.</string>
+
+    <string name="logro_primer_bocado_nombre">Primer bocado</string>
+    <string name="logro_primer_bocado_descripcion">Publica tu primera reseña.</string>
+    <string name="logro_critico_gastronomico_nombre">Crítico gastronómico</string>
+    <string name="logro_critico_gastronomico_descripcion">Reseña 3 bares distintos.</string>
+    <string name="logro_corazon_tapero_nombre">Corazón tapero</string>
+    <string name="logro_corazon_tapero_descripcion">Marca 3 bares como favoritos.</string>
+    <string name="logro_ruta_completada_nombre">Ruta completada</string>
+    <string name="logro_ruta_completada_descripcion">Reseña los 8 bares de la ruta.</string>
 </resources>

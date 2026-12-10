@@ -72,6 +72,9 @@ interface GastroVoteDAO{ // Como las tablas son pocas, prefiero aplicar todas la
     @Query("SELECT count(*) from bar")
     suspend fun contarBaresCarga(): Int
 
+    @Query("SELECT count(*) from logro")
+    suspend fun contarLogrosCarga(): Int
+
     @Insert
     suspend fun insertarListaBares(items : List<Bar>)
 

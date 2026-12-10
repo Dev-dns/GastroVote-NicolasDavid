@@ -5,9 +5,9 @@ import androidx.room.PrimaryKey
 
 @Entity
 data class Logro(
-    @PrimaryKey val id : Int,
-    val nombre : String,
-    val descripcion : String,
-    val conseguido : Boolean,
-    val fecha : Long
+    @PrimaryKey val id: Int,
+    val nombre: String,
+    val descripcion: String,
+    val conseguido: Boolean,
+    val fecha: Long?
 )
