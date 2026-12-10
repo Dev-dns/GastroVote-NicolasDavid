@@ -1,6 +1,7 @@
 package com.example.gastrovotedavidns.data.repository
 
 import android.content.Context
+import androidx.compose.runtime.remember
 import com.example.gastrovotedavidns.LOGRO_CORAZON_TAPERO
 import com.example.gastrovotedavidns.LOGRO_CRITICO_GASTRONOMICO
 import com.example.gastrovotedavidns.LOGRO_PRIMER_BOCADO
@@ -15,6 +16,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
+import kotlin.collections.mutableListOf
 
 class GastroVoteRepository(context : Context){
     private val dao = GastroVoteDatabase.getInstance(context).gastroVoteDAO()
@@ -30,20 +32,23 @@ class GastroVoteRepository(context : Context){
     fun obtenerBarConResenia(barId: Int) : Flow<BarConResenas> = dao.obtenerBarConResenia(barId)
 
 
-    suspend fun insertarResenia(resenia: Resenia) {
+    suspend fun insertarResenia(resenia: Resenia): List<Int> {
         dao.insertarResena(resenia)
+        return comprobarLogros()
     }
 
     suspend fun modificarResenia(resenia: Resenia) {
         dao.modificarResena(resenia)
     }
 
-    suspend fun borrarResenia(resenia: Resenia) {
+    suspend fun borrarResenia(resenia: Resenia) : List<Int> {
         dao.borrarResena(resenia)
+        return comprobarLogros()
     }
 
-    suspend fun actualizarFavorito(bar : Bar){
+    suspend fun actualizarFavorito(bar : Bar) :List<Int>{
         dao.actualizarFavorito(bar)
+        return comprobarLogros()
     }
 
     fun obtenerPuntuacionMedia(barId: Int) : Flow<Double?> = dao.obtenerPuntuacionMedia(barId)
@@ -60,7 +65,11 @@ class GastroVoteRepository(context : Context){
 
     val logros : Flow<List<Logro>> = dao.obtenerLogros()
 
-    suspend fun marcarLogroConseguido(idLogro : Int, fecha : Long =  System.currentTimeMillis()) : Int = dao.marcarLogroConseguido(idLogro, fecha)
+
+
+    suspend fun baresRestantes() : Int{
+        return dao.contarBaresCarga() - dao.totalBaresReseniadosDistintos()
+    }
 
 
 
@@ -94,6 +103,42 @@ class GastroVoteRepository(context : Context){
             )
             dao.insertarListaLogros(logros)
         }
+    }
+
+
+
+    private suspend fun comprobarLogros(): List<Int>{
+        val totalBaresReseniados = dao.totalBaresReseniadosDistintos()
+
+        val resultados = mutableListOf<Int>()
+
+
+        //Primer bocado
+        if(dao.totalResenias() >= 1){
+            if(dao.marcarLogroConseguido(LOGRO_PRIMER_BOCADO, fecha = System.currentTimeMillis()) == 1){
+                resultados.add(LOGRO_PRIMER_BOCADO)
+            }
+        }
+        //Critico Gastronomico
+        if(totalBaresReseniados >= 3){
+            if(dao.marcarLogroConseguido(LOGRO_CRITICO_GASTRONOMICO, fecha = System.currentTimeMillis()) == 1){
+                resultados.add(LOGRO_CRITICO_GASTRONOMICO)
+            }
+        }
+        //Corazon Tapero
+        if(dao.numeroFavoritos() >=3){
+            if(dao.marcarLogroConseguido(LOGRO_CORAZON_TAPERO, fecha = System.currentTimeMillis()) == 1){
+                resultados.add(LOGRO_CORAZON_TAPERO)
+            }
+        }
+        //Ruta completada
+        if(totalBaresReseniados == dao.contarBaresCarga()){
+            if(dao.marcarLogroConseguido(LOGRO_RUTA_COMPLETADA, fecha = System.currentTimeMillis()) == 1){
+                resultados.add(LOGRO_RUTA_COMPLETADA)
+            }
+        }
+
+        return resultados
     }
 
 
