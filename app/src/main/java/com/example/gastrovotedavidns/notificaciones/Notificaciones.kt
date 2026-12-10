@@ -12,7 +12,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
-import com.example.gastrovotedavidns.EXTRA_POSICION_BAR
+import com.example.gastrovotedavidns.EXTRA_ID_BAR
 import com.example.gastrovotedavidns.EXTRA_RESUMEN
 import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.ui.detalleBar.DetalleBarActivity
@@ -50,7 +50,7 @@ fun notificarResenia(context: Context, reseniados: Int, total: Int, estabaReseni
 
             //Ampliacion opcional - Notificación que, al pulsarla, abre la ficha del bar reseñado (PendingIntent).
             val intentFicha = Intent(context, DetalleBarActivity::class.java).apply {
-                putExtra(EXTRA_POSICION_BAR, posicion)
+                putExtra(EXTRA_ID_BAR, posicion)
                 putExtra(EXTRA_RESUMEN, resumen)
             }
 

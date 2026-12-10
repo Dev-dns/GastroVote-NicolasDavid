@@ -28,7 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.example.gastrovotedavidns.EXTRA_POSICION_BAR
+import com.example.gastrovotedavidns.EXTRA_ID_BAR
 import com.example.gastrovotedavidns.EXTRA_RESUMEN
 import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.data.PreferenciasApp
@@ -50,7 +50,7 @@ class DetalleBarActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         //En esta parte leeremos los datos que nos ha mandado la activado de ruta, le asignamos un valor default de -1
-        val barActual = intent.getIntExtra(EXTRA_POSICION_BAR,-1)
+        val barActual = intent.getIntExtra(EXTRA_ID_BAR,-1)
 
         val bares = cargarCatalogo(this) //Recibimos los bares pasándole this como contexto
 
@@ -161,7 +161,7 @@ fun DetalleBar(modifier: Modifier, bar: Bar, posicion: Int, conexion: TipoConect
             texto = stringResource(R.string.boton_escribir_resenia),
             onClick = {
                 val intent = Intent(context, ResenaActivity::class.java)
-                intent.putExtra(EXTRA_POSICION_BAR, posicion)
+                intent.putExtra(EXTRA_ID_BAR, posicion)
                 lanzadorResenia.launch(intent)
             },
             modifier = Modifier
