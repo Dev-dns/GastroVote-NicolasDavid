@@ -27,8 +27,8 @@ import com.example.gastrovotedavidns.data.database.entidades.Bar
 @Composable
 fun FichaBar(
     bar: Bar,
-    esFavorito: Boolean,
-    onFavoritoClick: () -> Unit
+    onFavoritoClick: () -> Unit,
+    media : Double?
 ) {
     Card(
         modifier = Modifier.padding(12.dp).fillMaxWidth(),
@@ -40,7 +40,7 @@ fun FichaBar(
             Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                 Text(bar.tapa, style = MaterialTheme.typography.titleMedium)
                 Icon(
-                    painter = painterResource(if (esFavorito) R.drawable.heart else R.drawable.heart_outline),
+                    painter = painterResource(if (bar.favorito) R.drawable.heart else R.drawable.heart_outline),
                     contentDescription = stringResource(R.string.descripcion_corazon_favorito),
                     modifier = Modifier.clickable(onClick = onFavoritoClick),
                     tint = MaterialTheme.colorScheme.onPrimary
@@ -49,15 +49,9 @@ fun FichaBar(
             Text(bar.descripcionTapa, style = MaterialTheme.typography.bodySmall)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.formato_precio, bar.precioTapa), style = MaterialTheme.typography.bodyMedium)
-                Row(modifier = Modifier.padding(start = 20.dp)) {
-                    repeat(5) { index ->
-                        Icon(
-                            painter = painterResource(if (index >= bar.estrellasTapa) R.drawable.star_outline else R.drawable.star),
-                            contentDescription = stringResource(R.string.descripcion_estrella),
-                            tint = MaterialTheme.colorScheme.secondary
-                        )
-                    }
-                }
+                PuntuacionMedia(
+                    media = media
+                )
             }
         }
     }

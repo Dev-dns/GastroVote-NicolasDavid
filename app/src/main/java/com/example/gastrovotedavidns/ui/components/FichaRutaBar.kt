@@ -98,7 +98,7 @@ fun FichaRutaBar(
 }
 
 @Composable
-private fun PuntuacionMedia(media: Double?) {
+fun PuntuacionMedia(media: Double?) {
     if (media == null) {
         Text(
             text = stringResource(R.string.sin_puntuar),
