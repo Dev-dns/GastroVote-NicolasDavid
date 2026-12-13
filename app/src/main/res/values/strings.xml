@@ -109,4 +109,5 @@
     <string name="logro_corazon_tapero_descripcion">Marca 3 bares como favoritos.</string>
     <string name="logro_ruta_completada_nombre">Ruta completada</string>
     <string name="logro_ruta_completada_descripcion">Reseña los 8 bares de la ruta.</string>
+    <string name="tarjeta_calidad_precio">Calidad-precio: %1$d/10</string>
 </resources>
