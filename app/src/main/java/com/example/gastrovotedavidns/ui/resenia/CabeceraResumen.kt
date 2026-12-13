@@ -57,7 +57,7 @@ fun BarraProgreso(reseniados: Int, numeroTotalBares: Int) {
             modifier = Modifier.padding(10.dp)
         )
         LinearProgressIndicator(
-            progress = { reseniados.toFloat() / numeroTotalBares.toFloat() },
+            progress = { if (numeroTotalBares == 0) 0f else reseniados.toFloat() / numeroTotalBares },
             modifier = Modifier.fillMaxWidth(),
             color = MaterialTheme.colorScheme.secondary,
             trackColor = MaterialTheme.colorScheme.surfaceVariant
