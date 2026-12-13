@@ -11,15 +11,17 @@ import kotlinx.coroutines.launch
 
 class MainViewModel(application: Application): AndroidViewModel(application){
 
+
+    private val repositorio = GastroVoteRepository(application)
+
     //Inicializamos la carga inicial nada más arrancar la app para no arrancar
     init {
         viewModelScope.launch { repositorio.cargarDatosIniciales(getApplication()) }
     }
 
-    private val repositorio = GastroVoteRepository(application)
 
     val numeroBaresDistintosReseniados: StateFlow<Int> = repositorio.baresDistintosReseniados
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),-1)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),0)
 
     val totalBares : StateFlow<Int> = repositorio.totalBares.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),-1)
 
