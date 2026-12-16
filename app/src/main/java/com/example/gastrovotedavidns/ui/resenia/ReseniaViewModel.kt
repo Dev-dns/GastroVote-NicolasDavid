@@ -6,10 +6,13 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.example.gastrovotedavidns.EXTRA_ID_BAR
 import com.example.gastrovotedavidns.data.database.entidades.BarConResenas
+import com.example.gastrovotedavidns.data.database.entidades.Logro
 import com.example.gastrovotedavidns.data.database.entidades.Resenia
 import com.example.gastrovotedavidns.data.repository.GastroVoteRepository
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -37,10 +40,21 @@ class ReseniaViewModel(application: Application, savedStateHandle: SavedStateHan
             comentario = comentario
         )
         viewModelScope.launch {
-            repositorio.insertarResenia(resenia)
+            _guardado.value = true
+            _logrosNuevos.value = repositorio.insertarResenia(resenia)
         }
     }
+
+    //Necesitamos mapear cosas como los logros para saber cuando hay que tirar los dialgoos cuando los hayamos obtenido etc
+    private val _logrosNuevos = MutableStateFlow<List<Int>>(emptyList())
+    val logrosNuevos: StateFlow<List<Int>> = _logrosNuevos.asStateFlow()
+
+    private val _guardado = MutableStateFlow<Boolean>(false)
+    val guardado : StateFlow<Boolean> = _guardado.asStateFlow()
+
+
 
 
 
 }
+

@@ -11,7 +11,7 @@
     <string name="tamanio">Tamaño</string>
     <string name="puntuacion">Puntuación</string>
     <string name="descripcion_estrella">Estrella de Reseña</string>
-    <string name="sin_puntuar">Sin puntuar</string>
+    <string name="sin_puntuar">Sin valorar</string>
     <string name="mejorable">Mejorable</string>
     <string name="correcta">Correcta</string>
     <string name="muy_buena">¡Muy buena!</string>
@@ -49,8 +49,7 @@
     <string name="tamanio_racion">Ración</string>
     <string name="si">Sí</string>
     <string name="no">No</string>
-    <string name="dialogo_logro_titulo">¡Crítico Gastronómico!</string>
-    <string name="dialogo_logro_texto">Has realizado una reseña de 3 bares distintos y has obtenido el título de Crítico Gastronómico. ¡Tu paladar es digno de una estrella Michelin!</string>
+    <string name="dialogo_logro_titulo">¡Logro conseguido!</string>
     <string name="dialogo_logro_boton">¡Viva Murcia!</string>
     <string name="resumen_sin_etiquetas">Ninguna</string>
     <string name="toast_resenia_publicada">¡Reseña Publicada!</string>
@@ -110,4 +109,6 @@
     <string name="logro_ruta_completada_nombre">Ruta completada</string>
     <string name="logro_ruta_completada_descripcion">Reseña los 8 bares de la ruta.</string>
     <string name="tarjeta_calidad_precio">Calidad-precio: %1$d/10</string>
+    <string name="error">Error</string>
+    <string name="logro_desconocido">Logro desconocido</string>
 </resources>

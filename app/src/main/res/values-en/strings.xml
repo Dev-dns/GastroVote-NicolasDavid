@@ -50,8 +50,7 @@
     <string name="tamanio_racion">Full Portion</string>
     <string name="si">Yes</string>
     <string name="no">No</string>
-    <string name="dialogo_logro_titulo">Gastronomic Critic!</string>
-    <string name="dialogo_logro_texto">You have reviewed 3 different bars and earned the Gastronomic Critic title. Your palate is worthy of a Michelin star!</string>
+    <string name="dialogo_logro_titulo">Achievement unlocked!</string>
     <string name="dialogo_logro_boton">Long live Murcia!</string>
     <string name="boton_ver_ruta">See the Route</string>
     <string name="titulo_ruta">The Route</string>
@@ -108,4 +107,6 @@
     <string name="logro_ruta_completada_nombre">Route Completed</string>
     <string name="logro_ruta_completada_descripcion">Review all 8 bars on the route.</string>
     <string name="tarjeta_calidad_precio">Value for money: %1$d/10</string>
+    <string name="error">Error</string>
+    <string name="logro_desconocido">Unknown achievement</string>
 </resources>

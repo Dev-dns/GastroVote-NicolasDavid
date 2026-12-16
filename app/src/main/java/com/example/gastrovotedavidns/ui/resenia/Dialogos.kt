@@ -1,11 +1,14 @@
 package com.example.gastrovotedavidns.ui.resenia
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import com.example.gastrovotedavidns.R
+import com.example.gastrovotedavidns.model.obtenerTextoLogros
 
 //Extraigo la lógica de ambos diálogos para poder controlarlos desde aquí, reciben lo que tienen que hacer por funciones
 @Composable
@@ -20,11 +23,19 @@ fun DialogoLimpiar(onConfirmar: () -> Unit, onCancelar: () -> Unit) {
 }
 
 @Composable
-fun DialogoLogro(onCerrar: () -> Unit) {
+fun DialogoLogro(logros : List<Int>, onCerrar: () -> Unit) {
     AlertDialog(
         onDismissRequest = onCerrar,
         title = { Text(stringResource(R.string.dialogo_logro_titulo)) },
-        text = { Text(stringResource(R.string.dialogo_logro_texto)) },
+        text = {
+            Column { // Es la unica manera de que dentro del dialogo, podamos obtener los recursos de los logros y aplicarlos
+                logros.forEach { logro ->
+                    val (titulo, descripcion) = obtenerTextoLogros(logro)
+                    Text(stringResource(titulo), fontWeight = FontWeight.Bold)
+                    Text(stringResource(descripcion))
+                }
+            }
+        },
         confirmButton = { Button(onClick = onCerrar) { Text(stringResource(R.string.dialogo_logro_boton)) } }
     )
 }

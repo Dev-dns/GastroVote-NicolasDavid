@@ -16,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -69,6 +70,16 @@ class ResenaActivity : ComponentActivity() {
 fun ReseniaPantalla(onPublicar: (String) -> Unit, onTerminar: () -> Unit,viewModel: ReseniaViewModel = viewModel()){
 
     val barConResenias by viewModel.barConResenias.collectAsState()
+    val logros by viewModel.logrosNuevos.collectAsState()
+    val guardado by viewModel.guardado.collectAsState()
+
+    //Si no hay logros por guardar
+    LaunchedEffect(guardado) {
+        if (guardado && logros.isEmpty()) {
+            onTerminar()
+        }
+    }
+
 
     val textoVegetariana = stringResource(R.string.vegetariana)
     val textoSinGluten = stringResource((R.string.sin_gluten))
@@ -161,7 +172,6 @@ fun ReseniaPantalla(onPublicar: (String) -> Unit, onTerminar: () -> Unit,viewMod
                         comentario = comentarioResenia
                     )
                     Toast.makeText(context, R.string.toast_resenia_publicada, Toast.LENGTH_SHORT).show()
-                    onTerminar()
                 }
             }
 
@@ -247,6 +257,10 @@ fun ReseniaPantalla(onPublicar: (String) -> Unit, onTerminar: () -> Unit,viewMod
                     )
                 }
 
+                //Mostramos el Logro hay logros por guardar
+                if (guardado && logros.isNotEmpty()) {
+                    DialogoLogro(logros, onCerrar = onTerminar)
+                }
 
 
             }
