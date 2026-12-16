@@ -37,7 +37,7 @@ import kotlin.math.roundToInt
 @Composable
 fun TuReseniaTamanio(tamanioSelected: TamanioTapa, onTamanioChange : (TamanioTapa) ->Unit) {
     Column(modifier = Modifier.padding(12.dp)) {
-        TituloSeccion(stringResource(R.string.titulo_tu_resenia))
+        TituloSeccion(stringResource(R.string.titulo_tus_resenias))
         FlowRow {
             Text(
                 stringResource(R.string.tamanio), modifier = Modifier
