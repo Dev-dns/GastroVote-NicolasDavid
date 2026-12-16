@@ -40,6 +40,7 @@ class ReseniaViewModel(application: Application, savedStateHandle: SavedStateHan
             meGusta = meGusta,
             comentario = comentario
         )
+
             viewModelScope.launch {
                 val logros = repositorio.insertarResenia(resenia)
 

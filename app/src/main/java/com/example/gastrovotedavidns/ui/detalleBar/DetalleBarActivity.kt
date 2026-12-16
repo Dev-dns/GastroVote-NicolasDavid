@@ -38,6 +38,7 @@ import com.example.gastrovotedavidns.ui.components.EstadoConexion
 import com.example.gastrovotedavidns.ui.components.FichaBar
 import com.example.gastrovotedavidns.ui.components.TarjetaResenia
 import com.example.gastrovotedavidns.ui.components.TituloSeccion
+import com.example.gastrovotedavidns.ui.resenia.DialogoLogro
 import com.example.gastrovotedavidns.ui.resenia.ResenaActivity
 import com.example.gastrovotedavidns.ui.resenia.Resumen
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
@@ -78,6 +79,8 @@ fun DetalleBar(conexion: TipoConectividad,viewModel: DetalleBarViewModel = viewM
 
     val barConResenias by viewModel.barConResenias.collectAsState()
     val media by viewModel.media.collectAsState()
+
+    val logros by viewModel.logrosNuevos.collectAsState()
 
     val context: Context = LocalContext.current
     val scrollState = rememberScrollState()
@@ -155,6 +158,11 @@ fun DetalleBar(conexion: TipoConectividad,viewModel: DetalleBarViewModel = viewM
                     },
                     modifier = Modifier.fillMaxWidth().padding(16.dp)
                 )
+
+                //Si cerramos, quitarmos todos los logros
+                if (logros.isNotEmpty()) {
+                    DialogoLogro(logros, onCerrar = {viewModel.vaciarLogros()})
+                }
             }
 
         }

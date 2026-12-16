@@ -1,7 +1,6 @@
 package com.example.gastrovotedavidns.data.repository
 
 import android.content.Context
-import androidx.compose.runtime.remember
 import com.example.gastrovotedavidns.LOGRO_CORAZON_TAPERO
 import com.example.gastrovotedavidns.LOGRO_CRITICO_GASTRONOMICO
 import com.example.gastrovotedavidns.LOGRO_PRIMER_BOCADO
@@ -12,12 +11,10 @@ import com.example.gastrovotedavidns.data.database.entidades.Bar
 import com.example.gastrovotedavidns.data.database.entidades.BarConResenas
 import com.example.gastrovotedavidns.data.database.entidades.Logro
 import com.example.gastrovotedavidns.data.database.entidades.Resenia
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
-import kotlin.collections.mutableListOf
 
 class GastroVoteRepository(context : Context){
 

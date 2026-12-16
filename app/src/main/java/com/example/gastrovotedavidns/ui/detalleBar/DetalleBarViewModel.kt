@@ -6,8 +6,10 @@ import androidx.lifecycle.viewModelScope
 import com.example.gastrovotedavidns.EXTRA_ID_BAR
 import com.example.gastrovotedavidns.data.database.entidades.BarConResenas
 import com.example.gastrovotedavidns.data.repository.GastroVoteRepository
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -19,6 +21,10 @@ class DetalleBarViewModel(application: Application, savedStateHandle: SavedState
     private val barId: Int = savedStateHandle[EXTRA_ID_BAR] ?: -1
 
 
+    private val _logrosNuevos = MutableStateFlow<List<Int>>(emptyList())
+    val logrosNuevos: StateFlow<List<Int>> = _logrosNuevos.asStateFlow()
+
+
     val barConResenias: StateFlow<BarConResenas?> = repositorio.obtenerBarConResenia(barId)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),null)
 
@@ -28,8 +34,12 @@ class DetalleBarViewModel(application: Application, savedStateHandle: SavedState
     fun cambiarFavorito() {
         val bar = barConResenias.value?.bar ?: return
         viewModelScope.launch {
-            repositorio.actualizarFavorito(bar.copy(favorito = !bar.favorito))
+           _logrosNuevos.value = repositorio.actualizarFavorito(bar.copy(favorito = !bar.favorito))
         }
+    }
+
+    fun vaciarLogros(){
+        _logrosNuevos.value = emptyList()
     }
 
 
