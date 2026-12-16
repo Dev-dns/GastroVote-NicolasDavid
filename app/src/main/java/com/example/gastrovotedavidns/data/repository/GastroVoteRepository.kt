@@ -30,6 +30,11 @@ class GastroVoteRepository(context : Context){
 
     val favoritos : Flow<List<Bar>> = dao.obtenerFavoritos()
 
+
+    suspend fun totalBaresReseniados(): Int = dao.totalBaresReseniadosDistintos()
+
+    suspend fun totalBaresRuta(): Int = dao.contarBaresCarga()
+
     val baresConResenias : Flow<List<BarConResenas>> = dao.obtenerBaresConResenias()
 
     fun obtenerReseniasBar(barId: Int): Flow<List<Resenia>> = dao.obtenerReseniasBar(barId)

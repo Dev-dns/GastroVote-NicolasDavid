@@ -13,7 +13,6 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.example.gastrovotedavidns.EXTRA_ID_BAR
-import com.example.gastrovotedavidns.EXTRA_RESUMEN
 import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.ui.detalleBar.DetalleBarActivity
 
@@ -43,20 +42,19 @@ fun tienePermisoNotificaciones(context: Context): Boolean =
 
 //Funcion para lanzar la notificacion
 @SuppressLint("MissingPermission") // Para que no me salga el error del notification manager de no haber comprobación de permisos, pero eso lo hago en tienePermisoNotificaciones
-fun notificarResenia(context: Context, reseniados: Int, total: Int, estabaReseniado : Boolean, posicion : Int, resumen : String) {
+fun notificarResenia(context: Context, barId: Int, reseniados: Int, total: Int, rutaCompletada: Boolean) {
     if(!tienePermisoNotificaciones(context)){
         return
     }else{
 
             //Ampliacion opcional - Notificación que, al pulsarla, abre la ficha del bar reseñado (PendingIntent).
             val intentFicha = Intent(context, DetalleBarActivity::class.java).apply {
-                putExtra(EXTRA_ID_BAR, posicion)
-                putExtra(EXTRA_RESUMEN, resumen)
+                putExtra(EXTRA_ID_BAR, barId)
             }
 
             val pendingIntent = PendingIntent.getActivity(
                 context,
-                posicion,
+                barId,
                 intentFicha,
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
             )
@@ -71,7 +69,7 @@ fun notificarResenia(context: Context, reseniados: Int, total: Int, estabaReseni
                 .build()
             NotificationManagerCompat.from(context).notify(ID_NOTIFICACION_RESENIA_NORMAL, notificacion)
 
-        if (reseniados == total && !estabaReseniado) { // Si la reseña que estamos publicando es la ultima de la ruta, eviamos una notificacion indicandolo
+        if (rutaCompletada ) { // Si la reseña que estamos publicando es la ultima de la ruta, eviamos una notificacion indicandolo
             val completada = NotificationCompat.Builder(context, ID_CANAL)
                 .setSmallIcon(R.drawable.notificaciones)
                 .setContentTitle(context.getString(R.string.notificacion_ruta_titulo))

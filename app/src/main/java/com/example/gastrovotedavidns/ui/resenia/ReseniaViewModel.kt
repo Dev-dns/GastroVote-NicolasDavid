@@ -5,10 +5,12 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.example.gastrovotedavidns.EXTRA_ID_BAR
+import com.example.gastrovotedavidns.LOGRO_RUTA_COMPLETADA
+import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.data.database.entidades.BarConResenas
-import com.example.gastrovotedavidns.data.database.entidades.Logro
 import com.example.gastrovotedavidns.data.database.entidades.Resenia
 import com.example.gastrovotedavidns.data.repository.GastroVoteRepository
+import com.example.gastrovotedavidns.notificaciones.notificarResenia
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -25,7 +27,6 @@ class ReseniaViewModel(application: Application, savedStateHandle: SavedStateHan
     val barConResenias: StateFlow<BarConResenas?> = repositorio.obtenerBarConResenia(barId)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),null)
 
-    val totalBares : StateFlow<Int?> = repositorio.totalBares.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),null)
 
     fun publicar(fecha : Long, tamanio : String, precioFinal : Double, puntuacion : Int, calidadPrecio: Int, etiquetas : String, meGusta : Boolean, comentario : String){
         val resenia = Resenia(
@@ -39,17 +40,31 @@ class ReseniaViewModel(application: Application, savedStateHandle: SavedStateHan
             meGusta = meGusta,
             comentario = comentario
         )
-        viewModelScope.launch {
-            _guardado.value = true
-            _logrosNuevos.value = repositorio.insertarResenia(resenia)
-        }
+            viewModelScope.launch {
+                val logros = repositorio.insertarResenia(resenia)
+
+                //Añadimos esta parte para cuando se lance la rutina de insertar la resenia, se lance la notificacion, en el caso de tener logros que mostrar, se muestran junto a la notificacion
+                if (PreferenciasApp(getApplication()).notificacionesActivas()) {
+                    notificarResenia(
+                        context = getApplication(),
+                        barId = barId,
+                        reseniados = repositorio.totalBaresReseniados(),
+                        total = repositorio.totalBaresRuta(),
+                        rutaCompletada = LOGRO_RUTA_COMPLETADA in logros
+                    )
+                }
+
+                _logrosNuevos.value = logros
+                _guardado.value = true
+            }
+
     }
 
     //Necesitamos mapear cosas como los logros para saber cuando hay que tirar los dialgoos cuando los hayamos obtenido etc
     private val _logrosNuevos = MutableStateFlow<List<Int>>(emptyList())
     val logrosNuevos: StateFlow<List<Int>> = _logrosNuevos.asStateFlow()
 
-    private val _guardado = MutableStateFlow<Boolean>(false)
+    private val _guardado = MutableStateFlow(false)
     val guardado : StateFlow<Boolean> = _guardado.asStateFlow()
 
 
