@@ -120,4 +120,7 @@
     <string name="descripcion_logro_pendiente">Logro pendiente</string>
     <string name="mis_resenias">Mis Reseñas</string>
     <string name="sin_resenias">Aún no has escrito ninguna reseña</string>
+    <string name="todos_los_bares">Todos los bares</string>
+    <string name="filtrar_por_bar">Filtrar por bar</string>
+    <string name="sin_resenias_bar">No tienes reseñas de este bar</string>
 </resources>

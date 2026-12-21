@@ -118,4 +118,7 @@
     <string name="descripcion_logro_pendiente">Achievement pending</string>
     <string name="mis_resenias">My Reviews</string>
     <string name="sin_resenias">You haven\'t written any reviews yet</string>
+    <string name="todos_los_bares">All bars</string>
+    <string name="filtrar_por_bar">Filter by bar</string>
+    <string name="sin_resenias_bar">You have no reviews for this bar</string>
 </resources>
