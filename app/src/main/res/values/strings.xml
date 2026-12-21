@@ -118,4 +118,6 @@
     <string name="logro_conseguido_el">Conseguido el %1$s</string>
     <string name="descripcion_logro_conseguido">Logro conseguido</string>
     <string name="descripcion_logro_pendiente">Logro pendiente</string>
+    <string name="mis_resenias">Mis Reseñas</string>
+    <string name="sin_resenias">Aún no has escrito ninguna reseña</string>
 </resources>

@@ -116,4 +116,6 @@
     <string name="logro_conseguido_el">Unlocked on %1$s</string>
     <string name="descripcion_logro_conseguido">Achievement unlocked</string>
     <string name="descripcion_logro_pendiente">Achievement pending</string>
+    <string name="mis_resenias">My Reviews</string>
+    <string name="sin_resenias">You haven\'t written any reviews yet</string>
 </resources>
