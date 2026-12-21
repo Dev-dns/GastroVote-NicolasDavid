@@ -111,4 +111,9 @@
     <string name="logro_desconocido">Unknown achievement</string>
     <string name="sin_favoritos">You have no favorite bars yet</string>
     <string name="titulo_favoritos">Favorites</string>
+    <string name="mis_logros">My Achievements</string>
+    <string name="logro_pendiente">Pending</string>
+    <string name="logro_conseguido_el">Unlocked on %1$s</string>
+    <string name="descripcion_logro_conseguido">Achievement unlocked</string>
+    <string name="descripcion_logro_pendiente">Achievement pending</string>
 </resources>

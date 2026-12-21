@@ -24,8 +24,6 @@ import androidx.compose.ui.unit.dp
 import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.data.database.entidades.Resenia
 import com.example.gastrovotedavidns.model.TamanioTapa
-import java.text.DateFormat
-import java.util.Date
 
 @Composable
 fun TarjetaResenia(
@@ -113,6 +111,3 @@ private fun nombreTamanio(tamanio: String): String {
     val tamanioTapa = TamanioTapa.entries.firstOrNull { it.name == tamanio }
     return if (tamanioTapa != null) stringResource(tamanioTapa.nombreRes) else tamanio
 }
-
-private fun formatearFecha(fecha: Long): String =
-    DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(fecha))

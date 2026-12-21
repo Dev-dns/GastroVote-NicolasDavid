@@ -44,6 +44,7 @@ import com.example.gastrovotedavidns.ui.components.EstadoConexion
 import com.example.gastrovotedavidns.ui.components.TituloSeccion
 import com.example.gastrovotedavidns.ui.components.compartirGastroVote
 import com.example.gastrovotedavidns.ui.favoritos.FavoritosActivity
+import com.example.gastrovotedavidns.ui.logros.LogrosActivity
 import com.example.gastrovotedavidns.ui.resenia.BarraProgreso
 import com.example.gastrovotedavidns.ui.resenia.Cabecera
 import com.example.gastrovotedavidns.ui.resenia.DialogoAcercaDe
@@ -98,6 +99,14 @@ class MainActivity : ComponentActivity() {
                                             menuAbierto = false
                                             startActivity(Intent(this@MainActivity,
                                                 FavoritosActivity::class.java))
+                                        }
+                                    )
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.mis_logros)) },
+                                        onClick = {
+                                            menuAbierto = false
+                                            startActivity(Intent(this@MainActivity,
+                                                LogrosActivity::class.java))
                                         }
                                     )
                                     DropdownMenuItem(

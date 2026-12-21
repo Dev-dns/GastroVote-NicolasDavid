@@ -113,4 +113,9 @@
     <string name="logro_desconocido">Logro desconocido</string>
     <string name="sin_favoritos">Aún no tienes bares favoritos</string>
     <string name="titulo_favoritos">Favoritos</string>
+    <string name="mis_logros">Mis Logros</string>
+    <string name="logro_pendiente">Pendiente</string>
+    <string name="logro_conseguido_el">Conseguido el %1$s</string>
+    <string name="descripcion_logro_conseguido">Logro conseguido</string>
+    <string name="descripcion_logro_pendiente">Logro pendiente</string>
 </resources>
