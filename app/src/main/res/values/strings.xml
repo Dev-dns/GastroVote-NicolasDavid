@@ -111,4 +111,6 @@
     <string name="tarjeta_calidad_precio">Calidad-precio: %1$d/10</string>
     <string name="error">Error</string>
     <string name="logro_desconocido">Logro desconocido</string>
+    <string name="sin_favoritos">Aún no tienes bares favoritos</string>
+    <string name="titulo_favoritos">Favoritos</string>
 </resources>

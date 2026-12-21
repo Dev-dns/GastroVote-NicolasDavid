@@ -66,6 +66,10 @@
             android:name=".ui.bienvenida.BienvenidaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.favoritos.FavoritosActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

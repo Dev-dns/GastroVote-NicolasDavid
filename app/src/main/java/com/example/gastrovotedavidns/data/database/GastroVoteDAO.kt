@@ -18,8 +18,9 @@ interface GastroVoteDAO{ // Como las tablas son pocas, prefiero aplicar todas la
     @Query("SELECT * from bar")
     fun obtenerBares(): Flow<List<Bar>>
 
+    @Transaction
     @Query("select * from bar where favorito = 1")
-    fun obtenerFavoritos() : Flow<List<Bar>>
+    fun obtenerFavoritos() : Flow<List<BarConResenas>>
 
     @Transaction
     @Query("select * from bar where id = :barId")

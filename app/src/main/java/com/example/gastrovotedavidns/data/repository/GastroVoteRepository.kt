@@ -25,7 +25,7 @@ class GastroVoteRepository(context : Context){
 
     //Metodos del DAO expuestos para su uso
 
-    val favoritos : Flow<List<Bar>> = dao.obtenerFavoritos()
+    val favoritos : Flow<List<BarConResenas>> = dao.obtenerFavoritos()
 
 
     suspend fun totalBaresReseniados(): Int = dao.totalBaresReseniadosDistintos()

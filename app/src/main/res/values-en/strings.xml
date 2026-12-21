@@ -109,4 +109,6 @@
     <string name="tarjeta_calidad_precio">Value for money: %1$d/10</string>
     <string name="error">Error</string>
     <string name="logro_desconocido">Unknown achievement</string>
+    <string name="sin_favoritos">You have no favorite bars yet</string>
+    <string name="titulo_favoritos">Favorites</string>
 </resources>
