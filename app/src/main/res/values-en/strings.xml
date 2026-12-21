@@ -121,4 +121,9 @@
     <string name="todos_los_bares">All bars</string>
     <string name="filtrar_por_bar">Filter by bar</string>
     <string name="sin_resenias_bar">You have no reviews for this bar</string>
+    <string name="menu_editar">Edit</string>
+    <string name="menu_borrar">Delete</string>
+    <string name="dialogo_borrar_resenia_titulo">Delete this review?</string>
+    <string name="dialogo_borrar_resenia_texto">The review will be deleted and cannot be recovered.</string>
+    <string name="toast_resenia_borrada">Review deleted</string>
 </resources>

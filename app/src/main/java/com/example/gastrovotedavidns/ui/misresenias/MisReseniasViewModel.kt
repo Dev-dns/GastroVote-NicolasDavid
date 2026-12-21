@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 class MisReseniasViewModel(application: Application): AndroidViewModel(application){
 
@@ -36,6 +37,12 @@ class MisReseniasViewModel(application: Application): AndroidViewModel(applicati
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
 
+
+    fun borrarResenia(resenia: Resenia){
+        viewModelScope.launch {
+            repositorio.borrarResenia(resenia)
+        }
+    }
 
 
 

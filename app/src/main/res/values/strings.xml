@@ -123,4 +123,9 @@
     <string name="todos_los_bares">Todos los bares</string>
     <string name="filtrar_por_bar">Filtrar por bar</string>
     <string name="sin_resenias_bar">No tienes reseñas de este bar</string>
+    <string name="menu_editar">Editar</string>
+    <string name="menu_borrar">Borrar</string>
+    <string name="dialogo_borrar_resenia_titulo">¿Borrar esta reseña?</string>
+    <string name="dialogo_borrar_resenia_texto">La reseña se eliminará y no se podrá recuperar.</string>
+    <string name="toast_resenia_borrada">Reseña borrada</string>
 </resources>
