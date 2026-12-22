@@ -60,6 +60,25 @@ class ReseniaViewModel(application: Application, savedStateHandle: SavedStateHan
             comentario = comentario
         )
 
+        //Si la reseniaEditar no es null, cogemos los valores y modificamos la resenia
+        val original = _reseniaEditar.value
+        if (original != null) {
+            val modificada = original.copy(
+                tamanio = tamanio,
+                precioFinal = precioFinal,
+                puntuacion = puntuacion,
+                calidadPrecio = calidadPrecio,
+                etiquetas = etiquetas,
+                meGusta = meGusta,
+                comentario = comentario
+            )
+            viewModelScope.launch {
+                repositorio.modificarResenia(modificada)
+                _guardado.value = true
+            }
+            return
+        }
+
         viewModelScope.launch {
             val logros = repositorio.insertarResenia(resenia)
 
