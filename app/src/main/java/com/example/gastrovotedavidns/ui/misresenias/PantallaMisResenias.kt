@@ -1,5 +1,6 @@
 package com.example.gastrovotedavidns.ui.misresenias
 
+import android.content.Intent
 import android.widget.Toast
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -33,10 +34,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.gastrovotedavidns.EXTRA_ID_BAR
+import com.example.gastrovotedavidns.EXTRA_ID_RESENIA
 import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.data.database.entidades.Bar
 import com.example.gastrovotedavidns.data.database.entidades.Resenia
 import com.example.gastrovotedavidns.ui.components.TarjetaResenia
+import com.example.gastrovotedavidns.ui.resenia.ResenaActivity
+import com.example.gastrovotedavidns.ui.ruta.RutaActivity
 
 @Composable
 fun PantallaMisResenias(modifier : Modifier, viewModel: MisReseniasViewModel = viewModel()){
@@ -92,7 +97,13 @@ fun PantallaMisResenias(modifier : Modifier, viewModel: MisReseniasViewModel = v
                         ) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.menu_editar)) },
-                                onClick = { menuAbierto = false }
+                                onClick = {
+                                    menuAbierto = false
+                                    val intent = Intent(context, ResenaActivity::class.java)
+                                    intent.putExtra(EXTRA_ID_BAR, resenia.barId)
+                                    intent.putExtra(EXTRA_ID_RESENIA, resenia.id)
+                                    context.startActivity(intent)
+                                }
                             )
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.menu_borrar)) },

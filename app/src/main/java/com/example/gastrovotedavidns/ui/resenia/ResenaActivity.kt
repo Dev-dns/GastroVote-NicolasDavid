@@ -73,6 +73,12 @@ fun ReseniaPantalla(onPublicar: (String) -> Unit, onTerminar: () -> Unit,viewMod
     val logros by viewModel.logrosNuevos.collectAsState()
     val guardado by viewModel.guardado.collectAsState()
 
+
+    val reseniaEditar by viewModel.reseniaEditar.collectAsState()
+    var cargada by rememberSaveable { mutableStateOf(false) }
+
+
+
     //Si no hay logros por guardar
     LaunchedEffect(guardado) {
         if (guardado && logros.isEmpty()) {
@@ -91,8 +97,6 @@ fun ReseniaPantalla(onPublicar: (String) -> Unit, onTerminar: () -> Unit,viewMod
     var tamanioSelected by rememberSaveable { mutableStateOf(TamanioTapa.TAPA) }
     var estrellaTuResenia by rememberSaveable { mutableIntStateOf(0) }
     val maxCaracteres = 200
-    val sinPuntuar = stringResource(R.string.sin_puntuar)
-    var textoEstrellas by rememberSaveable { mutableStateOf(sinPuntuar) }
 
 
     var calidadPrecio by rememberSaveable { mutableFloatStateOf(5f) }
@@ -110,6 +114,28 @@ fun ReseniaPantalla(onPublicar: (String) -> Unit, onTerminar: () -> Unit,viewMod
     var mostrarDialogoLimpiar by rememberSaveable { mutableStateOf(false) }
 
     var mostrarDialogoDescarte by rememberSaveable { mutableStateOf(false) }
+
+    //Para cargar los datos de la resenia, cuando venimos de editar
+    LaunchedEffect(reseniaEditar, barConResenias) {
+        val resenia = reseniaEditar
+        val bar = barConResenias?.bar
+        if (!cargada && resenia != null && bar != null) {
+            val tamanio = TamanioTapa.valueOf(resenia.tamanio)
+            val etiquetas = resenia.etiquetas.split(", ")
+
+            tamanioSelected = tamanio
+            estrellaTuResenia = resenia.puntuacion
+            calidadPrecio = resenia.calidadPrecio.toFloat()
+            vegetariana = textoVegetariana in etiquetas
+            sinGluten = textoSinGluten in etiquetas
+            picante = textoPicante in etiquetas
+            meGusta = resenia.meGusta
+            comentarioResenia = resenia.comentario
+            descuentoEstudiante = resenia.precioFinal < bar.precioTapa * tamanio.multiplicador
+            cargada = true
+        }
+    }
+
 
 
     Scaffold(
@@ -137,7 +163,6 @@ fun ReseniaPantalla(onPublicar: (String) -> Unit, onTerminar: () -> Unit,viewMod
             val limpiarFormulario: () -> Unit = {
                 tamanioSelected = TamanioTapa.TAPA
                 estrellaTuResenia = 0
-                textoEstrellas = sinPuntuar
                 calidadPrecio = 5f
                 vegetariana = false
                 sinGluten = false
@@ -201,8 +226,7 @@ fun ReseniaPantalla(onPublicar: (String) -> Unit, onTerminar: () -> Unit,viewMod
 
 
                 //Sección de puntuacion
-                TuReseniaPuntuacion(estrellaTuResenia, textoEstrellas, onPuntuacionChange = {estrellas , texto -> estrellaTuResenia = estrellas
-                    textoEstrellas = texto})
+                TuReseniaPuntuacion(estrellaTuResenia, onPuntuacionChange = { estrellaTuResenia = it })
 
 
                 //Sección Calidad-Precio

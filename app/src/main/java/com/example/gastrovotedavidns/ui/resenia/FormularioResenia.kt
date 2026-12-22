@@ -73,8 +73,7 @@ fun TuReseniaTamanio(tamanioSelected: TamanioTapa, onTamanioChange : (TamanioTap
 @Composable
 fun TuReseniaPuntuacion(
     estrellaTuResenia: Int,
-    textoEstrellas: String,
-    onPuntuacionChange: (Int, String) -> Unit
+    onPuntuacionChange: (Int) -> Unit
 ) {
     // Un texto por cada número de estrellas (posición 0 a 5)
     val textos = listOf(
@@ -96,12 +95,12 @@ fun TuReseniaPuntuacion(
                     ),
                     contentDescription = stringResource(R.string.descripcion_estrella),
                     modifier = Modifier.clickable {
-                        onPuntuacionChange(index + 1, textos[index + 1])
+                        onPuntuacionChange(index + 1)
                     },
                     tint = MaterialTheme.colorScheme.secondary
                 )
             }
-            Text(textoEstrellas, modifier = Modifier.padding(start = 10.dp))
+            Text(textos[estrellaTuResenia], modifier = Modifier.padding(start = 10.dp))
         }
     }
 }

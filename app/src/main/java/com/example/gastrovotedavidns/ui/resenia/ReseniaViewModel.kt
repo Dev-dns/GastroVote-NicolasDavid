@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.example.gastrovotedavidns.EXTRA_ID_BAR
+import com.example.gastrovotedavidns.EXTRA_ID_RESENIA
 import com.example.gastrovotedavidns.LOGRO_RUTA_COMPLETADA
 import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.data.database.entidades.BarConResenas
@@ -24,8 +25,26 @@ class ReseniaViewModel(application: Application, savedStateHandle: SavedStateHan
     //Obtenemos el id del bar
     private val barId: Int = savedStateHandle[EXTRA_ID_BAR] ?: -1
 
+    private val reseniaId: Int = savedStateHandle[EXTRA_ID_RESENIA] ?: -1
+
+    private val _reseniaEditar = MutableStateFlow<Resenia?>(null)
+    val reseniaEditar : StateFlow<Resenia?> = _reseniaEditar.asStateFlow()
+
+    init {
+        if(reseniaId != -1){
+            viewModelScope.launch {
+                _reseniaEditar.value = repositorio.obtenerReseniaId(reseniaId)
+            }
+        }
+    }
+
+
+
     val barConResenias: StateFlow<BarConResenas?> = repositorio.obtenerBarConResenia(barId)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),null)
+
+
+
 
 
     fun publicar(fecha : Long, tamanio : String, precioFinal : Double, puntuacion : Int, calidadPrecio: Int, etiquetas : String, meGusta : Boolean, comentario : String){
@@ -41,23 +60,23 @@ class ReseniaViewModel(application: Application, savedStateHandle: SavedStateHan
             comentario = comentario
         )
 
-            viewModelScope.launch {
-                val logros = repositorio.insertarResenia(resenia)
+        viewModelScope.launch {
+            val logros = repositorio.insertarResenia(resenia)
 
-                //Añadimos esta parte para cuando se lance la rutina de insertar la resenia, se lance la notificacion, en el caso de tener logros que mostrar, se muestran junto a la notificacion
-                if (PreferenciasApp(getApplication()).notificacionesActivas()) {
-                    notificarResenia(
-                        context = getApplication(),
-                        barId = barId,
-                        reseniados = repositorio.totalBaresReseniados(),
-                        total = repositorio.totalBaresRuta(),
-                        rutaCompletada = LOGRO_RUTA_COMPLETADA in logros
-                    )
-                }
-
-                _logrosNuevos.value = logros
-                _guardado.value = true
+            //Añadimos esta parte para cuando se lance la rutina de insertar la resenia, se lance la notificacion, en el caso de tener logros que mostrar, se muestran junto a la notificacion
+            if (PreferenciasApp(getApplication()).notificacionesActivas()) {
+                notificarResenia(
+                    context = getApplication(),
+                    barId = barId,
+                    reseniados = repositorio.totalBaresReseniados(),
+                    total = repositorio.totalBaresRuta(),
+                    rutaCompletada = LOGRO_RUTA_COMPLETADA in logros
+                )
             }
+
+            _logrosNuevos.value = logros
+            _guardado.value = true
+        }
 
     }
 
