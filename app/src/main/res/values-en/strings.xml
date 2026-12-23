@@ -93,6 +93,8 @@
         <item quantity="one">You have %1$d bar left on the route. Keep going!</item>
         <item quantity="other">You have %1$d bars left on the route. Keep going!</item>
     </plurals>
+    <string name="probar_recordatorio">Test reminder</string>
+    <string name="toast_recordatorio_lanzado">Reminder sent</string>
     <string name="toast_sin_permiso_notificaciones">Notification permission could not be granted</string>
     <string name="conexion_wifi">Connected via WIFI</string>
     <string name="conexion_datos">Connected via Mobile Data</string>

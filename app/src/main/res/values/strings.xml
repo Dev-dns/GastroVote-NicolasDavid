@@ -95,6 +95,8 @@
         <item quantity="one">Te queda %1$d bar de la ruta. ¡Ánimo!</item>
         <item quantity="other">Te quedan %1$d bares de la ruta. ¡Ánimo!</item>
     </plurals>
+    <string name="probar_recordatorio">Probar recordatorio</string>
+    <string name="toast_recordatorio_lanzado">Recordatorio lanzado</string>
     <string name="toast_sin_permiso_notificaciones">No se ha podido otorgar el permiso de notificaciones</string>
     <string name="conexion_wifi">Conectado por WIFI</string>
     <string name="conexion_datos">Conectado por Datos Móviles</string>

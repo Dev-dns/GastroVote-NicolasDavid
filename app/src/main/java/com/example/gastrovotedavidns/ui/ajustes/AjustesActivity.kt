@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
@@ -33,6 +34,7 @@ import com.example.gastrovotedavidns.data.PreferenciasApp
 import com.example.gastrovotedavidns.notificaciones.tienePermisoNotificaciones
 import com.example.gastrovotedavidns.ui.components.CabeceraSuperior
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
+import com.example.gastrovotedavidns.worker.probarRecordatorio
 
 class AjustesActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -108,6 +110,17 @@ fun PantallaAjustes(modifier : Modifier){
                    }
                 }
             )
+        }
+
+        Button(
+            onClick = {
+                probarRecordatorio(context)
+                Toast.makeText(context, R.string.toast_recordatorio_lanzado, Toast.LENGTH_SHORT).show()
+            },
+            enabled = notificaciones,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(stringResource(R.string.probar_recordatorio))
         }
     }
 

@@ -51,6 +51,7 @@ import com.example.gastrovotedavidns.ui.resenia.Cabecera
 import com.example.gastrovotedavidns.ui.resenia.DialogoAcercaDe
 import com.example.gastrovotedavidns.ui.ruta.RutaActivity
 import com.example.gastrovotedavidns.ui.theme.GastroVoteDavidNSTheme
+import com.example.gastrovotedavidns.worker.programarRecordatorio
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -65,6 +66,8 @@ class MainActivity : ComponentActivity() {
 
         //Creamos el canal de notificaciones nada mas empezar la aplicación
         crearCanalNotificaciones(this)
+         //Lanzamos el worker
+        programarRecordatorio(this)
 
         setContent {
             GastroVoteDavidNSTheme {
