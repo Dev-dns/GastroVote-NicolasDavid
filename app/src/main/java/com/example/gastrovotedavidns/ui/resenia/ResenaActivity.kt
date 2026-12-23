@@ -55,9 +55,6 @@ class ResenaActivity : ComponentActivity() {
         setContent {
             GastroVoteDavidNSTheme {
                     ReseniaPantalla(
-                        onPublicar = { resumen -> // Cuando se pulse el boton de publicar, se recolectara el resumen y se le pasaran los datos a la pantalla anterior para poder cerrar la actividad
-
-                        },
                         onTerminar = { finish() }
                     )
             }
@@ -67,7 +64,7 @@ class ResenaActivity : ComponentActivity() {
 
 
 @Composable
-fun ReseniaPantalla(onPublicar: (String) -> Unit, onTerminar: () -> Unit,viewModel: ReseniaViewModel = viewModel()){
+fun ReseniaPantalla(onTerminar: () -> Unit, viewModel: ReseniaViewModel = viewModel()){
 
     val barConResenias by viewModel.barConResenias.collectAsState()
     val logros by viewModel.logrosNuevos.collectAsState()

@@ -67,8 +67,8 @@ class GastroVoteRepository(context : Context){
 
     val misResenias :Flow<List<Resenia>> = dao.obtenerMisResenias()
 
-    suspend fun obtenerReseniaId(Reseniaid : Int) : Resenia? {
-        val resenia = dao.obtenerReseniaId(Reseniaid)
+    suspend fun obtenerReseniaId(reseniaId : Int) : Resenia? {
+        val resenia = dao.obtenerReseniaId(reseniaId)
         return resenia
     }
 

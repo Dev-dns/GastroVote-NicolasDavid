@@ -1,7 +1,4 @@
 <resources>
-    <string name="resumen_linea_etiquetas">Etiquetas: %1$s\n</string>
-    <string name="resumen_linea_comentario">Comentario: %1$s\n</string>
-    <string name="resumen_sin_comentario">Sin comentario</string>
     <string name="app_name">GastroVote DavidNS</string>
     <string name="gastrovote" translatable="false">GastroVote</string>
     <string name="ruta_de_la_tapa">Ruta de la tapa</string>
@@ -37,21 +34,11 @@
     <string name="toast_puntua_antes_de_publicar">Puntúa la tapa antes de publicar</string>
     <string name="toast_formulario_limpio">Formulario limpio</string>
     <string name="progreso_ruta">Ruta: %1$d de %2$d bares</string>
-    <string name="resumen_linea_descuento">Descuento estudiante: %1$.2f €\n</string>
-    <string name="resumen_linea_tapa_bar">%1$s - %2$s\n</string>
-    <string name="resumen_linea_tamanio">%1$s - %2$d/5 (%3$s)\n</string>
-    <string name="resumen_linea_calidad_gusta">Calidad-Precio: %1$.0f/10 - Me gusta: %2$s\n</string>
-    <string name="resumen_linea_precio">Precio: %1$.2f x %2$d = %3$.2f\n</string>
-    <string name="resumen_linea_sin_descuento">Descuento estudiante: No aplica\n</string>
-    <string name="resumen_linea_precio_final">Precio final: %.2f €</string>
     <string name="tamanio_media_racion">Media Ración</string>
     <string name="tamanio_tapa">Tapa</string>
     <string name="tamanio_racion">Ración</string>
-    <string name="si">Sí</string>
-    <string name="no">No</string>
     <string name="dialogo_logro_titulo">¡Logro conseguido!</string>
     <string name="dialogo_logro_boton">¡Viva Murcia!</string>
-    <string name="resumen_sin_etiquetas">Ninguna</string>
     <string name="toast_resenia_publicada">¡Reseña Publicada!</string>
     <string name="formato_precio" translatable="false">%1$.2f €</string>
     <string name="boton_ver_ruta">Ver la Ruta</string>
@@ -101,7 +88,6 @@
     <string name="conexion_wifi">Conectado por WIFI</string>
     <string name="conexion_datos">Conectado por Datos Móviles</string>
     <string name="conexion_sin_conexion">El dispositivo no se encuentra conectado</string>
-    <string name="aviso_sin_conexion_web">Al no haber conectividad, el botón de WEB no se encuentra disponible</string>
     <string name="boton_ahora_no">Ahora No</string>
     <string name="boton_continuar_bienvenida">Continuar</string>
     <string name="titulo_bienvenida">Bienvenida</string>

@@ -1,9 +1,5 @@
 <resources>
     <string name="toast_resenia_publicada">Review Published!</string>
-    <string name="resumen_linea_etiquetas">Tags: %1$s\n</string>
-    <string name="resumen_linea_comentario">Comment: %1$s\n</string>
-    <string name="resumen_sin_etiquetas">None</string>
-    <string name="resumen_sin_comentario">No comment</string>
     <string name="app_name">GastroVote DavidNS</string>
     <string name="ruta_de_la_tapa">Tapas Route</string>
     <string name="descripcion_banner">Review Activity Banner</string>
@@ -38,18 +34,9 @@
     <string name="toast_puntua_antes_de_publicar">Rate the tapa before publishing</string>
     <string name="toast_formulario_limpio">Form cleared</string>
     <string name="progreso_ruta">Route: %1$d of %2$d bars</string>
-    <string name="resumen_linea_descuento">Student discount: %1$.2f €\n</string>
-    <string name="resumen_linea_tapa_bar">%1$s - %2$s\n</string>
-    <string name="resumen_linea_tamanio">%1$s - %2$d/5 (%3$s)\n</string>
-    <string name="resumen_linea_calidad_gusta">Value for money: %1$.0f/10 - Like: %2$s\n</string>
-    <string name="resumen_linea_precio">Price: %1$.2f x %2$d = %3$.2f\n</string>
-    <string name="resumen_linea_sin_descuento">Student discount: N/A\n</string>
-    <string name="resumen_linea_precio_final">Final price: %.2f €</string>
     <string name="tamanio_media_racion">Half Portion</string>
     <string name="tamanio_tapa">Tapa</string>
     <string name="tamanio_racion">Full Portion</string>
-    <string name="si">Yes</string>
-    <string name="no">No</string>
     <string name="dialogo_logro_titulo">Achievement unlocked!</string>
     <string name="dialogo_logro_boton">Long live Murcia!</string>
     <string name="boton_ver_ruta">See the Route</string>
@@ -99,7 +86,6 @@
     <string name="conexion_wifi">Connected via WIFI</string>
     <string name="conexion_datos">Connected via Mobile Data</string>
     <string name="conexion_sin_conexion">The device is not connected</string>
-    <string name="aviso_sin_conexion_web">With no connection, the WEB button is not available</string>
     <string name="boton_ahora_no">Not Now</string>
     <string name="boton_continuar_bienvenida">Continue</string>
     <string name="titulo_bienvenida">Welcome</string>

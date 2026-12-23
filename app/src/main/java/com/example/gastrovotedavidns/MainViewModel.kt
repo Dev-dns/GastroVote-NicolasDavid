@@ -23,7 +23,7 @@ class MainViewModel(application: Application): AndroidViewModel(application){
     val numeroBaresDistintosReseniados: StateFlow<Int> = repositorio.baresDistintosReseniados
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),0)
 
-    val totalBares : StateFlow<Int> = repositorio.totalBares.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),-1)
+    val totalBares : StateFlow<Int> = repositorio.totalBares.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000),0)
 
 
 
