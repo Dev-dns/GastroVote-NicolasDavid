@@ -88,6 +88,11 @@
     <string name="notificacion_resenia_texto">You have reviewed %1$d of %2$d bars</string>
     <string name="notificacion_ruta_titulo">Route Completed!</string>
     <string name="notificacion_ruta_texto">You have completed all the reviews on the route. Congratulations!</string>
+    <string name="notificacion_recordatorio_titulo">Don\'t forget the route!</string>
+    <plurals name="notificacion_recordatorio_texto">
+        <item quantity="one">You have %1$d bar left on the route. Keep going!</item>
+        <item quantity="other">You have %1$d bars left on the route. Keep going!</item>
+    </plurals>
     <string name="toast_sin_permiso_notificaciones">Notification permission could not be granted</string>
     <string name="conexion_wifi">Connected via WIFI</string>
     <string name="conexion_datos">Connected via Mobile Data</string>

@@ -13,12 +13,15 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.example.gastrovotedavidns.EXTRA_ID_BAR
+import com.example.gastrovotedavidns.MainActivity
 import com.example.gastrovotedavidns.R
 import com.example.gastrovotedavidns.ui.detalleBar.DetalleBarActivity
 
 const val ID_CANAL = "canal_notificaciones_resenias"
 const val ID_NOTIFICACION_RESENIA_NORMAL = 1
 const val ID_NOTIFICACION_FINALIZAR_RUTA = 2
+
+const val ID_NOTIFICACION_RECORDATORIO = 3
 
 //Funcion para crear el canal, la utilizaremos nada mas lanzar la app, en el oncreate del mainactivity
 fun crearCanalNotificaciones(context: Context) {
@@ -78,10 +81,36 @@ fun notificarResenia(context: Context, barId: Int, reseniados: Int, total: Int, 
                 .build()
             NotificationManagerCompat.from(context).notify(ID_NOTIFICACION_FINALIZAR_RUTA, completada)   // otro id para que no sustituya a la primera
 
+        }
+
     }
-
-
 }
+
+@SuppressLint("MissingPermission")
+fun notificarRecordatorio(context: Context, restantes : Int){
+    if(!tienePermisoNotificaciones(context)){
+        return
+    }else{
+        val intentInicio = Intent(context, MainActivity::class.java)
+
+        val pendingIntent = PendingIntent.getActivity(
+            context,
+            ID_NOTIFICACION_RECORDATORIO,
+            intentInicio,
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+        )
+
+        val notificacion = NotificationCompat.Builder(context, ID_CANAL)
+            .setSmallIcon(R.drawable.notificaciones)
+            .setContentTitle(context.getString(R.string.notificacion_recordatorio_titulo))
+            .setContentText(
+                context.resources.getQuantityString(R.plurals.notificacion_recordatorio_texto, restantes, restantes)
+            )
+            .setAutoCancel(true)
+            .setContentIntent(pendingIntent)
+            .build()
+        NotificationManagerCompat.from(context).notify(ID_NOTIFICACION_RECORDATORIO, notificacion)
+    }
 }
 
 
