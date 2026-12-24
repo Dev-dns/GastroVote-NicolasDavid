@@ -4,7 +4,7 @@
 
 ## Descripción de la app
 
-GastroVote es una app Android para seguir las rutas de la tapa de la Región de Murcia. En la primera entrega era una sola pantalla donde elegías un bar, veías su tapa y escribías una reseña. En esta segunda entrega la app ya tiene varias pantallas: una ruta con todos los bares, la ficha de cada bar desde la que puedes llamar, abrir la web, ver cómo llegar o compartir, y una pantalla aparte para escribir la reseña. Además, ahora la app recuerda tu nombre, tu progreso y tus favoritos aunque la cierres, y te avisa con notificaciones.
+GastroVote es una app Android para seguir las rutas de la tapa de la Región de Murcia. En la primera entrega era una sola pantalla donde elegías un bar, veías su tapa y escribías una reseña. En esta segunda entrega la app ya tiene varias pantallas: una ruta con todos los bares, la ficha de cada bar desde la que puedes llamar, abrir la web, ver cómo llegar o compartir, y una pantalla aparte para escribir la reseña. Además, ahora la app recuerda tu nombre, tu progreso y tus favoritos aunque la cierres, y te avisa con notificaciones. En la tercera entrega todos los datos pasan a una base de datos Room, se pueden editar y borrar las reseñas, y hay pantallas nuevas para ver tus reseñas, tus favoritos y tus logros, además de un recordatorio diario.
 
 He personalizado la app a mi gusto añadiendo nuevos recursos como el icono de la app, el banner y los estilos, que siguen la paleta de colores de las imágenes.
 
@@ -83,6 +83,126 @@ Inicio ──▶ Ruta ──▶ Ficha del bar ──▶ Nueva reseña
 |:--------------------------------------:|:--------------------------------------------------------------:|:------------------------------------------:|:--------------------------------------------------------------:|
 | ![menu.png](docs/capturas_e2/menu.png) | ![notificaciones_3.png](docs/capturas_e2/notificaciones_3.png) | ![menu_2.png](docs/capturas_e2/menu_2.png) | ![notificaciones_2.png](docs/capturas_e2/notificaciones_2.png) |
 
+## Entrega 3 - UT4
+
+En esta entrega he cambiado la forma de guardar los datos: los bares, las reseñas y los logros ahora están en una base de datos **Room**, y las SharedPreferences solo se usan para los ajustes (nombre y notificaciones). También he pasado todas las pantallas a **ViewModel**, he añadido tres pantallas nuevas (Mis reseñas, Favoritos y Mis logros) y un recordatorio diario con **WorkManager**.
+
+### Navegación entre pantallas
+
+```
+Bienvenida (solo la primera vez)
+   │
+   ▼
+Inicio ──▶ Ruta ──▶ Ficha del bar ──▶ Nueva reseña (inserta en la BD)
+│                    ▲   │
+│                    │   └─▶ teléfono · navegador · mapas · compartir
+│      Notificación ─┘  (al tocarla abre la ficha del bar reseñado)
+│
+└─ menú ⋮ ─┬─▶ Mis reseñas ──▶ editar (Nueva reseña con su id) · borrar (diálogo)
+           ├─▶ Favoritos ──▶ Ficha del bar
+           ├─▶ Mis logros
+           ├─▶ Ajustes (con el botón «Probar recordatorio»)
+           └─▶ Acerca de · Compartir GastroVote
+```
+
+### Esquema de la base de datos
+
+La base de datos se llama `gastrovote.db` y tiene tres tablas:
+
+```
+┌────────────────────────────┐         ┌──────────────────────────────────┐
+│ Bar                        │         │ Resenia                          │
+├────────────────────────────┤         ├──────────────────────────────────┤
+│ id (PK)           Int      │ ◀──┐    │ id (PK, autogenerado)   Int      │
+│ nombre            String   │    └────│ barId (FK → Bar.id)     Int      │
+│ tapa              String   │  1 : N  │ fecha                   Long     │
+│ descripcionTapa   String   │         │ tamanio                 String   │
+│ precioTapa        Double   │         │ precioFinal             Double   │
+│ direccionBar      String   │         │ puntuacion              Int      │
+│ telefonoBar       String   │         │ calidadPrecio           Int      │
+│ webBar            String   │         │ etiquetas               String   │
+│ favorito          Boolean  │         │ meGusta                 Boolean  │
+└────────────────────────────┘         │ comentario              String   │
+                                       └──────────────────────────────────┘
+
+┌────────────────────────────┐
+│ Logro                      │
+├────────────────────────────┤
+│ id (PK)           Int      │
+│ nombre            String   │
+│ descripcion       String   │
+│ conseguido        Boolean  │
+│ fecha             Long?    │  (null mientras no se ha conseguido)
+└────────────────────────────┘
+```
+
+- **Relación uno a varios:** un bar puede tener muchas reseñas. En `Resenia` he declarado la clave ajena `barId` con `ForeignKey` (con `onDelete = CASCADE`) y un índice sobre `barId`. Para leer un bar junto con sus reseñas uso la clase `BarConResenas`, que no es una tabla: tiene el bar con `@Embedded` y la lista de reseñas con `@Relation(parentColumn = "id", entityColumn = "barId")`. Las consultas que la devuelven llevan `@Transaction`.
+- **Fechas** guardadas como `Long` con `System.currentTimeMillis()`, y **etiquetas** como un texto separado por comas.
+- **Tamaño** guardado como el nombre del enum (`TAPA`, `MEDIA`, `RACION`) para poder recuperarlo con `valueOf()` al editar.
+
+### Arquitectura
+
+```
+Pantalla (Composable) ──▶ ViewModel ──▶ Repositorio ──▶ DAO ──▶ Room (gastrovote.db)
+        ▲                     │
+        └── StateFlow ◀───────┘  (los Flow del DAO se convierten con stateIn)
+```
+
+- **`GastroVoteDatabase`:** Singleton dentro de un `companion object` (`getInstance()`), sin `allowMainThreadQueries()`.
+- **`GastroVoteDAO`:** funciones `suspend` para las operaciones puntuales (insertar, modificar, borrar, contar) y `Flow` para lo que se muestra en pantalla, así la interfaz se actualiza sola cuando cambian las tablas.
+- **`GastroVoteRepository`:** es la única clase que conoce el DAO. Además, después de insertar o borrar una reseña o de marcar un favorito, comprueba si se ha desbloqueado algún logro y devuelve la lista de logros nuevos.
+- **ViewModels:** uno por pantalla (`MainViewModel`, `RutaViewModel`, `DetalleBarViewModel`, `ReseniaViewModel`, `MisReseniasViewModel`, `FavoritosViewModel`, `LogrosViewModel`). Convierten los `Flow` en `StateFlow` con `stateIn()` y lanzan las escrituras con `viewModelScope.launch`. El id del bar o de la reseña lo leen del intent con `SavedStateHandle`.
+
+### Lo implementado
+
+- **Carga inicial:** la primera vez que se abre la app, si la tabla `Bar` está vacía, leo `assets/bares.json` con `org.json` y se insertan los 8 bares y los 4 logros. Se hace en segundo plano desde el `MainViewModel`.
+- **Ruta:** `LazyColumn` con una tarjeta por bar (nombre, tapa, precio, puntuación media, ✓ si está reseñado y ♥ si es favorito).
+- **Ficha del bar:** se carga con `BarConResenas`. Muestra los datos, la puntuación media con `AVG(puntuacion)` («Sin valorar» si no hay reseñas) y todas mis reseñas de ese bar. El ♥ se guarda en la base de datos.
+- **Nueva reseña:** al publicar se inserta en la base de datos. La misma pantalla sirve para **editar**: si recibe el id de una reseña, la carga y rellena el formulario, y al guardar la modifica con `@Update` en vez de crear otra.
+- **Mis reseñas (nueva):** `LazyColumn` con todas las reseñas de la más reciente a la más antigua. Arriba hay un `ExposedDropdownMenuBox` con «Todos los bares» y los 8 bares para filtrar. Al mantener pulsada una reseña sale un menú con **Editar** y **Borrar**; borrar pide confirmación con un diálogo.
+- **Favoritos (nueva):** solo los bares con ♥, reutilizando la tarjeta de la ruta.
+- **Mis logros (nueva):** `LazyVerticalGrid` de 2 columnas. Los conseguidos salen con su fecha y estrella rellena; los pendientes, en gris.
+- **Inicio:** el progreso de la ruta sale de `COUNT(DISTINCT barId)` y el menú tiene las entradas nuevas.
+- **Logros:** al publicar o borrar una reseña y al marcar un favorito se comprueba con consultas de recuento si se ha conseguido alguno. Si es así se marca como conseguido, se guarda la fecha y se anuncia con un diálogo.
+
+| Logro                | Condición                    |
+|:---------------------|:-----------------------------|
+| Primer bocado        | 1 reseña publicada           |
+| Crítico gastronómico | Reseñas en 3 bares distintos |
+| Corazón tapero       | 3 bares favoritos            |
+| Ruta completada      | Reseñas en los 8 bares       |
+
+- **Recordatorio con WorkManager:** `RecordatorioWorker` es un `CoroutineWorker`. Su `doWork()` mira si las notificaciones están activadas, pregunta al repositorio cuántos bares quedan y, si queda alguno, manda la notificación «Te quedan N bares de la ruta. ¡Ánimo!». Se programa al abrir la app con `enqueueUniquePeriodicWork()` y la política `KEEP` (para no duplicarlo cada vez que se abre), cada 1 día y solo si la batería no está baja (`setRequiresBatteryNotLow(true)`). En Ajustes hay un botón **«Probar recordatorio»** que lanza el mismo worker una sola vez con un `OneTimeWorkRequest`.
+
+**Cómo he organizado el código ahora:** a lo de la E2 he añadido `data/database` (base de datos, DAO y la carpeta `entidades`), `data/repository`, `worker/` y las carpetas de las pantallas nuevas dentro de `ui/` (`misresenias`, `favoritos`, `logros`). En `ui/components` están las tarjetas que se reutilizan (`FichaRutaBar`, `TarjetaResenia`, `TarjetaLogro`).
+
+### Ampliaciones opcionales
+
+- La notificación del recordatorio, al pulsarla, abre la app (`PendingIntent`).
+- El texto del recordatorio usa `plurals`, así que con un solo bar pone «Te queda 1 bar» en vez de «Te quedan 1 bares».
+
+### Capturas
+
+|                Ruta                |              Ficha del bar               |                    Mis reseñas                    |             Filtro por bar             |
+|:----------------------------------:|:----------------------------------------:|:-------------------------------------------------:|:--------------------------------------:|
+| ![Ruta](docs/capturas_e3/ruta.png) | ![Ficha](docs/capturas_e3/ficha_bar.png) | ![Mis reseñas](docs/capturas_e3/mis_resenias.png) | ![Filtro](docs/capturas_e3/filtro.png) |
+
+|                 Editar / Borrar                  |                  Favoritos                   |               Mis logros               |                    Recordatorio                    |
+|:------------------------------------------------:|:--------------------------------------------:|:--------------------------------------:|:--------------------------------------------------:|
+| ![Menú](docs/capturas_e3/menu_editar_borrar.png) | ![Favoritos](docs/capturas_e3/favoritos.png) | ![Logros](docs/capturas_e3/logros.png) | ![Recordatorio](docs/capturas_e3/recordatorio.png) |
+
+### Database Inspector
+
+Con **View → Tool Windows → App Inspection → Database Inspector** he revisado el contenido de las tablas mientras usaba la app. Se ve cómo al publicar una reseña aparece una fila nueva en `Resenia` con su `barId`, y cómo en `Logro` se rellenan `conseguido` y `fecha` al desbloquear un logro.
+
+|              Tabla Bar              |                Tabla Resenia                |               Tabla Logro               |
+|:-----------------------------------:|:-------------------------------------------:|:---------------------------------------:|
+| ![Bar](docs/capturas_e3/db_bar.png) | ![Resenia](docs/capturas_e3/db_resenia.png) | ![Logro](docs/capturas_e3/db_logro.png) |
+
+También he usado el **Background Task Inspector** (en la misma ventana de App Inspection) para comprobar que el recordatorio diario queda programado (`ENQUEUED`) y que el del botón de prueba termina bien (`SUCCEEDED`).
+
+![Background Task Inspector](docs/capturas_e3/background_task_inspector.png)
+
 ---
 
 ## Pruebas (RA2.g)
@@ -131,6 +251,18 @@ Bar de prueba: **Taberna La Marinera** (Marinera, precio base 2,50 €).
 | **Modo avión**                                                              | Sale «sin conexión», el aviso, y el botón Web está desactivado                                                                | ✅ OK              | La app se cerraba al abrirla porque comprobaba la conexión antes del `onCreate`; ahora lo hago en `onResume`                                                                                        | ![modo_avion_1.png](docs/capturas_e2/modo_avion_1.png)                                                                                                                                                                                                                                                                                                             |
 | **Notificaciones** (activadas / desactivadas, permiso concedido / denegado) | Con el permiso y el switch activado llega la notificación. Si deniego el permiso, el switch vuelve a apagarse y sale un Toast | ✅ OK              | Si se quita el permiso desde los ajustes del móvil, al volver el switch sale apagado                                                                                                                | ![notificaciones_1.png](docs/capturas_e2/notificaciones_1.png) ![notificaciones_2.png](docs/capturas_e2/notificaciones_2.png) ![notificaciones_3.png](docs/capturas_e2/notificaciones_3.png) ![notificaciones_4.png](docs/capturas_e2/notificaciones_4.png)                                                                                                        |
 
+### 5. Pruebas de la Entrega 3
+
+| Prueba                                                               | Resultado esperado                                                                                                  | Resultado obtenido | Corrección aplicada                                                                                                                                                                                                                                       | Captura                                                                                                                                       |
+|:---------------------------------------------------------------------|:--------------------------------------------------------------------------------------------------------------------|:-------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------|
+| **1. Primera ejecución** (app recién instalada)                      | Se cargan los 8 bares desde `bares.json` y los 4 logros sin conseguir                                               | ✅ OK              | Compruebo con `count(*)` si las tablas están vacías antes de insertar, para no duplicar los datos cada vez que se abre la app                                                                                                                             | ![Primera ejecución](docs/capturas_e3/prueba_primera_ejecucion.png)                                                                           |
+| **2. Publicar, editar y borrar reseñas**                             | La puntuación media, el progreso y Mis reseñas se actualizan solos                                                  | ✅ OK              | Al editar, si giraba la pantalla se volvían a cargar los datos de la BD y se perdía lo que había cambiado; lo arreglé con un booleano `cargada` en `rememberSaveable`. Las etiquetas se guardaban como ids de recurso (números) y las cambié por el texto | ![Publicar](docs/capturas_e3/prueba_publicar.png) ![Editar](docs/capturas_e3/prueba_editar.png) ![Borrar](docs/capturas_e3/prueba_borrar.png) |
+| **3. Filtrar Mis reseñas**                                           | Al elegir un bar solo salen sus reseñas, y con «Todos los bares» vuelven todas                                      | ✅ OK              | Si un bar no tiene reseñas sale un mensaje distinto al de no tener ninguna reseña                                                                                                                                                                         | ![Filtro](docs/capturas_e3/prueba_filtro.png)                                                                                                 |
+| **4. Cerrar la app y volver a abrirla**                              | Las reseñas, los favoritos y los logros siguen ahí                                                                  | ✅ OK              | Ninguna, al estar en Room se mantiene todo                                                                                                                                                                                                                | ![Reabrir](docs/capturas_e3/prueba_reabrir.png)                                                                                               |
+| **5. Desbloquear cada logro**                                        | Sale el diálogo «¡Logro conseguido!» y en Mis logros aparece con su fecha                                           | ✅ OK              | El diálogo no mostraba el nombre del logro porque la función que saca los textos no devolvía nada; la corregí para que devuelva el nombre y la descripción                                                                                                | ![Logro](docs/capturas_e3/prueba_logro.png) ![Mis logros](docs/capturas_e3/logros.png)                                                        |
+| **6. Database Inspector**                                            | Las tablas `Bar`, `Resenia` y `Logro` tienen los datos que se ven en la app                                         | ✅ OK              | Ninguna                                                                                                                                                                                                                                                   | ![Database Inspector](docs/capturas_e3/db_resenia.png)                                                                                        |
+| **7. Probar recordatorio** (notificaciones activadas y desactivadas) | Activadas: llega «Te quedan N bares de la ruta. ¡Ánimo!». Desactivadas: el botón sale deshabilitado y no llega nada | ✅ OK              | Ninguna. Con las notificaciones apagadas el botón está deshabilitado para que no parezca que no hace nada                                                                                                                                                 | ![Recordatorio](docs/capturas_e3/recordatorio.png) ![Sin notificaciones](docs/capturas_e3/prueba_recordatorio_desactivado.png)                |
+
 ---
 
 ## Análisis con Layout Inspector
@@ -150,10 +282,16 @@ Al subir el tamaño de la fuente del sistema, las filas con varios elementos (co
 - ~~El estado de la pantalla no se conservaba al girar o al cambiar el idioma o el tema.~~ Ahora el formulario usa `rememberSaveable`.
 - ~~Los favoritos y las reseñas solo se guardaban mientras la app estaba abierta.~~ Ahora se guardan con SharedPreferences.
 
+**Solucionadas en la Entrega 3:**
+- ~~El catálogo de bares estaba en `string-array`.~~ Ahora los bares se cargan de `bares.json` a la base de datos.
+- ~~Solo guardaba que un bar estaba reseñado, no la reseña.~~ Ahora se guardan todas las reseñas completas en Room y se ven en la ficha y en Mis reseñas.
+- ~~La ruta se generaba con un bucle dentro de una `Column`.~~ Ahora es una `LazyColumn`.
+
 **Siguen pendientes:**
-- El catálogo de bares sigue en `string-array`; todavía no hay base de datos.
-- Solo guardo que un bar está reseñado, no el texto de la reseña. Si sales de la ficha y vuelves a entrar más tarde, ya no aparece tu reseña.
-- La lista de la ruta se genera con un bucle dentro de una `Column`; en la E3 se cambiará por una `LazyColumn`.
+- Las etiquetas se guardan como texto en el idioma que tenía el móvil al publicar. Si publicas en español y luego editas con el móvil en inglés, las etiquetas no se marcan en el formulario.
+- El descuento de estudiante no se guarda en la base de datos; al editar se deduce comparando el precio final con el precio sin descuento.
+- El recordatorio no salta a una hora fija: Android decide cuándo lanzarlo dentro de cada día para ahorrar batería.
+- Al editar una reseña, el título de la pantalla sigue siendo «Nueva reseña».
 
 ---
 
